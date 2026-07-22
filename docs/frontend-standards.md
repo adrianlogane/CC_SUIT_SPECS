@@ -1,10 +1,10 @@
 ---
-description: Frontend development standards, best practices, and conventions for the Comercial Castro micro-frontend platform — Angular 16/17, single-spa, SCSS, Ionic/Capacitor mobile apps.
+description: Frontend development standards, best practices, and conventions for the CC Suite micro-frontend platform — Angular 16/17, single-spa, SCSS, Ionic/Capacitor mobile apps.
 globs: ["03-microFront/repos/**/*.{ts,html,scss}", "01-CC_Operaciones/**/*.{ts,html,scss}", "08-Recepcion/**/*.{ts,html,scss}", "10-Mermas/**/*.{ts,html,scss}"]
 alwaysApply: true
 ---
 
-# Frontend Standards — Comercial Castro
+# Frontend Standards — CC Suite
 
 ## Table of Contents
 
@@ -16,6 +16,7 @@ alwaysApply: true
 - [SCSS / Design System](#scss--design-system)
 - [State Management](#state-management)
 - [Auth & Security](#auth--security)
+- [Multi-Tenant SaaS Patterns](#multi-tenant-saas-patterns)
 - [Testing Standards](#testing-standards)
 - [Mobile Standards](#mobile-standards)
 - [Performance Best Practices](#performance-best-practices)
@@ -25,7 +26,7 @@ alwaysApply: true
 
 ## Overview
 
-The Comercial Castro frontend is a **micro-frontend platform** orchestrated by **single-spa 5** with **Angular 16** as the primary framework (Angular 17 in `cc-config-front`). Each module is an independent deployable unit served at its own port locally and from S3/CloudFront in production.
+The CC Suite frontend is a **micro-frontend platform** orchestrated by **single-spa 5** with **Angular 16** as the primary framework (Angular 17 in `cc-config-front`). Each module is an independent deployable unit served at its own port locally and from S3/CloudFront in production.
 
 ---
 
@@ -300,6 +301,89 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
 };
 ```
+
+---
+
+## Multi-Tenant SaaS Patterns
+
+Introduced by the `saas-platform-foundation` change so the platform can serve tenants with different branding and auth providers without a rebuild.
+
+### Dynamic theming — CSS custom properties
+
+`cc-library-front` exposes brand colors and logo as CSS custom properties on `:root`, with compile-time defaults (the platform's own default brand, currently matching the Comercial Castro tenant's colors) that any tenant can override at runtime:
+
+```scss
+// cc-library-front, base/_colors.scss
+:root {
+    --color-primary: #{map-get(color.$business-color, "primary")};
+    --color-secondary: #{map-get(color.$business-color, "secondary")};
+    --color-accent: #{map-get(color.$color, "blue")};
+    --logo-url: url("/assets/icons/logo_CC.svg");
+}
+```
+
+Components that need brand colors reference the custom property with the original value as an inline SCSS fallback — this is how you make an EXISTING hardcoded color tenant-overridable without a new class:
+
+```scss
+.cc-button-primary {
+    background-color: var(--color-primary, #{map-get(color.$primary-color, "normal")});
+}
+```
+
+`cc-front-general`'s bootstrap fetches the tenant's theming from `GET /config/theming` and applies it to `:root` via `element.style.setProperty(...)` **before** `registerApplication`/`start()` — no MF mounts before theming is resolved:
+
+```typescript
+// cc-suite-root-config.ts
+loadAndApplyTheming().finally(() => {
+  applications.forEach(registerApplication);
+  layoutEngine.activate();
+  start();
+});
+```
+
+The fetch has a 3-second timeout (`AbortController`) and always resolves to platform defaults on any failure (timeout, non-2xx, network error) — theming must never block app startup. A component that needs the logo (e.g. as an `<img src>`, which can't bind directly to a CSS custom property) reads it via `getComputedStyle`:
+
+```typescript
+public get logoUrl(): string {
+  const cssValue = getComputedStyle(document.documentElement).getPropertyValue('--logo-url').trim();
+  const match = cssValue.match(/^url\((["']?)(.*)\1\)$/);
+  return match ? match[2] : this.assetService.getAsset('icons/logo_CC.svg');
+}
+```
+
+**Not every hardcoded color should become tenant-overridable** — only brand-identity colors (primary/secondary/accent, buttons that carry brand color). Leave UI-system colors (greys, status/success/error colors) alone; making those tenant-configurable would break visual consistency for reasons unrelated to branding.
+
+### Auth provider detection
+
+A tenant has exactly one active auth provider (`keycloak`, `google`, or `custom`), returned by `GET /config/auth` (public, no auth required, never returns secrets). Fetch this **before** initializing any provider-specific SDK — historically this codebase eagerly initialized Keycloak via `APP_INITIALIZER` regardless of tenant; that's no longer correct once more than one provider exists:
+
+```typescript
+// app.module.ts
+export function authInitFactory(authService: AuthService, keycloakService: KeycloakService) {
+  return async () => {
+    const config = await authService.loadAuthConfig(); // GET /config/auth, falls back to 'keycloak' on error
+    if (config.provider === 'keycloak') {
+      await keycloakService.init();
+    }
+    // google/custom: no eager SDK init needed — Google Identity Services loads
+    // lazily from the login page itself, custom needs nothing until form submit
+  };
+}
+```
+
+The login page branches its rendered UI (and only that — not separate routes) on `authConfig().provider`: a Keycloak redirect button, a Google Identity Services sign-in button (loaded dynamically via `google.accounts.id`, not the old Keycloak-brokered "idpHint" social login), or a username/password form posting to `cc-auth-service`. All three ultimately produce a JWT stored under the same `localStorage` key (`currentUser`) so the rest of the app — interceptors, guards — doesn't need to know which provider issued the token; read it via a generic accessor:
+
+```typescript
+getBearerToken(): string | null {
+  const user = this._currentUser();
+  if (!user) return null;
+  return user.token ?? user.keycloack?.token ?? null; // keycloack kept for backward compat
+}
+```
+
+### Module Federation (evaluation, not yet adopted platform-wide)
+
+The platform's default MF loading mechanism remains SystemJS + import maps (see [Import Map Rules](#import-map-rules)) — this has NOT changed. `cc-inventario-front` has an **additive** Module Federation pilot (design.md D6) for evaluation: a `ModuleFederationPlugin` registration alongside the existing `single-spa-angular` UMD output (not replacing it), declaring `zone.js`/`@angular/core`/`@angular/common`/`@angular/router` as shared singletons. Do not extend this pattern to other MFs until the pilot's build/runtime results are validated — see `docs/adr-frontend-architecture.md`.
 
 ---
 

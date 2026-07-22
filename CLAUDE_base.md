@@ -1,7 +1,7 @@
-# Comercial Castro — Plataforma Digital
+# CC Suite — Plataforma Digital
 
 ## Visión General
-Sistema ERP/operacional distribuido para Comercial Castro. Arquitectura Micro-Frontend (single-spa) en el frente, Lambdas AWS Serverless en el backend, y WSO2 + Keycloak como capa de integración e identidad.
+Plataforma SaaS ERP/operacional multi-tenant. Comercial Castro es el tenant actual. Arquitectura Micro-Frontend (single-spa) en el frente, Lambdas AWS Serverless en el backend, y WSO2 + Keycloak como capa de integración e identidad.
 
 ---
 
@@ -39,7 +39,13 @@ Sistema ERP/operacional distribuido para Comercial Castro. Arquitectura Micro-Fr
 │  ├─ cc-oc-services           (Órdenes de Compra)            │
 │  ├─ cc-tm-services           (Transferencia Mercadería)     │
 │  ├─ cc-mermas-services       (Mermas)                       │
-│  ├─ cc_maestra               (Datos Maestros / SAP)         │
+│  ├─ cc_maestra               (Datos Maestros / SAP + Config │
+│  │                            multi-tenant: theming/auth/SAP│
+│  │                            + Product CRUD, ver abajo)    │
+│  ├─ cc-auth-service           (NUEVO — auth multi-provider: │
+│  │                            Keycloak/Google/custom, JWT   │
+│  │                            propio RS256, Lambda Authorizer│
+│  │                            unificado)                    │
 │  ├─ cc-datamart              (Reportería / BI)              │
 │  ├─ cc-service-import-sales  (Importación Ventas)           │
 │  ├─ cc-pos-sync              (Sincronización POS)           │
@@ -50,8 +56,11 @@ Sistema ERP/operacional distribuido para Comercial Castro. Arquitectura Micro-Fr
          │
 ┌─────────────────────────────────────────────────────────────┐
 │  INTEGRACIÓN / IDENTIDAD (EKS)                              │
-│  ├─ Keycloak      (OIDC Identity Provider)                  │
-│  ├─ WSO2 MI       (ESB — integración SAP)                   │
+│  ├─ Keycloak      (OIDC — proveedor por defecto/legacy;     │
+│  │                  ahora uno de tres proveedores posibles  │
+│  │                  por tenant, ver cc-auth-service)         │
+│  ├─ WSO2 MI       (ESB — integración SAP, ahora OPCIONAL    │
+│  │                  por tenant vía `tenant_config.sap_enabled`)│
 │  └─ maestraProxy  (Proxy datos maestros)                    │
 └─────────────────────────────────────────────────────────────┘
          │
@@ -83,6 +92,7 @@ Sistema ERP/operacional distribuido para Comercial Castro. Arquitectura Micro-Fr
 | 12 | POS Sync | — | cc-pos-sync | — |
 | 13 | Notificaciones | — | cc-wss | — |
 | 14 | Integraciones | — | cc-integraciones | — |
+| 15 | CC-Auth (NUEVO) | — | cc-auth-service | — |
 
 ---
 
@@ -121,14 +131,16 @@ cd 03-microFront/repos/cc-mermas-front && npm start       # :4210
 1. **No hay orquestador de inicio** — Cada MF se levanta manualmente en terminales separadas
 2. **Inconsistencia de versiones** — `cc-config-front` usa Angular 17, el resto Angular 16
 3. **Hardcoding de URLs locales** — Keycloak y librería CSS apuntan a `localhost/127.0.0.1` en el HTML
-4. **Import map de producción** — No implementado, se necesita un `importmap.json` externo por ambiente
-5. **Ruta duplicada** — `/mermas` aparece dos veces en `microfrontend-layout.html`
+4. ✅ **RESUELTO** (`saas-platform-foundation`) — ~~Import map de producción no implementado~~. `importmap.qa.json`/`importmap.prod.json` ahora se sirven externamente vía `<script type="systemjs-importmap" src="/importmap.json">` en `index-qa.ejs`/`index-prod.ejs`; se eliminaron los bloques inline duplicados (que además tenían un bug: el branch "isLocal" del template QA apuntaba a `localhost` en un archivo que nunca corre en modo local).
+5. ✅ **RESUELTO** (`saas-platform-foundation`) — ~~Ruta duplicada `/mermas`~~ eliminada de `microfrontend-layout.html`; verificado tanto en el código fuente como en el bundle compilado servido realmente por el dev server.
 6. **Repos duplicados** — `cc-opeaciones-front` existe en `01-CC_Operaciones` y `03-microFront`
 
 ### Backend
-7. **Llaves PEM en repositorios** — `cc-infra.pem` aparece en múltiples repos (infraestructura, recepción) — ⚠️ mover a AWS Secrets Manager
+7. **Llaves PEM en repositorios** — `cc-infra.pem` aparece en múltiples repos (infraestructura, recepción) — ⚠️ mover a AWS Secrets Manager. Reconfirmado durante `saas-platform-foundation` (no corregido, fuera de alcance de ese cambio).
 8. **Credenciales en CloudFormation** — Passwords de BD con valores default en templates
 9. **Sin script de deploy unificado** — Cada servicio tiene su propio `build.sh`
+10. **`serverless-webpack` incompatible con Node 18 en `cc_maestra/services-api`** — `serverless offline` falla con `ERR_REQUIRE_ESM` (conflicto de versión de la dependencia transitiva `archiver`). Descubierto durante pruebas manuales de `saas-platform-foundation`; no corregido (ajustar el pin de `archiver` requiere validar que no rompa el empaquetado de deploy real). Alternativa usada para pruebas locales: invocar los handlers directamente vía `ts-node` contra una BD local, sin pasar por `serverless-webpack`.
+11. **Paquetes de layers (`database`/`utils`) nunca compilados** — `package.json` de ambos apunta `main` a `dist/index.js`, pero ese directorio nunca existía (ni node_modules propio instalado). Cualquier intento de `require('database')`/`require('utils')` fuera de un bundle de Webpack falla. Compilados por primera vez durante pruebas manuales de `saas-platform-foundation`; el fix real (agregar el build al pipeline de CI, o documentar que solo funcionan vía Webpack) queda pendiente.
 
 ### Mobile
 10. **Tres apps móviles independientes** — Operaciones, Inventario, Recepción y Mermas como apps separadas sin shell compartido
@@ -171,4 +183,5 @@ cd 03-microFront/repos/cc-mermas-front && npm start       # :4210
   12-CC-POS-SYNC/          cc-pos-sync
   13-CENTRO-NOTIFICACIONES/ cc-wss
   14-CC-INTEGRACIONES/     cc-integraciones
+  15-CC-Auth/              cc-auth-service (NUEVO — auth multi-provider)
 ```

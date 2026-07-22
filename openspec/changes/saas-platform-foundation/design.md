@@ -55,6 +55,20 @@ Para convertir esto en SaaS multi-tenant se requiere introducir una capa de conf
 
 ---
 
+### D2b: Acceso de servicios externos a `tenant_config` — conexión directa a BD
+
+**Decisión**: Los servicios backend externos a `cc_maestra` (`cc-recepcion-mercancia-service`, `cc-oc-services`, `cc-mermas-services`) que necesitan credenciales SAP reales (URL, CompanyDB, usuario, password) para ejecutar el guard `sap.enabled` y la llamada SAP resuelven `getTenantConfig(tenantId)` mediante **conexión directa de solo lectura a la base de datos de `cc_maestra`** (tabla `tenant_config`), no vía HTTP. Cada servicio desencripta `sap_password_enc` localmente con KMS (mismo key ARN/permiso ya usado por `cc_maestra`). El resultado se cachea en memoria (TTL 5 min, warm Lambda) igual que en `cc_maestra`.
+
+**Alternativas consideradas**:
+- Endpoint HTTP interno `GET /internal/config/sap` protegido con API key compartida → agrega una nueva superficie de autenticación servicio-a-servicio y un secreto adicional a rotar; descartado por simplicidad dado el estado actual del código (credenciales SAP hoy ya viven en archivos de config planos por repo).
+- `GET /config/sap` existente (admin-only, sin secretos) → no aplica, es para el panel de administración con JWT de usuario, no para llamadas servicio-a-servicio.
+
+**Rationale**: Evita introducir un nuevo mecanismo de autenticación entre servicios; reutiliza el acceso a BD que estos servicios ya tienen (mismo patrón `BDHost/BDUser/BDPassword` vía SSM). El costo es acoplamiento directo al esquema de `cc_maestra.tenant_config` desde 3 repos adicionales — si el esquema cambia, hay que actualizar los 4 repos.
+
+**Nota de infraestructura**: Cada uno de estos 3 repos requiere que su Lambda tenga (a) acceso de red (VPC/security group) a la instancia MySQL de `cc_maestra`, (b) credenciales de solo lectura sobre `tenant_config`, y (c) permiso IAM `kms:Decrypt` sobre la key usada para `sap_password_enc`. Ninguno de estos tres requisitos existe hoy — deben aprovisionarse antes de deploy a QA/prod.
+
+---
+
 ### D3: Auth multi-provider — nuevo servicio `cc-auth-service`
 
 **Decisión**: Crear `cc-auth-service` (Lambda) con tres endpoints:
@@ -82,6 +96,8 @@ El JWT propio usa RS256 con clave privada en AWS Secrets Manager por tenant.
 El Authorizer cachea las JWKS keys (TTL 5 min) para reducir latencia.
 
 **Rationale**: Un único Authorizer reutilizable evita duplicar la lógica de autorización en cada servicio.
+
+**Addendum (post-implementación)**: no existía un Authorizer único — cada repo backend tenía su propia copia standalone (`authorizer-api/`, ej. `cc-recepcion-auth`), no wired (bloque `authorizer` comentado en todos los `serverless.yml`), usando un `JWT_SECRET` estático (no JWKS dinámico). Se decidió alojar el Authorizer unificado dentro de `cc-auth-service` (co-ubicado con la emisión de JWT propios, reutilizando el mismo acceso a Secrets Manager y a `tenant_config`), en vez de refactorizar una de las copias existentes o mantener N copias duplicadas. Las copias antiguas por repo quedan obsoletas y deben limpiarse cuando cada repo active el nuevo Authorizer por ARN (fuera de alcance de esta sesión).
 
 ---
 

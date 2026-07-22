@@ -1,20 +1,35 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Domain: NexiaCl — distributed ERP/operations platform (multi-tenant SaaS)
+  Architecture: Micro-frontend (single-spa + Angular 16/17) frontend; AWS Lambda serverless
+  backend (Node.js, CloudFormation/SAM, API Gateway, RDS); WSO2 + Keycloak for
+  integration/identity
+  We use conventional commits
+  All code, comments, documentation, and technical artifacts must be in English
+
+  Project specs (single source of truth): All artifact creation and implementation MUST
+  follow the project's technical context in docs/ and ai-specs/. Read and apply these
+  when creating or implementing:
+  - docs/base-standards.md — core principles, TDD, language standards, single source of
+    truth; links to backend/frontend/docs standards
+  - docs/backend-standards.md — AWS Lambda, API design, database, testing, security
+    (backend changes)
+  - docs/frontend-standards.md — Angular, single-spa micro-frontend architecture, UI/UX,
+    mobile (Ionic/Capacitor) standards (frontend changes)
+  - docs/documentation-standards.md — docs structure and maintenance
+  - docs/api-spec.yml — API contracts and endpoint definitions
+  - docs/data-model.md — domain and data model
+  For implementation: adopt the relevant agent from ai-specs/agents/ (backend-developer.md
+  for backend work, frontend-developer.md for frontend work). Use ai-specs/skills/ for
+  workflow guidance when applicable.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  # Global: apply ai-specs when creating any artifact
+  _global:
+    - Before creating any artifact, read and apply docs/base-standards.md
+    - For backend-related artifacts, read docs/backend-standards.md and adopt guidelines from ai-specs/agents/backend-developer.md
+    - For frontend-related artifacts, read docs/frontend-standards.md and adopt guidelines from ai-specs/agents/frontend-developer.md
+    - Use docs/api-spec.yml and docs/data-model.md for API and data consistency in specs and tasks

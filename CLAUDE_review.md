@@ -1,8 +1,10 @@
-# Suitspects — Análisis y Roadmap Comercial Castro
+# Suitspects — Análisis y Roadmap CC Suite
 
-> Este directorio centraliza el análisis técnico de todos los repositorios de la plataforma Comercial Castro, con foco en mejoras de DX (Developer Experience), implementación y UX.
+> Este directorio centraliza el análisis técnico de todos los repositorios de la plataforma CC Suite, con foco en mejoras de DX (Developer Experience), implementación y UX.
 
 Ver el CLAUDE.md raíz en `../CLAUDE.md` para la documentación completa de arquitectura.
+
+**Nota (`saas-platform-foundation`):** este cambio introdujo `cc-auth-service` (nuevo repo, auth multi-proveedor: Keycloak/Google/custom) y convirtió SAP B1 en una integración opcional por tenant. Varios de los ítems P4/P5/U1 abajo fueron resueltos como parte de ese cambio — marcados inline. Ver también `docs/adr-frontend-architecture.md` (arquitectura MF vs. app única) y `openspec/changes/saas-platform-foundation/` para el detalle completo de tareas, incluyendo gaps conocidos que quedaron sin resolver (apps móviles, `cc_maestra` downstream de integración SAP legado, credenciales AWS de prueba).
 
 ---
 
@@ -41,14 +43,10 @@ O mejor, usar **Docker Compose** o **Nx Monorepo** para gestionar el workspace c
 **Solución:** Usar variables de entorno webpack (`process.env.LIBRARY_URL`) o pasar configuración via `importmap.json` externo.
 
 ### P4 — Import map de producción no implementado
-**Problema:** El `index.ejs` comenta el import map de producción con `<!-- <script type="systemjs-importmap" src="/importmap.json"></script> -->`. En producción los MFs no tienen URLs configuradas.
-
-**Solución:** Implementar un pipeline que genere el `importmap.json` con las URLs de S3/CloudFront por ambiente y lo publique en el bucket del root-config.
+**Estado: ✅ RESUELTO en `saas-platform-foundation`.** `index-qa.ejs`/`index-prod.ejs` ahora referencian `importmap.json` externo (`importmap.qa.json`/`importmap.prod.json` en el repo, para publicar en el bucket de cada ambiente); se eliminaron los bloques inline duplicados. `index.ejs` (local) mantiene el importmap inline intencionalmente — los MFs locales corren en `localhost:<puerto>`, no hay `importmap.json` hosteado que referenciar en desarrollo.
 
 ### P5 — Ruta duplicada en microfrontend-layout.html
-**Problema:** La ruta `#/mermas` aparece definida dos veces en el layout.
-
-**Solución:** Eliminar el duplicado.
+**Estado: ✅ RESUELTO en `saas-platform-foundation`.** Eliminada la entrada duplicada `<route path="mermas">`; verificado no solo en el código fuente sino en el bundle compilado realmente servido (una sola ocurrencia de `path="mermas"` en `comercial-castro-root-config.js`).
 
 ### P6 — Repos duplicados
 **Problema:** `cc-opeaciones-front` existe tanto en `01-CC_Operaciones/repos/` como en `03-microFront/repos/`. Genera confusión sobre cuál es el repo canónico.
@@ -81,6 +79,16 @@ O mejor, usar **Docker Compose** o **Nx Monorepo** para gestionar el workspace c
 
 **Solución:** Incluir hash del build en el nombre del bundle y actualizar el importmap.json atómicamente.
 
+### D5 — `serverless-webpack` no funciona en Node 18 (`cc_maestra/services-api`)
+**Descubierto en `saas-platform-foundation`.** `serverless offline` falla con `ERR_REQUIRE_ESM` — una dependencia transitiva de `serverless-webpack` (`archiver`) resolvió a una versión ESM-only incompatible con el `require()` que usa `serverless-webpack`. Bloquea las pruebas locales estándar de Lambdas HTTP en este repo.
+
+**Solución propuesta:** Pinear `archiver` a una versión CJS-compatible en `package-lock.json`, o migrar el flujo de pruebas locales a invocar handlers directamente (sin `serverless-webpack`) como se hizo para las pruebas manuales de `saas-platform-foundation`.
+
+### D6 — Layers (`database`/`utils`) sin build, `main` en `package.json` apunta a directorio inexistente
+**Descubierto en `saas-platform-foundation`.** `layers/database/.../package.json` y `layers/utils/.../package.json` declaran `"main": "dist/index.js"`, pero `dist/` nunca se generó (ni siquiera tienen `node_modules` propio instalado). Cualquier consumo fuera de un bundle de Webpack (ej. `ts-node`, tests con Jest sin configuración especial) falla con `Cannot find module`.
+
+**Solución propuesta:** Agregar un paso de build (`tsc`) al pipeline de estos dos paquetes, o documentar explícitamente que solo son consumibles vía Webpack (`services-api`/`integracion-api` los tratan como `forceExclude` y los empaquetan como Lambda Layers separados, que sí funciona).
+
 ---
 
 ## Problemas y Mejoras — UX (User Experience)
@@ -88,9 +96,7 @@ O mejor, usar **Docker Compose** o **Nx Monorepo** para gestionar el workspace c
 ### U1 — Carga inicial lenta
 **Problema:** SystemJS carga cada MF on-demand desde su bundle. En la primera navegación, el usuario espera la carga de header + aside + footer antes de ver contenido.
 
-**Solución:**
-- Implementar **preload** de los MFs de layout (header, footer, aside) en el root-config
-- Agregar skeleton screens/loaders mientras los MFs montan
+**Estado: ✅ PARCIALMENTE RESUELTO en `saas-platform-foundation`.** Se implementó `preloadLayoutMFs()` en el root-config — dispara `System.import()` para header/aside-navbar/footer antes de `registerApplication`/`start()`, en paralelo (fire-and-forget, no bloquea el arranque si falla). Pendiente: skeleton screens/loaders mientras montan (no abordado).
 
 ### U2 — Sin manejo de errores de MF
 **Problema:** Si un MF falla al cargar (red, error JS), el usuario ve una pantalla en blanco sin feedback.
@@ -112,28 +118,28 @@ O mejor, usar **Docker Compose** o **Nx Monorepo** para gestionar el workspace c
 ## Roadmap Sugerido
 
 ### Fase 1 — Quick Wins (1-2 semanas)
-- [ ] Corregir ruta duplicada en `microfrontend-layout.html`
+- [x] Corregir ruta duplicada en `microfrontend-layout.html` — hecho en `saas-platform-foundation`
 - [ ] Script `start:all` con `concurrently` en `03-microFront`
 - [ ] Mover `cc-infra.pem` fuera de los repos
 - [ ] Alinear versión Angular (decidir 16 o 17 para todo)
 
 ### Fase 2 — Infraestructura de Deploy (2-4 semanas)
-- [ ] Implementar `importmap.json` por ambiente (dev/qa/prod)
+- [x] Implementar `importmap.json` por ambiente (dev/qa/prod) — hecho en `saas-platform-foundation` (qa/prod; local mantiene inline intencionalmente)
 - [ ] Pipeline de releases coordinado (S3 + CloudFront)
 - [ ] Variables de entorno en root-config (Keycloak URL, library URL)
 - [ ] Cache busting con hash en bundles
 
 ### Fase 3 — DX Avanzado (4-8 semanas)
 - [ ] Evaluar migración a Nx Monorepo (gestión unificada de todos los MFs)
-- [ ] Implementar shared library Angular (`@comercial-castro/ui`) via Module Federation o npm privado
+- [ ] Implementar shared library Angular (`@cc-suite/ui`) via Module Federation o npm privado
 - [ ] Unificar scripts de CI/CD
 - [ ] Agregar Storybook en cc-library-front
 
 ### Fase 4 — UX (4-8 semanas)
 - [ ] Skeleton screens en montaje de MFs
 - [ ] Error boundaries con componente de fallback
-- [ ] Preload de MFs de layout
-- [ ] Evaluar Module Federation (Webpack 5) como alternativa a SystemJS
+- [x] Preload de MFs de layout — hecho en `saas-platform-foundation` (`preloadLayoutMFs()`)
+- [~] Evaluar Module Federation (Webpack 5) como alternativa a SystemJS — piloto ADITIVO implementado en `cc-inventario-front` (`saas-platform-foundation`, design.md D6), NO build-verificado ni adoptado en el resto de la plataforma. Ver `docs/adr-frontend-architecture.md`.
 
 ---
 

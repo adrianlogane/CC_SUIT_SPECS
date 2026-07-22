@@ -1,10 +1,10 @@
 ---
-description: Backend development standards, best practices, and conventions for Comercial Castro serverless services — AWS Lambda (Node.js), CloudFormation/SAM, API Gateway, RDS, and integration patterns.
+description: Backend development standards, best practices, and conventions for CC Suite serverless services — AWS Lambda (Node.js), CloudFormation/SAM, API Gateway, RDS, and integration patterns.
 globs: ["**/*.js", "**/*.ts", "**/template.yml", "**/buildspec.yml", "**/build.sh"]
 alwaysApply: true
 ---
 
-# Backend Standards — Comercial Castro
+# Backend Standards — CC Suite
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@ alwaysApply: true
 - [API Design Standards](#api-design-standards)
 - [Database Patterns](#database-patterns)
 - [Auth & Authorization](#auth--authorization)
+- [Multi-Tenant SaaS Patterns](#multi-tenant-saas-patterns)
 - [Error Handling](#error-handling)
 - [Logging Standards](#logging-standards)
 - [Testing Standards](#testing-standards)
@@ -26,7 +27,7 @@ alwaysApply: true
 
 ## Overview
 
-The Comercial Castro backend is a **serverless architecture** composed of independent AWS Lambda services, each responsible for a specific business domain. Services communicate via API Gateway (REST) or Lambda URLs, and integrate with SAP through WSO2 Micro Integrator.
+The CC Suite backend is a **serverless architecture** composed of independent AWS Lambda services, each responsible for a specific business domain. Services communicate via API Gateway (REST) or Lambda URLs, and integrate with SAP through WSO2 Micro Integrator.
 
 ---
 
@@ -296,6 +297,79 @@ export class InventoryService {
   }
 }
 ```
+
+---
+
+## Multi-Tenant SaaS Patterns
+
+Introduced by the `saas-platform-foundation` change to turn the platform from a single-tenant (Comercial Castro-only) system into a multi-tenant SaaS product. These patterns apply whenever a service needs tenant-scoped configuration, optional SAP B1 integration, or must accept tokens issued by more than one identity provider.
+
+### SAP B1 — optional per-tenant connector
+
+SAP integration is a **feature flag per tenant**, not a hardcoded assumption. Every service that calls SAP must:
+
+1. Resolve the tenant's config (see "Tenant config caching" below) before attempting any SAP call.
+2. Guard the call: `if (tenantConfig.sapEnabled) { /* call SAP */ } else { /* skip, complete the operation locally */ }`.
+3. Never let a SAP failure block the local business operation — on SAP error, preserve the local record and set a `sap_sync_status`/equivalent field to `error` (or the repo's existing local status-field convention), not fail the whole request.
+
+```typescript
+// pattern: guard + local-first, SAP-optional
+const tenantConfig = await getTenantConfig(tenantId);
+
+const product = await productRepo.create(input); // always succeeds locally first
+
+if (tenantConfig.sapEnabled) {
+  try {
+    const { sapItemCode } = await syncProductToSap(tenantConfig, product);
+    await productRepo.update(product.id, { sapItemCode, sapSyncStatus: 'synced' });
+  } catch (err) {
+    await productRepo.update(product.id, { sapSyncStatus: 'error', sapSyncError: err.message });
+    // do NOT rethrow — the local create already succeeded
+  }
+}
+```
+
+SAP connection credentials (URL, company DB, username, password) are stored per-tenant in `tenant_config`, with the password encrypted via AWS KMS before storage (`encryptValue`/`decryptValue`, never store or log plaintext). A tenant admin can test connectivity (`POST /config/sap/test`) without persisting anything — that endpoint has no DB write path at all.
+
+### Tenant config caching
+
+Every Lambda that needs tenant config (SAP settings, auth provider, theming) resolves it via a `getTenantConfig(tenantId)` helper with an in-memory cache, TTL 5 minutes, scoped to the warm Lambda container (not shared across containers — this is a simple `Map`, not a distributed cache):
+
+```typescript
+const cache = new Map<string, { value: any; expiresAt: number }>();
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+export async function getTenantConfig(tenantId: string, dbConfig: any) {
+  const cached = cache.get(tenantId);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+  const serviceModel = new ServiceModel(dbConfig);
+  const tenantConfigModel = new TenantConfig(serviceModel);
+  let config;
+  try {
+    config = await tenantConfigModel.getByTenantId(tenantId);
+  } finally {
+    await serviceModel.closeDb(); // always close, even on error
+  }
+
+  cache.set(tenantId, { value: config, expiresAt: Date.now() + CACHE_TTL_MS });
+  return config;
+}
+```
+
+**Services external to the tenant config's owning service** (i.e. not `cc_maestra` itself) that need real SAP credentials resolve `tenant_config` via a **direct, read-only DB connection** to `cc_maestra`'s database rather than an HTTP call — there is no internal service-to-service API for this. Each such repo has its own local copy of this caching helper (there is no shared runtime layer across repos in this codebase — `utils`/`database` "layers" are duplicated per-repo, not published packages).
+
+### Multi-provider JWT validation (unified Authorizer)
+
+A tenant selects exactly one auth provider: `keycloak`, `google`, or `custom` (username/password, issued by `cc-auth-service`). The Lambda Authorizer must accept tokens from whichever provider is active for that tenant, decided by the JWT's `iss` claim — decoded WITHOUT verifying the signature first (just to route to the right validation strategy), then verified against the correct key source:
+
+| `iss` | Validation | Key source |
+|---|---|---|
+| `accounts.google.com` | RS256, Google's JWKS | `https://www.googleapis.com/oauth2/v3/certs` |
+| tenant's Keycloak realm URL | RS256, Keycloak's JWKS | `${keycloakUrl}/realms/${realm}/protocol/openid-connect/certs` |
+| platform's own issuer | RS256, tenant's stored key | AWS Secrets Manager, `${SECRETS_MANAGER_KEY_PREFIX}/${tenantId}` |
+
+JWKS fetches are cached (5 min TTL) with **stale-while-revalidate**: if a refetch fails (network blip, endpoint down), the last successfully fetched key set is served rather than failing every request. On success, the authorizer injects `tenantId`, `userId`, and `authProvider` into the API Gateway authorizer context so downstream handlers can read them without re-decoding the token.
 
 ---
 

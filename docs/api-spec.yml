@@ -1,8 +1,8 @@
 openapi: 3.0.0
 info:
-  title: Comercial Castro — Platform API
+  title: CC Suite — Platform API
   description: |
-    REST API specification for the Comercial Castro operational platform.
+    REST API specification for the CC Suite operational platform.
 
     Each backend service exposes its own set of endpoints through API Gateway or Lambda URLs.
     All protected endpoints require a valid Keycloak JWT passed as `Authorization: Bearer <token>`.
@@ -24,7 +24,7 @@ info:
 
   version: 1.0.0
   contact:
-    name: Comercial Castro Development Team
+    name: CC Suite Development Team
 
 servers:
   - url: https://api.dev.comercialcastro.cl

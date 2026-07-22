@@ -1,6 +1,6 @@
-# Development Guide — Comercial Castro
+# Development Guide — CC Suite
 
-This guide provides instructions for setting up the local development environment for the Comercial Castro platform.
+This guide provides instructions for setting up the local development environment for the CC Suite platform.
 
 ---
 

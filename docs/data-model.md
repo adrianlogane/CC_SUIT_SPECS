@@ -1,6 +1,6 @@
-# Data Model — Comercial Castro
+# Data Model — CC Suite
 
-This document describes the business domain model for the Comercial Castro platform. Each module has its own database schema managed by its corresponding backend service. The database is hosted on Amazon RDS (PostgreSQL) inside the AWS VPC.
+This document describes the business domain model for the CC Suite platform. Each module has its own database schema managed by its corresponding backend service. The database is hosted on Amazon RDS (PostgreSQL) inside the AWS VPC.
 
 > **Note:** Field-level details should be updated as each service schema is reviewed. This document captures the known domain entities and their relationships at a business level.
 
@@ -38,7 +38,7 @@ This document describes the business domain model for the Comercial Castro platf
 
 ## 1. Master Data (cc_maestra — SAP proxy, read-only)
 
-Represents data sourced from SAP through WSO2 MI. These records are **never written** by Comercial Castro services.
+Represents data sourced from SAP through WSO2 MI. These records are **never written** by CC Suite services.
 
 ### Product (Artículo)
 - `sku` — SAP material number (primary key)
