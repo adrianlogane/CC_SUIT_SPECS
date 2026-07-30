@@ -269,6 +269,32 @@ Manages WebSocket connections for real-time notifications.
 
 ---
 
+## 11. Point of Sale Module (services-api-ventas + services-api-maestra — openspec change pos-punto-de-venta)
+
+New in-app POS (cashier UIs, offline sale queuing, real-time boleta-electronica, thermal
+printing). Distinct from the legacy **§9 POS Sync Module** above (`cc-pos-sync` /
+`integracion-api-pos`), which is a separate, pre-existing batch product/price sync to an
+external Advicom POS integration and is untouched by this module. Sale records themselves
+reuse the existing `sale_ventas`/`sale_detalle` tables (services-api-ventas) — no new sale
+entity was introduced.
+
+### FolioReservation (`sale_folio_reserva`, schema `ccsuite_ventas`)
+- `sucuId` — sucursal (part of composite primary key)
+- `cajaId` — caja/till (part of composite primary key)
+- `tipvId` — sale type (part of composite primary key)
+- `nextFolio` — next folio not yet reserved by any terminal for this key; atomically read-and-advanced (`SELECT ... FOR UPDATE`) on each reservation request, so concurrent offline terminals are always handed non-overlapping ranges
+
+### PosConfig fields on TenantConfig (`tenant_config`, schema `ccsuite_tenants`)
+Added to the existing per-tenant config row (same row as the pre-existing `sap_*`/`auth_*`/theming columns):
+- `posWsEnabled` — whether a boleta-electronica WebSocket provider is configured
+- `posWsUrl` — provider's `ws://`/`wss://` endpoint
+- `posWsTokenEnc` — KMS-encrypted auth token (never returned in plaintext by `GET /config/pos`)
+- `posPrinterModel` — thermal printer model, free text
+- `posPrinterInterface` — `usb` | `ethernet` | `bluetooth`
+- `posTicketShowQr` / `posTicketShowLogo` / `posTicketAutoCut` / `posTicketAdminDuplicate` — ticket formatting toggles
+
+---
+
 ## Entity Relationship Summary
 
 ```

@@ -54,6 +54,17 @@ tags:
     description: Master data from SAP (read-only)
   - name: Datamart
     description: Reporting and BI data
+  - name: Ventas
+    description: Sale recording (services-api-ventas) and POS folio range reservation
+  - name: POS
+    description: |
+      Point-of-sale (openspec change pos-punto-de-venta): checkout, offline
+      sync, real-time boleta-electronica via WebSocket (run from the
+      frontend, not documented here as an HTTP path — see design.md), and
+      thermal printing via the local pos-print-agent (see
+      03-frontEnd/pos-print-agent/README.md for its POST /print contract,
+      out of scope for this API Gateway spec since it's a localhost-only
+      process, not part of the platform API)
 
 paths:
 
@@ -179,6 +190,40 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+
+  /inventarios/dashboard/getDashboardStats:
+    get:
+      summary: Get aggregate inventory dashboard statistics
+      description: |
+        Read-only aggregate endpoint backing the Inventario Dashboard screen (frontend-stitch-design-alignment).
+        Actual implemented route on `inventario-api` (not the aspirational `cc-inventario-service` paths
+        used elsewhere in this document) — joins `ccsuite_inventario` and `ccsuite_maestra` at the
+        application level.
+      tags: [Inventario]
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema:
+            type: string
+          description: Tenant identifier to scope the aggregates to
+        - in: query
+          name: bajoStockThreshold
+          schema:
+            type: integer
+            default: 10
+          description: Optional low-stock threshold override; defaults to the system default (10) when omitted
+      responses:
+        '200':
+          description: Dashboard aggregates retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardStatsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   # ─────────────── OPERACIONES ───────────────
 
@@ -481,6 +526,95 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
 
+  # ─────────────── POS (pos-punto-de-venta) ───────────────
+
+  /ventas/folios/reservar:
+    post:
+      summary: Reserve an exclusive folio range for an offline POS terminal
+      description: |
+        Atomically reserves `cantidad` sequential folios for a given
+        {sucuId, cajaId, tipvId}, so concurrent offline terminals never
+        generate colliding folios. Called once per shift, while online, at
+        "Abrir Turno".
+      tags: [Ventas, POS]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sucuId, cajaId, tipvId, cantidad]
+              properties:
+                sucuId: { type: integer }
+                cajaId: { type: integer }
+                tipvId: { type: integer }
+                cantidad: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Folio range reserved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  folioDesde: { type: integer }
+                  folioHasta: { type: integer }
+        '400':
+          description: Missing or invalid fields
+
+  /config/pos:
+    get:
+      summary: Get the tenant's POS configuration
+      description: |
+        WebSocket boleta-electronica provider settings and thermal
+        printer/ticket formatting, mirroring the existing
+        /config/sap, /config/theming and /config/auth pattern. The
+        WebSocket auth token is never returned in plaintext.
+      tags: [Maestra, POS]
+      parameters:
+        - in: query
+          name: tenant
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: POS configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PosConfig'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Forbidden — admin role required
+    put:
+      summary: Save (partially or fully) the tenant's POS configuration
+      tags: [Maestra, POS]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tenantId]
+              properties:
+                tenantId: { type: string }
+                posWsUrl: { type: string, description: "ws:// or wss:// URL" }
+                posWsToken: { type: string, description: "Plaintext token; KMS-encrypted before storage, never echoed back" }
+                posPrinterModel: { type: string }
+                posPrinterInterface: { type: string, enum: [usb, ethernet, bluetooth] }
+                posTicketShowQr: { type: boolean }
+                posTicketShowLogo: { type: boolean }
+                posTicketAutoCut: { type: boolean }
+                posTicketAdminDuplicate: { type: boolean }
+      responses:
+        '200':
+          description: Configuration saved
+        '400':
+          description: Missing tenantId, invalid posWsUrl, or invalid posPrinterInterface
+        '403':
+          description: Forbidden — admin role required
+
 components:
 
   securitySchemes:
@@ -540,6 +674,47 @@ components:
           type: integer
         totalPages:
           type: integer
+
+    DashboardStatsResponse:
+      type: object
+      properties:
+        stockTotal:
+          type: number
+        valorInventario:
+          type: number
+        bajoStock:
+          type: integer
+        conteosPorLocal:
+          type: array
+          items:
+            type: object
+            properties:
+              sucoId:
+                type: integer
+              total:
+                type: integer
+        exhibidos:
+          type: array
+          items:
+            type: object
+            properties:
+              ubiId:
+                type: integer
+              ubiNombre:
+                type: string
+              total:
+                type: integer
+        crecimiento:
+          type: array
+          items:
+            type: object
+            properties:
+              mes:
+                type: string
+                description: "Month in YYYY-MM format"
+              total:
+                type: integer
+      required: [stockTotal, valorInventario, bajoStock, conteosPorLocal, exhibidos, crecimiento]
 
     StockRecord:
       type: object
@@ -860,3 +1035,28 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Supplier'
+
+    PosConfig:
+      type: object
+      description: Never includes the WebSocket auth token (posWsTokenEnc stays server-side).
+      properties:
+        enabled:
+          type: boolean
+        url:
+          type: string
+          nullable: true
+        printerModel:
+          type: string
+          nullable: true
+        printerInterface:
+          type: string
+          enum: [usb, ethernet, bluetooth]
+          nullable: true
+        ticketShowQr:
+          type: boolean
+        ticketShowLogo:
+          type: boolean
+        ticketAutoCut:
+          type: boolean
+        ticketAdminDuplicate:
+          type: boolean
