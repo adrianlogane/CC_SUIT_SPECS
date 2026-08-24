@@ -172,6 +172,71 @@ rather than assuming a shared `decodeToken` helper exists in the merged `utils` 
 not — no `auth.ts` was found in any of the 9 primary repos' `layers/utils`, only in `cc-auth-service`
 itself, which was kept separate).
 
+### `ccsuite_tenants` — centralized tenant identity, roles, permissions, module enablement
+
+Per `openspec/changes/tenant-users-centralization/` (design.md D1-D6): user identity, tenant
+membership, roles, permissions, per-tenant module enablement, and per-tenant configuration
+(theming, auth-provider selection) live in a dedicated database, `ccsuite_tenants`, defined in
+`Database/ccsuite_tenants.script.sql`. This supersedes two prior locations:
+
+- `co_usuarios`/`co_roles`/`co_usuario_rol` (previously in `operaciones`'s `cc_operaciones` schema) —
+  migrated into `ccsuite_tenants.users`/`roles`/`tenant_users`+`tenant_user_roles`.
+- `tenant_config`/`users` (previously in `ccsuite_maestra`, from the earlier `saas-platform-foundation`
+  work) — migrated into `ccsuite_tenants.tenant_config`/`users`, merged with the identity data above
+  into one `users` table (auth-credential columns + identity columns on the same row, keyed by `usu_id`).
+
+**Schema placement (design.md D1)**: `ccsuite_tenants` is a separate MySQL schema on the *same*
+instance/host as every other module schema, not a second connection. Models are registered with
+Sequelize's `schema: 'ccsuite_tenants'` option on the existing shared connection (see
+`cousuarios.model.ts`, `coroles.model.ts`, `tenantConfig.model.ts`, and the new `tenants.model.ts`/
+`tenantUsers.model.ts`/`tenantUserRoles.model.ts`/`permissions.model.ts`/`modules.model.ts`) — this
+keeps native Sequelize associations working across the schema boundary, and means most consuming
+handlers needed **zero code changes**: only files that bypassed Sequelize with raw SQL (`mysql2`
+connections in `auth-api/src/lib/db.ts` and the `tenantConfig.ts` files in `recepcion-api`,
+`services-api-oc`, `mermas-service`) had to be schema-qualified explicitly.
+
+**`usu_id` stays the join key** everywhere it was already used (`co_solicitud.usu_id`,
+`oc_*.usu_id`, `recepciones.recep_usu_id`, etc.) — these remain loose, unenforced cross-schema
+references (`docs/data-model.md`'s "Soft references" principle), since MySQL cannot FK across
+two schemas the way it can within one.
+
+**Module ↔ API-group mapping** (design.md D4, seeded in `ccsuite_tenants.script.sql`'s
+`modules` table):
+
+| `module_code` | API folder |
+|---|---|
+| `servicios-api-ope` | `servicios-api-ope` |
+| `inventario-api` | `inventario-api` |
+| `services-api-oc` | `services-api-oc` |
+| `recepcion-api` | `recepcion-api` |
+| `mermas-service` | `mermas-service` |
+| `services-api-tm` | `services-api-tm` |
+| `services-api-maestra` | `services-api-maestra` |
+| `auth-api` | `auth-api` |
+| `integracion-api-maestra` / `integracion-api-pos` / `integracion-api-ventas` | corresponding `integracion-api-*` folder |
+| `notificaciones-api-operaciones` / `notificaciones-api-ventas` | corresponding `notificaciones-api-*` folder |
+| `makepdf-api` | `makepdf-api` |
+| `services-api-ventas` | `services-api-ventas` |
+
+Enforcement is intended to live in the shared Lambda Authorizer (`auth-api/src/api/authorizer/authorizer.ts`,
+via `isModuleEnabled(tenantId, moduleCode)` in `auth-api/src/lib/db.ts`), gated on `process.env.MODULE_CODE`
+being set per API group's own Authorizer wiring. **That per-repo wiring does not exist yet** — every
+`serverless.yml`'s `authorizer` block is still commented out (a pre-existing gap documented in the
+consolidation change, not fixed here) — so today the check is a no-op.
+
+**Migration status**: Phase 1 only (additive — see `openspec/changes/tenant-users-centralization/tasks.md`
+section 11 for Phase 2, which drops the superseded `co_usuarios`/`co_roles`/`co_usuario_rol` and
+`ccsuite_maestra.tenant_config`/`users` tables once Phase 1 is verified in a real environment). No
+live database has been migrated in any environment yet — see
+[`tenant-users-migration-mapping.md`](../../16-CC_SUITE_SERVICES/reports/tenant-users-migration-mapping.md)
+for the row-count verification procedure to run once one is.
+
+**Known follow-up**: `Database/maestra.script.sql`'s `products` table has a same-schema FK to the
+soon-to-be-dropped `tenant_config` (`fk` on `products.tenant_id`) — Phase 2's `maestra.script.sql`
+changeset must drop that FK constraint (converting `products.tenant_id` to the same kind of loose
+cross-schema reference as everywhere else) before or alongside dropping `tenant_config`, not
+attempt to drop a table something else still FK's to.
+
 ## Utils Layer — Divergence Is the Norm, Not the Exception
 
 Unlike the model layer (where only 2 real collisions existed among 109 models), the utils layer's

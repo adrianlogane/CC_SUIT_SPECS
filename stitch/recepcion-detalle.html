@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Detalle de Recepción</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-primary': '#1b4ddb',
+                        'brand-secondary': '#0d2a84',
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .sidebar-gradient {
+            background: linear-gradient(to bottom, #1b4ddb, #0d2a84);
+        }
+    </style>
+</head>
+<body class="font-body text-slate-900 overflow-x-hidden">
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-64 sidebar-gradient text-white flex flex-col p-4 space-y-6 shadow-xl z-50">
+<div class="flex items-center space-x-3 px-2">
+<div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-white">dashboard</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-black text-white leading-tight">CC Suite</h1>
+<p class="text-[10px] font-label font-medium text-white/60 tracking-wider uppercase">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items Mapping from JSON -->
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body text-sm">Operaciones</span>
+</a>
+<!-- Active Item: Órdenes de Compra -->
+<a class="flex items-center space-x-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-xl text-white font-bold scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-body text-sm">Órdenes de Compra</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-body text-sm">Traslado Mercancía</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body text-sm">Inventario</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span class="font-body text-sm">Mermas</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body text-sm">Configuración</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-white/10 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body text-sm">Ayuda</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white transition-all duration-200 hover:bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body text-sm">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 glass-panel border-b border-white/40 z-40 flex items-center justify-between px-8 shadow-sm">
+<div class="flex items-center space-x-4">
+<nav class="flex items-center space-x-2 text-sm font-label text-gray-500">
+<span class="hover:text-brand-primary cursor-pointer transition-colors">Órdenes de Compra</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="hover:text-brand-primary cursor-pointer transition-colors">Recepciones</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-brand-primary font-bold">Detalle #REC-9823</span>
+</nav>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative">
+<span class="material-symbols-outlined text-brand-primary cursor-pointer hover:scale-110 transition-transform">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</div>
+<div class="flex items-center space-x-3 pl-6 border-l border-gray-200">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-slate-800">Ana Sánchez</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Administrador</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-brand-primary/20 object-cover shadow-sm" data-alt="A professional headshot of a female business administrator with a friendly expression, set against a clean studio background with soft directional lighting. The aesthetic is corporate yet approachable, featuring a neutral color palette that complements a modern UI design. High-resolution photography with a slight depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAscbEnkVNuk8PKQaMeDgbvUj3C7hp5fecmy8cIVDecplxwkRZO7t5Xvrjt5t-roYfNilA74YWHt_EP8i5ifQ0YW5olXkO5tV6B9TObw-I4KfRZ4tp6CJGzchovo_jTHr9U6pzQ5WWLbDTzZEGTclBQxFg20kgfQDCusxV8AjvEn3yCWpC5pKSyRE3B-VOEVkHv38O0spEwig53ehoDmIZMOi2GmsPEFnDJPB8DfshhT2I9dicuHtamfJKXwI2MiEhktfHL-hAhPsuy"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div class="flex items-center space-x-4">
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Detalle de Recepción <span class="text-brand-primary">#REC-9823</span></h2>
+<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold font-label flex items-center space-x-1">
+<span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+<span>Completado</span>
+</span>
+</div>
+<div class="flex items-center space-x-3">
+<button class="flex items-center space-x-2 px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Imprimir</span>
+</button>
+<button class="flex items-center space-x-2 px-4 py-2 bg-brand-primary text-white rounded-lg text-sm font-medium hover:bg-brand-secondary transition-all shadow-md hover:shadow-brand-primary/20">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Exportar PDF</span>
+</button>
+</div>
+</div>
+<!-- Info Grid Card (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+<div class="lg:col-span-3 glass-panel rounded-2xl p-6 shadow-lg shadow-brand-primary/5 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-4">
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-wider mb-1">Folio OC</p>
+<a class="text-lg font-headline font-bold text-brand-primary hover:underline flex items-center space-x-1" href="#">
+<span>#OC-9823</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-wider mb-1">Proveedor</p>
+<p class="text-base font-semibold text-slate-800">Global Tech Solutions</p>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-wider mb-1">Encargado</p>
+<div class="flex items-center space-x-3">
+<img class="w-8 h-8 rounded-full object-cover border border-brand-primary/10" data-alt="A portrait of a male logistics manager with a confident expression, wearing a smart casual polo shirt. The lighting is warm and professional, suggesting a bright office environment. The style is clean and modern, suitable for a B2B back-office application user profile. High-quality commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtM4MmThwL7EH9GTcY4c3H9f2gK_f08BnLSybw9Iea5Yx_P8ZTGjhP7gAAStYmD9qYkdMF3SEcVujysVs-qqDW20BLkhbFLPoDnk0n3Bq7qAx4eF7C3dd2yXZ5JudjbCTgRgK6EThph0V8yWUWF8_FBxTq-PGsL1vwVDsoSxtl-9ic2yDb_sN31yrpGEJ34aQemdJgi1tdudcawYez3hZiUznUrmQtuUG9QIDo3xsDCemwEfCgLyTsqn0XJPstWKoKWf37P2xNnygn"/>
+<span class="text-base font-semibold text-slate-800">Carlos Méndez</span>
+</div>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-wider mb-1">Responsable</p>
+<div class="flex items-center space-x-3">
+<img class="w-8 h-8 rounded-full object-cover border border-brand-primary/10" data-alt="A professional headshot of a female business administrator with a friendly expression, set against a clean studio background with soft directional lighting. The aesthetic is corporate yet approachable, featuring a neutral color palette that complements a modern UI design. High-resolution photography with a slight depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtpnJayvQ4SBZdKpkXmpHB5AgkMy2gMQ4uzjTK2vJoMvq2XZC15It3SezBvcuHphsCkbqKMDYIlD4MuOvPb4BiAuz87ejA_wKeVCUzWmnASslFqfQu4JXzqBdR5_UWCW8_SHYnYDXs7FQFbOXW7WpQWyRypeU8-sjTl628HyLkBrrUEO0dZLhOLf1er5zqV_3AJc47HUTpIuHnEApqGsdWvUO_7gANRtKBezbOT0ecQv7k54a1pwJWZkE1HT3JoRinX-4eSBFeDSYb"/>
+<span class="text-base font-semibold text-slate-800">Ana Sánchez</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 border-l border-slate-200/50 pl-8 hidden md:block">
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-wider mb-1">Fecha Recepción</p>
+<p class="text-base font-semibold text-slate-800">24 Oct, 2023</p>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-wider mb-1">Método de Envío</p>
+<p class="text-base font-semibold text-slate-800">Logística Propia</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats/Quick Info Small Card -->
+<div class="glass-panel rounded-2xl p-6 shadow-lg shadow-brand-primary/5 flex flex-col justify-center bg-brand-primary text-white border-none">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-label uppercase font-bold tracking-widest text-white/70">Total Recibido</span>
+<span class="material-symbols-outlined text-white/40">inventory</span>
+</div>
+<h3 class="text-4xl font-headline font-black">13 <span class="text-xl font-normal opacity-70">unidades</span></h3>
+<div class="mt-4 pt-4 border-t border-white/20">
+<p class="text-xs text-white/80">92% de la orden completada</p>
+<div class="w-full bg-white/20 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-white h-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Tabs -->
+<div class="glass-panel rounded-2xl shadow-xl shadow-brand-primary/5 overflow-hidden">
+<div class="flex border-b border-white/40 bg-white/50 px-6">
+<button class="px-6 py-4 text-sm font-bold font-headline border-b-2 border-brand-primary text-brand-primary transition-all" id="tab-cuadro" onclick="switchTab('cuadro')">
+                    Cuadro Comparativo
+                </button>
+<button class="px-6 py-4 text-sm font-medium font-headline border-b-2 border-transparent text-slate-500 hover:text-brand-primary transition-all" id="tab-credito" onclick="switchTab('credito')">
+                    Notas de Crédito
+                </button>
+</div>
+<!-- Tab: Cuadro Comparativo -->
+<div class="p-6 block" id="content-cuadro">
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="text-left border-b border-slate-200">
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">SKU</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Producto</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold text-center">Cant. Solicitada</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold text-center">Cant. Recibida</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold text-center">Diferencia</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Estado</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="group hover:bg-brand-primary/5 transition-colors">
+<td class="py-4 font-label text-sm text-slate-500">CH-ERG-001</td>
+<td class="py-4">
+<p class="font-semibold text-slate-800 text-sm">Silla Ejecutiva ErgoPro</p>
+<p class="text-[10px] text-slate-400 font-medium">Categoría: Mobiliario</p>
+</td>
+<td class="py-4 text-center font-bold text-sm">5</td>
+<td class="py-4 text-center font-bold text-sm text-brand-primary">5</td>
+<td class="py-4 text-center font-bold text-sm text-emerald-600">0</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
+                                        Coincide
+                                    </span>
+</td>
+<td class="py-4 text-right">
+<button class="text-slate-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-brand-primary/5 transition-colors">
+<td class="py-4 font-label text-sm text-slate-500">PK-LIM-045</td>
+<td class="py-4">
+<p class="font-semibold text-slate-800 text-sm">Pack Limpieza Industrial</p>
+<p class="text-[10px] text-slate-400 font-medium">Categoría: Suministros</p>
+</td>
+<td class="py-4 text-center font-bold text-sm">10</td>
+<td class="py-4 text-center font-bold text-sm text-amber-600">8</td>
+<td class="py-4 text-center font-bold text-sm text-rose-600">-2</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-100">
+                                        Discrepancia
+                                    </span>
+</td>
+<td class="py-4 text-right">
+<button class="text-slate-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Tab: Notas de Crédito -->
+<div class="p-6 hidden" id="content-credito">
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="text-left border-b border-slate-200">
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Folio</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Fecha</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Monto</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Motivo</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold">Estado</th>
+<th class="pb-4 font-label text-xs uppercase tracking-wider text-slate-400 font-bold text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="group hover:bg-brand-primary/5 transition-colors">
+<td class="py-4 font-bold text-brand-primary text-sm">#NC-452</td>
+<td class="py-4 text-sm text-slate-600">25 Oct 2023</td>
+<td class="py-4 text-sm font-bold text-slate-800">$25.000</td>
+<td class="py-4 text-sm text-slate-600 italic">Faltante en recepción (Pack Limpieza)</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100">
+                                        Pendiente
+                                    </span>
+</td>
+<td class="py-4 text-right">
+<button class="text-slate-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-8 p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-center">
+<button class="flex items-center space-x-2 text-brand-primary font-semibold text-sm hover:underline">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Generar nueva nota de crédito</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Summary (Subtle) -->
+<div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 glass-panel p-4 rounded-xl border border-white/40">
+<div class="flex items-center space-x-2 text-slate-500 text-sm">
+<span class="material-symbols-outlined text-amber-500">warning</span>
+<p>Se detectó <span class="font-bold text-slate-800">1 discrepancia</span> que requiere regularización administrativa.</p>
+</div>
+<div class="flex items-center space-x-4">
+<div class="text-right">
+<p class="text-xs font-label text-slate-400 uppercase">Subtotal Recepción</p>
+<p class="text-lg font-bold text-slate-800">$1.245.000 <span class="text-xs text-slate-400 font-normal">CLP</span></p>
+</div>
+<button class="px-6 py-2 bg-brand-primary text-white rounded-lg font-bold text-sm hover:shadow-lg hover:shadow-brand-primary/20 transition-all">
+                    Finalizar Gestión
+                </button>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tab) {
+            const tabCuadro = document.getElementById('tab-cuadro');
+            const tabCredito = document.getElementById('tab-credito');
+            const contentCuadro = document.getElementById('content-cuadro');
+            const contentCredito = document.getElementById('content-credito');
+
+            if (tab === 'cuadro') {
+                tabCuadro.classList.add('border-brand-primary', 'text-brand-primary');
+                tabCuadro.classList.remove('border-transparent', 'text-slate-500');
+                tabCredito.classList.add('border-transparent', 'text-slate-500');
+                tabCredito.classList.remove('border-brand-primary', 'text-brand-primary');
+                
+                contentCuadro.classList.remove('hidden');
+                contentCredito.classList.add('hidden');
+            } else {
+                tabCredito.classList.add('border-brand-primary', 'text-brand-primary');
+                tabCredito.classList.remove('border-transparent', 'text-slate-500');
+                tabCuadro.classList.add('border-transparent', 'text-slate-500');
+                tabCuadro.classList.remove('border-brand-primary', 'text-brand-primary');
+
+                contentCredito.classList.remove('hidden');
+                contentCuadro.classList.add('hidden');
+            }
+        }
+
+        // Simple scale interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.98)');
+            btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+            btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

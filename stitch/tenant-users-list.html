@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Mantenedor de Usuarios de Tenant</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: "#1b4ddb",
+                secondary: "#3b82f6",
+                accent: "#06b6d4"
+              }
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              headline: ["Manrope", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Hanken Grotesk", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .bg-gradient-mesh {
+        background-color: #f8fafc;
+        background-image: 
+          radial-gradient(at 0% 0%, hsla(220,100%,95%,1) 0, transparent 50%), 
+          radial-gradient(at 50% 0%, hsla(190,100%,95%,1) 0, transparent 50%), 
+          radial-gradient(at 100% 0%, hsla(210,100%,95%,1) 0, transparent 50%);
+      }
+    </style>
+</head>
+<body class="bg-gradient-mesh min-h-screen font-body text-slate-800">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary shadow-lg shadow-brand-primary/5 flex flex-col p-4 gap-2 z-50">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div>
+<h1 class="text-2xl font-headline font-extrabold text-white leading-tight">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-wider text-white/60 font-label">Back-office Management</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-all rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Operaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-all rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span>Órdenes de Compra</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-all rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span>Traslado Mercancía</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-all rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-all rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span>Mermas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold font-label mt-auto" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 flex justify-between items-center px-8 z-40 shadow-sm shadow-brand-primary/5">
+<div class="flex items-center w-1/3">
+<div class="relative w-full max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Buscar..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold font-headline text-brand-primary">Admin Tenant</p>
+<p class="text-[11px] text-slate-500 font-label leading-none">Global Administrator</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-brand-primary/20 p-0.5">
+<img class="w-full h-full rounded-full object-cover" data-alt="A professional headshot of a Hispanic male corporate executive in a modern office setting. He is wearing a crisp white shirt and navy blazer, smiling warmly. The lighting is soft and natural, emphasizing a high-end corporate aesthetic with a blurred tech-office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSBaCqvJ2w05_gG3arjYlZEVskhMicpL1txWYSO0ZgIYQamL3Um1Y3XfdUo2lZUT_o4ijQ6VuYuBPV1xcUBBRHdc_MZ95u3uY_oJqvBNW4PRG3dbTW0a8l_WnwdamrsvYAVFV-faNmdq75K4fJ2aZ5_kkmDPVdHfDj0WQmaOX-qXoo6MdM0M5X6NAT32VHxSSexwfTEMDznfvNM1Monyxax_ZaS9Qt7yH_4WPsolljPKwmO_rpI58yet49E7sT_U3qAIBRbGULyitr"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-10 pb-12">
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-xs text-slate-500 mb-2 font-label uppercase tracking-widest">
+<a class="hover:text-brand-primary" href="#">Configuración</a>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-brand-primary font-bold">Gestión de Usuarios</span>
+</nav>
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Mantenedor de Usuarios de Tenant</h2>
+<p class="text-slate-500 mt-1 font-body">Administre los permisos, roles y accesos de los colaboradores de su organización.</p>
+</div>
+<button class="flex items-center gap-2 bg-brand-primary hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-medium shadow-lg shadow-brand-primary/25 transition-all hover:-translate-y-0.5 active:scale-95" onclick="toggleModal('modal-create')">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label">Nuevo Usuario</span>
+</button>
+</div>
+<!-- Data Table Glass Card -->
+<div class="glass-card rounded-2xl overflow-hidden shadow-xl shadow-brand-primary/5">
+<div class="p-6 border-b border-white/40 flex justify-between items-center bg-white/30">
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span>Filtrar</span>
+</button>
+<div class="relative">
+<select class="appearance-none bg-white border border-slate-200 rounded-lg pl-4 pr-10 py-2 text-sm font-medium text-slate-700 focus:ring-brand-primary/20">
+<option>Todos los Roles</option>
+<option>Admin</option>
+<option>Editor</option>
+<option>Lector</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-sm">expand_more</span>
+</div>
+</div>
+<div class="text-sm text-slate-500">
+                    Mostrando <span class="font-bold text-slate-900">4</span> de <span class="font-bold text-slate-900">24</span> usuarios
+                </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 text-slate-400 text-[11px] uppercase tracking-[0.15em] font-label">
+<th class="px-8 py-4 font-semibold">Nombre</th>
+<th class="px-8 py-4 font-semibold">E-mail</th>
+<th class="px-8 py-4 font-semibold">Rol</th>
+<th class="px-8 py-4 font-semibold text-center">Estado</th>
+<th class="px-8 py-4 font-semibold text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/40">
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl overflow-hidden ring-2 ring-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young professional woman with glasses and brown hair, wearing a stylish beige blazer. She is looking at the camera with a confident and friendly expression. The background is a clean, bright, modern minimalist office space with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW2Di85fFfAwKwaMy43Zz3oZdv7wtwmw37I-_ONk_UGDtbQDP5IXbxs5nVMVUxp2LTYgSUOp3rRa6huV0v7oukOQuu6_hrVutzxFLQvfaUImFvvFLv3M3exn8DWPd0HOlap6Qx8cO2rlJIoa28CBc_fx059de4mSSwnfzXoC4bLRknYF3FEluIEHpfswjqaZtF_3kST5LvbIrl9AfTQ-904rSv7HRrH1_srTmCwlHnQCa1JLt3Yl8HK86aHH7OIW-ycHhPWprZR9bF"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 font-headline">Elena Martínez</p>
+<p class="text-xs text-slate-500">Logística Global</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-body text-slate-600">elena.m@ccsuite.com</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold font-label border border-blue-100">
+                                    Admin
+                                </span>
+</td>
+<td class="px-8 py-5 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold font-label border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Activo
+                                </span>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all" onclick="toggleModal('modal-confirm')">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl overflow-hidden ring-2 ring-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A portrait of a middle-aged male software engineer with a beard, wearing a charcoal grey sweater. He has a thoughtful expression. The style is professional and clean, set against a blurred background of a modern workspace with soft cyan and blue lighting accents consistent with the CC Suite brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0_qq395sT5sQ2VpOyZv94I-vfMpjRwuE1w2hRiqMW_L7sSqrGBk5PwGXIgnnbP-JCKuiB4Uk1EVOisjAtVXeY0dimZFkNSkeTrdle3Nx79zNJ3NTbmEfdsi5cGlDSz8AcFPznpsp7v8MkIrDDXyjHXieqpOJ0Y9UK4f6oMRdoGtAvUQgMHUo92qTxKW0jqfdDKs24ejxiYLvcjovCnmUUXQojsEwyAWNeHZ-1_Sciir30dP03CGl90nZDtg4rCobd210FGTQ6fQw"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 font-headline">Ricardo Soto</p>
+<p class="text-xs text-slate-500">Inventario Central</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-body text-slate-600">r.soto@ccsuite.com</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold font-label border border-purple-100">
+                                    Editor
+                                </span>
+</td>
+<td class="px-8 py-5 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold font-label border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Activo
+                                </span>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all" onclick="toggleModal('modal-confirm')">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl overflow-hidden ring-2 ring-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Headshot of a professional young woman with short dark hair, wearing a white button-down shirt. She is in a bright, airy office with large windows behind her. The image has a fresh, energetic feel with soft shadows and high-key lighting, matching a clean B2B software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuwxvEhafi2dEr4ao6k48c-vnselfEg0F322Q745Jde34YQN4XaRehs6NxNl7Yd06jlDk9IPLmzVONy2S467ETrwlth_VWgSeihCMDUuFyHbYMO1DpBRcvCdFVFa0FsggYsVdoxQWHkoDfPbqgCtt7ks5NSm86DoNIXf3alZ-qvkwPt2NvxsroQb1K-QhD6hs5MO_tRAJ2b2eLobepap1QhfnhQb6B1HLIvn5Jg_bGO0-2tka-5VtTl_E43ToxGybfHPeel81lgxIb"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 font-headline">Ana Lucía Rojas</p>
+<p class="text-xs text-slate-500">Finanzas</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-body text-slate-600">ana.rojas@ccsuite.com</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold font-label border border-amber-100">
+                                    Lector
+                                </span>
+</td>
+<td class="px-8 py-5 text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold font-label border border-slate-200">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    Inactivo
+                                </span>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all" onclick="toggleModal('modal-confirm')">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 bg-white/20 border-t border-white/40 flex items-center justify-between">
+<p class="text-sm font-label text-slate-500">Página 1 de 3</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 rounded-lg bg-white text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center border border-brand-primary bg-brand-primary text-white rounded-lg font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 bg-white text-slate-600 hover:border-brand-primary hover:text-brand-primary transition-all rounded-lg">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 bg-white text-slate-600 hover:border-brand-primary hover:text-brand-primary transition-all rounded-lg">3</button>
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 bg-white text-slate-600 hover:border-brand-primary hover:text-brand-primary transition-all rounded-lg">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Create User -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4" id="modal-create">
+<div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal('modal-create')"></div>
+<div class="relative bg-white/90 backdrop-blur-2xl rounded-2xl w-full max-w-lg shadow-2xl border border-white/40 overflow-hidden transform transition-all animate-in fade-in zoom-in duration-300">
+<div class="px-8 pt-8 pb-4 flex justify-between items-center">
+<h3 class="text-xl font-headline font-bold text-slate-900">Nuevo Usuario del Tenant</h3>
+<button class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-900 transition-colors" onclick="toggleModal('modal-create')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 pt-0">
+<p class="text-sm text-slate-500 mb-6 font-body">Complete la información para registrar un nuevo integrante en el equipo.</p>
+<form class="space-y-5">
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1.5 font-label">Nombre Completo</label>
+<input class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Ej. Juan Perez" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1.5 font-label">Correo Electrónico</label>
+<input class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="juan.perez@empresa.com" type="email"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1.5 font-label">Asignar Rol</label>
+<div class="grid grid-cols-3 gap-3">
+<label class="relative flex items-center justify-center px-4 py-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-all has-[:checked]:border-brand-primary has-[:checked]:bg-brand-primary/5">
+<input checked="" class="sr-only" name="role" type="radio"/>
+<div class="text-center">
+<p class="text-xs font-bold font-headline text-slate-900">Admin</p>
+</div>
+</label>
+<label class="relative flex items-center justify-center px-4 py-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-all has-[:checked]:border-brand-primary has-[:checked]:bg-brand-primary/5">
+<input class="sr-only" name="role" type="radio"/>
+<div class="text-center">
+<p class="text-xs font-bold font-headline text-slate-900">Editor</p>
+</div>
+</label>
+<label class="relative flex items-center justify-center px-4 py-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-all has-[:checked]:border-brand-primary has-[:checked]:bg-brand-primary/5">
+<input class="sr-only" name="role" type="radio"/>
+<div class="text-center">
+<p class="text-xs font-bold font-headline text-slate-900">Lector</p>
+</div>
+</label>
+</div>
+</div>
+</form>
+<div class="mt-8 flex gap-3">
+<button class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-all" onclick="toggleModal('modal-create')">
+                        Cancelar
+                    </button>
+<button class="flex-1 rounded-xl bg-brand-primary px-4 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/20 hover:bg-blue-700 transition-all">
+                        Crear Usuario
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal: Deactivate Confirmation -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4" id="modal-confirm">
+<div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal('modal-confirm')"></div>
+<div class="relative bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden p-8 text-center transform transition-all animate-in fade-in slide-in-from-bottom-4 duration-300">
+<div class="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-4xl">warning</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-slate-900 mb-2">¿Confirmar Desactivación?</h3>
+<p class="text-slate-500 text-sm font-body mb-8">Esta acción restringirá el acceso del usuario inmediatamente. Podrá reactivarlo más tarde desde el panel de administración.</p>
+<div class="flex gap-3">
+<button class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-all" onclick="toggleModal('modal-confirm')">
+                    Cancelar
+                </button>
+<button class="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/20 hover:bg-red-700 transition-all" onclick="toggleModal('modal-confirm')">
+                    Confirmar
+                </button>
+</div>
+</div>
+</div>
+<script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Keyboard support for ESC key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('[id^="modal-"]').forEach(m => {
+                    m.classList.add('hidden');
+                    m.classList.remove('flex');
+                });
+            }
+        });
+    </script>
+</body></html>

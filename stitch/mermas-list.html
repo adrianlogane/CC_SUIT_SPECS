@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Gestión de Mermas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: "#1b4ddb",
+                secondary: "#0ea5e9",
+              }
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              headline: ["Manrope", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Hanken Grotesk", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .page-bg {
+        background: radial-gradient(circle at top left, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body class="font-body text-slate-900 h-full overflow-hidden page-bg">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary border-r border-white/20 shadow-lg shadow-brand-primary/5 flex flex-col h-full py-6 px-4 z-50">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/30">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-bold text-white tracking-tight">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-widest text-white/60 font-bold">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Operaciones -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 transition-colors rounded-lg font-headline text-white font-medium group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95 duration-150">dashboard</span>
+<span class="text-sm">Operaciones</span>
+</a>
+<!-- Órdenes de Compra -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 transition-colors rounded-lg font-headline text-white font-medium group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95 duration-150">shopping_cart</span>
+<span class="text-sm">Órdenes de Compra</span>
+</a>
+<!-- Traslado Mercancía -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 transition-colors rounded-lg font-headline text-white font-medium group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95 duration-150">local_shipping</span>
+<span class="text-sm">Traslado Mercancía</span>
+</a>
+<!-- Inventario -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 transition-colors rounded-lg font-headline text-white font-medium group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95 duration-150">inventory_2</span>
+<span class="text-sm">Inventario</span>
+</a>
+<!-- Mermas (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold font-headline transition-colors group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95 duration-150" style="font-variation-settings: 'FILL' 1;">delete_sweep</span>
+<span class="text-sm">Mermas</span>
+</a>
+<!-- Configuración -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 transition-colors rounded-lg font-headline text-white font-medium group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-95 duration-150">settings</span>
+<span class="text-sm">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full border-2 border-white/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a corporate executive in a light blue button-down shirt. The background is a soft, out-of-focus modern office setting with cool tones. High-quality lighting highlights the subject's friendly expression, fitting a premium B2B SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5SI8mQUg8KYjvcsk8SdolMUtUT75OzHQIsjB2vb-2WV9TCAiO8smN1gyOdlxuKsmS0tylmUBL5RXcRhHxCXSUHBaxSjRv4lLMCrkGAFy_QTaavGAQeRup2m4ftnA5Znmvz5dmtSnI4e_Gprd2UjgSor3xv3kG7pnLcgzFL3qeMi-EP2qmmGE0njlt_GD1WEj55UHfezdM-8F0y3YT_3g08xp8Ehu8D_sfyDAtKcFkMyF0-O9QkxhFUc4gW2CQ0oGxRb1NBdQ3c9A-"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-white text-sm font-bold truncate">Carlos Mendoza</p>
+<p class="text-white/60 text-xs truncate">Admin General</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="pl-64 flex flex-col h-screen overflow-hidden relative">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 flex justify-between items-center px-8 w-full z-40 shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100/50 border-none rounded-full text-sm focus:ring-2 focus:ring-brand-primary/20 focus:bg-white transition-all" placeholder="Buscar por folio o responsable..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-slate-500 hover:text-brand-primary transition-all active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="text-slate-500 hover:text-brand-primary transition-all active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<span class="font-body text-sm font-medium text-slate-600 group-hover:text-brand-primary transition-colors">CC Suite Corp</span>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 overflow-y-auto pt-24 pb-12 px-8">
+<!-- Breadcrumbs & Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 text-xs font-label text-slate-500 mb-2">
+<span class="hover:text-brand-primary cursor-pointer">Mermas</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-brand-primary font-medium">Listado</span>
+</nav>
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Gestión de Mermas</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filtrar
+                    </button>
+<button class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-lg">refresh</span>
+                        Actualizar
+                    </button>
+<button class="flex items-center gap-2 rounded-lg bg-brand-primary px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-all shadow-lg shadow-brand-primary/20 active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Registrar Merma
+                    </button>
+</div>
+</div>
+<!-- Summary Cards Bento-ish Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="glass-card p-6 rounded-2xl shadow-lg shadow-brand-primary/5 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-brand-primary/5 rounded-full blur-2xl group-hover:bg-brand-primary/10 transition-colors"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<h3 class="font-label font-semibold text-slate-500">Mermas del Mes</h3>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-extrabold text-slate-900">124</span>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl shadow-lg shadow-brand-primary/5 relative overflow-hidden group border-brand-primary/10">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-colors"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center text-cyan-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<h3 class="font-label font-semibold text-slate-500">Valor Estimado</h3>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-extrabold text-slate-900">$12,450</span>
+<span class="text-xs font-medium text-slate-400">MXN</span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl shadow-lg shadow-brand-primary/5 border-amber-100 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-500/5 rounded-full blur-2xl group-hover:bg-amber-500/10 transition-colors"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h3 class="font-label font-semibold text-slate-500">Estado Crítico</h3>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-extrabold text-slate-900">8</span>
+<span class="text-xs font-medium text-amber-600">Pendientes de revisión</span>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="glass-card rounded-2xl shadow-xl shadow-brand-primary/5 overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-100 bg-slate-50/30">
+<th class="px-6 py-4 text-xs font-label font-bold text-slate-400 uppercase tracking-wider">Folio</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-slate-400 uppercase tracking-wider">Estado</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-slate-400 uppercase tracking-wider">Fecha emisión</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-slate-400 uppercase tracking-wider">Responsable</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-slate-400 uppercase tracking-wider">Cantidad</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-slate-400 uppercase tracking-wider text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono font-bold text-brand-primary bg-blue-50 px-2 py-1 rounded">#MRM-1024</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Pendiente
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">25 Oct, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Close-up headshot of a middle-aged woman with glasses and professional attire. Soft bokeh background of a brightly lit corporate environment. The image is clean, sharp, and consistent with a high-end business application user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeb45pQBDJNzix_NyL3cd21OHAdjr2j95Rnofv_tHA0qZZyZk0_25aLT0c5LrCzm3-tS0K3qdMuk3gI2JEk65bEw1SXVUGJVmbXvanYPjr1l7Y9rWjMacwRucPa-jaPuBMZMWcKaivx-_DHPLfd1Oohmal6h06JLfTEBvdtqy-K0O-QGaXXGdVu7FW4YCE60v8nbDkTOj3y_jXdMh7KVCvK6m97GqfXn5qF1KqLvk0oRJspm7llJAef_GP_KeGy6Kf1mUzwpJd6RJx"/>
+</div>
+<span class="text-sm font-medium text-slate-700">Ana Lucía Torres</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900">45.0 <span class="text-slate-400 font-normal">kg</span></span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-blue-50 rounded-lg transition-all active:scale-90">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono font-bold text-brand-primary bg-blue-50 px-2 py-1 rounded">#MRM-1023</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        Aprobada
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">24 Oct, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Headshot of a young professional man with a friendly smile, short beard, wearing a white shirt. Minimalist light grey background. High resolution, professional studio lighting, part of a consistent user interface avatar set." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbFGwQXvzhb3b8LHK4mSz02XmQwTHtDomGEbyr-qc-w190CbRFwqexDMHQYH3wPHpCKMtlVNwU11wuJukKwNo7-tTZ6o7zEuZW6-IHsjjIupoIW0DcCo7VvEqnEXIBVZUFGwXeobQLFpowvtaRqnT0iEMxyIUAwGoCR6bvbC5HMvp3LCypOYhsiMZH-jORu1-EJSN65V-E6oZaGLrG5PDP4sAB_GUSrmkwTXDzkbfNyq1kiQHaldVjdLruxxSVlziOqKpUNC6Iv5LD"/>
+</div>
+<span class="text-sm font-medium text-slate-700">Roberto Gómez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900">12.5 <span class="text-slate-400 font-normal">units</span></span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-blue-50 rounded-lg transition-all active:scale-90">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono font-bold text-brand-primary bg-blue-50 px-2 py-1 rounded">#MRM-1022</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                        Rechazada
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">23 Oct, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a woman with dark hair tied back, wearing a black blazer. She has a confident expression. Soft natural office lighting. High-end photography for corporate directory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHinL6LMViI66rMMmKJoyNDaGkRJONCzFYqO39WwGM8Bo1zjUIAVLHk3Xps_G4XAorvN5FxlPt5XdpQn_yAD5N0CUgEUJkz4bVhtXETBscUQWtU3hTKriV3EsChJQdDIlj3ywnBZiWm_7x77nQAkz_G7wBUWQEcQMkPhslMkKAed4Ij3cLUldWy2PgrY0zhp_0lcOmh0HKQBYz5PFVQmdvgBvPTpWB1jZ4NNFbbokge0YFK-ldtfV-9TEX41qR6Q_2liAi61zqsb9Z"/>
+</div>
+<span class="text-sm font-medium text-slate-700">Elena Martínez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900">8.0 <span class="text-slate-400 font-normal">kg</span></span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-blue-50 rounded-lg transition-all active:scale-90">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono font-bold text-brand-primary bg-blue-50 px-2 py-1 rounded">#MRM-1021</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        Aprobada
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">22 Oct, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young man with glasses, light brown hair, wearing a navy blue sweater. Modern startup office background with warm lighting. Professional and high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW7Yseyk570epiNY_DW0b8XmuVOwhdXEa8_r2LqpS__3MdXXRscTcFFaPISRJ23WqG-81rAle98PYN9SSLa8Ky7vv5rd3dGhmWzLN_WRRW27ARvXal1GaBd9aGa1Op3Fg_xWY6GCVo9ogt6bm2AS99DTkT7cQb9kWuTBO2fZN-MZHEt8gtsOvbxtFB1Pp5yTRUMQLqyIVXzljZfUhWRlVWrpxygOzOPSWkz1CWeCGlYgN9sQBtZ5OIXVYAAHhW7rQNHHF0UJfwzcqd"/>
+</div>
+<span class="text-sm font-medium text-slate-700">Julian Casillas</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900">110.0 <span class="text-slate-400 font-normal">units</span></span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-blue-50 rounded-lg transition-all active:scale-90">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono font-bold text-brand-primary bg-blue-50 px-2 py-1 rounded">#MRM-1020</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Pendiente
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">22 Oct, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="Portrait of an older Hispanic gentleman with graying hair, wearing a polo shirt. He has a kind, experienced expression. The photo is set against a clean, off-white wall with soft shadow play." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxZjbIyOf0OzT2Ab1Kr7vzTUtJij-mtXfYKO8w-mYtGB_i0vrMbSyCxEEi-gDGcMX4SFlD_FVTZsTEy9DfFaNz4UvRayGcE_K6L7l3lmiVYD1vHs9RtMwypCBSATaJVKa6PwWzrnSPWecLzwk2YFojqm22FJFYs8yq8mO970Gj1etTwttLfV47V4bvio25LP9uMHRdl3SvV3kdXGq2D_ZJhNrwnX5nVm5KqUBLdzjrSrW1hP5qKax_qY-10ESLxO7FC7fABc6R8XVV"/>
+</div>
+<span class="text-sm font-medium text-slate-700">Ricardo Silva</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900">3.2 <span class="text-slate-400 font-normal">kg</span></span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-blue-50 rounded-lg transition-all active:scale-90">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Section -->
+<div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/30">
+<p class="text-sm font-label font-medium text-slate-500">
+                        Mostrando <span class="text-slate-900">1-5</span> de <span class="text-slate-900">42</span> resultados
+                    </p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-brand-primary transition-all disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-brand-primary text-white font-bold text-sm shadow-md shadow-brand-primary/20">1</button>
+<button class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-600 font-medium text-sm hover:border-brand-primary hover:text-brand-primary transition-all">2</button>
+<button class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-600 font-medium text-sm hover:border-brand-primary hover:text-brand-primary transition-all">3</button>
+<span class="text-slate-400 px-1">...</span>
+<button class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-600 font-medium text-sm hover:border-brand-primary hover:text-brand-primary transition-all">9</button>
+<button class="p-2 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-brand-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight Footer (Bento Style) -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="glass-card p-6 rounded-2xl border-brand-primary/5 flex items-center gap-6 group hover:border-brand-primary/20 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center text-white shadow-lg shadow-brand-primary/20">
+<span class="material-symbols-outlined text-3xl">picture_as_pdf</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-slate-900">Reporte Mensual de Mermas</h4>
+<p class="text-sm text-slate-500">Genera un análisis detallado del impacto financiero de las pérdidas del último periodo.</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-slate-300 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="glass-card p-6 rounded-2xl border-emerald-100 flex items-center gap-6 group hover:border-emerald-200 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+<span class="material-symbols-outlined text-3xl">insights</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-slate-900">Optimización de Inventario</h4>
+<p class="text-sm text-slate-500">Ver sugerencias inteligentes para reducir el desperdicio basadas en datos históricos.</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-slate-300 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</main>
+</div>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 -z-10 pointer-events-none opacity-40 overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-brand-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-400/10 blur-[100px] rounded-full"></div>
+</div>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = '';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // Simple row highlight animation on load
+        window.onload = () => {
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    row.style.transition = 'all 0.5s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateY(0)';
+                }, index * 80);
+            });
+        };
+    </script>
+</body></html>

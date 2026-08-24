@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solicitudes de Mantenimiento - CC Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#3b82f6",
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope"],
+                        display: ["Manrope"],
+                        body: ["Inter"],
+                        label: ["Hanken Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(27, 77, 219, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body text-slate-800 antialiased overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary flex flex-col p-4 shadow-xl shadow-brand-primary/10 z-50">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-black text-white leading-none">CC Suite</h1>
+<span class="text-[10px] uppercase tracking-widest text-white/60 font-bold">Back-office</span>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Operaciones: ACTIVE per prompt -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-headline text-lg">Operaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-headline text-lg">Órdenes de Compra</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-headline text-lg">Traslado Mercancía</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-headline text-lg">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="font-headline text-lg">Mermas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-headline text-lg">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-white/10 rounded-2xl border border-white/10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+</div>
+<div class="text-xs text-white">
+<p class="font-bold">Centro de Ayuda</p>
+<p class="opacity-70">Soporte 24/7</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col relative overflow-y-auto h-screen">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 glass-panel border-b border-white/40 shadow-sm flex justify-between items-center px-8 z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full focus-within:ring-2 focus-within:ring-brand-primary/20 rounded-lg transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="w-full bg-gray-100/50 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-0" placeholder="Buscar folio, local o solicitante..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-gray-600 hover:text-brand-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="text-gray-600 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold text-brand-primary">Admin Usuario</p>
+<p class="text-[10px] text-gray-500 font-label uppercase tracking-wider">Gerente Regional</p>
+</div>
+<img class="w-10 h-10 rounded-full object-cover border-2 border-brand-primary/20" data-alt="Professional headshot of a Hispanic male corporate executive in a crisp light-blue shirt, set against a blurred modern office background with soft daylighting. The image has a clean, high-end professional aesthetic matching a corporate B2B dashboard theme with high-key lighting and minimalist vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCApdJlq0lz_h1OX-H2yun5yqMm8lNMFZXgiYNaksYs8bX1EP5lTR2j5TcbNYEfUl-KaG4c_z5M_OEUBUl6UVMvd3bjAQw7LuaQRRtJ1F6rkt3pOedL1B8e0NV21WImk97PPwVKNQiY8kFrBQeciQ30GwUPXIwlyAWqYSak_e7cik-Znk9A7-NEFFo-v8YgRFs-rzFyxT2vxmds9WZGCMOD0Oyh-JT1r1EswpKuE3s2c50v_Y4UAwObE4WsWvzGmGAaAKkHz4Mv-ILq"/>
+</div>
+</div>
+</header>
+<!-- Screen Content -->
+<div class="mt-16 p-8 flex-1">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex gap-2 text-[11px] font-label font-medium text-gray-400 uppercase tracking-widest mb-1">
+<span>Operaciones</span>
+<span>/</span>
+<span class="text-brand-primary">Solicitudes</span>
+</nav>
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Solicitudes de Mantenimiento</h2>
+</div>
+<button class="flex items-center gap-2 bg-brand-primary hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-all shadow-lg shadow-brand-primary/20 active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+                    Nuevo registro
+                </button>
+</div>
+<!-- Dashboard Overview Stats (Bento Style Lite) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4 shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<p class="text-xs font-label text-gray-500 font-bold uppercase">Total Hoy</p>
+<p class="text-xl font-headline font-extrabold">24</p>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4 shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<div>
+<p class="text-xs font-label text-gray-500 font-bold uppercase">Pendientes</p>
+<p class="text-xl font-headline font-extrabold">12</p>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4 shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-label text-gray-500 font-bold uppercase">Cerradas</p>
+<p class="text-xl font-headline font-extrabold">118</p>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4 shadow-sm border-l-4 border-l-brand-primary">
+<div class="w-12 h-12 rounded-lg bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined">avg_time</span>
+</div>
+<div>
+<p class="text-xs font-label text-gray-500 font-bold uppercase">TTR Promedio</p>
+<p class="text-xl font-headline font-extrabold">4.2h</p>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="glass-panel rounded-2xl shadow-lg shadow-brand-primary/5 overflow-hidden">
+<!-- Filters Bar -->
+<div class="p-4 border-b border-white/40 flex justify-between items-center bg-white/30">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 border border-gray-300 bg-white px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all">
+<span class="material-symbols-outlined text-lg">tune</span>
+                            Filtrar
+                        </button>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary text-[11px] font-bold border border-brand-primary/20 flex items-center gap-1">
+                                Estado: Pendiente <button class="material-symbols-outlined text-xs leading-none">close</button>
+</span>
+</div>
+</div>
+<div class="text-xs text-gray-500 font-label">
+                        Mostrando <span class="font-bold text-gray-700">1-10</span> de <span class="font-bold text-gray-700">42</span> solicitudes
+                    </div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50 border-b border-white/40">
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider">Folio</th>
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider">Solicitante</th>
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider">Local</th>
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider">Proveedor</th>
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider">Estado</th>
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider">Tipo</th>
+<th class="px-6 py-4 text-xs font-label font-extrabold text-gray-500 uppercase tracking-wider text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/20">
+<!-- Row 1: Pendiente -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-brand-primary">#MN-4592</span>
+<p class="text-[10px] text-gray-400 font-label">hace 2 horas</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center text-brand-primary text-[10px] font-bold">CP</div>
+<span class="text-sm font-medium text-gray-700">Carlos Pérez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-600">Plaza Norte - L14</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-400">—</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase tracking-wide border border-amber-200 inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Pendiente
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-lg">hvac</span>
+<span class="text-sm">HVAC / Clima</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-colors" title="Ver detalle">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-[11px] font-bold text-white bg-brand-primary px-3 py-1 rounded-md shadow-sm">Derivar</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Derivada -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-brand-primary">#MN-4588</span>
+<p class="text-[10px] text-gray-400 font-label">Ayer, 14:20</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 text-[10px] font-bold">MS</div>
+<span class="text-sm font-medium text-gray-700">María Sánchez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-600">Mall Costanera</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-700 font-medium">VoltioTech Ltda.</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold uppercase tracking-wide border border-blue-200 inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                        Derivada
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-lg">bolt</span>
+<span class="text-sm">Eléctrico</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-colors" title="Ver detalle">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-[11px] font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-md hover:bg-gray-200">Reasignar</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Cerrada -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-gray-400">#MN-4572</span>
+<p class="text-[10px] text-gray-400 font-label">24 Oct, 09:15</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-[10px] font-bold">JR</div>
+<span class="text-sm font-medium text-gray-500">Juan Rodríguez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-400">Outlet Maipú</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-400">ServiPro</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wide border border-emerald-200 inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check</span>
+                                        Cerrada
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-400">
+<span class="material-symbols-outlined text-lg">plumbing</span>
+<span class="text-sm">Gasfitería</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-colors" title="Ver detalle">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Pendiente (Electrical) -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-brand-primary">#MN-4595</span>
+<p class="text-[10px] text-gray-400 font-label">hace 45 min</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center text-brand-primary text-[10px] font-bold">LG</div>
+<span class="text-sm font-medium text-gray-700">Laura Gómez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-600">Galería Central</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-gray-400">—</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase tracking-wide border border-amber-200 inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Pendiente
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-lg">lightbulb</span>
+<span class="text-sm">Iluminación</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-colors" title="Ver detalle">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-[11px] font-bold text-white bg-brand-primary px-3 py-1 rounded-md shadow-sm">Derivar</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Control -->
+<div class="p-6 border-t border-white/40 bg-white/30 flex items-center justify-between">
+<button class="flex items-center gap-1 text-sm font-medium text-gray-400 cursor-not-allowed">
+<span class="material-symbols-outlined">chevron_left</span>
+                        Anterior
+                    </button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-brand-primary text-white text-sm font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-white/50 text-sm font-medium text-gray-600 transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-white/50 text-sm font-medium text-gray-600 transition-colors">3</button>
+<span class="px-2 text-gray-400">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-white/50 text-sm font-medium text-gray-600 transition-colors">5</button>
+</div>
+<button class="flex items-center gap-1 text-sm font-medium text-brand-primary hover:translate-x-1 transition-transform">
+                        Siguiente
+                        <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Quick Action Button -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-brand-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-full mr-4 bg-slate-900 text-white text-xs py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap">Nueva Solicitud Rápida</span>
+</button>
+</main>
+<script>
+        // Micro-interactions and effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Subtle parallax effect on cards
+            const panels = document.querySelectorAll('.glass-panel');
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                panels.forEach(panel => {
+                    const rect = panel.getBoundingClientRect();
+                    const panelX = (rect.left + rect.width / 2) / window.innerWidth;
+                    const panelY = (rect.top + rect.height / 2) / window.innerHeight;
+                    
+                    const moveX = (mouseX - panelX) * 10;
+                    const moveY = (mouseY - panelY) * 10;
+                    
+                    // Too subtle to be distracting, just a premium hint
+                    // panel.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+            });
+        });
+    </script>
+</body></html>

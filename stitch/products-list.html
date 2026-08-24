@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Mantenedor de Productos</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: "#1b4ddb",
+                secondary: "#0ea5e9", // A cyan-blue for gradients
+              }
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              headline: ["Manrope", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Hanken Grotesk", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      body {
+        background: radial-gradient(circle at top left, #eff6ff, #ffffff, #ecfeff);
+        min-height: 100vh;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .sidebar-gradient {
+        background: linear-gradient(180deg, #1b4ddb 0%, #0ea5e9 100%);
+      }
+    </style>
+</head>
+<body class="font-body text-gray-900 overflow-x-hidden">
+<!-- Sidebar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 sidebar-gradient text-white shadow-lg shadow-brand-primary/5 flex flex-col p-4 overflow-y-auto z-50">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div>
+<h1 class="text-xl font-bold font-headline leading-tight">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-wider text-white/60 font-label">Back-office System</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Operaciones -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 hover:text-white transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="font-label text-sm font-medium">Operaciones</span>
+</a>
+<!-- Órdenes -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 hover:text-white transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="font-label text-sm font-medium">Órdenes de Compra</span>
+</a>
+<!-- Traslado -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 hover:text-white transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+<span class="font-label text-sm font-medium">Traslado Mercancía</span>
+</a>
+<!-- Inventario (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label text-sm">Inventario</span>
+</a>
+<!-- Mermas -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 hover:text-white transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">delete_sweep</span>
+<span class="font-label text-sm font-medium">Mermas</span>
+</a>
+<!-- Configuración -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 hover:text-white transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-label text-sm font-medium">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Admin User</p>
+<p class="text-[10px] text-white/60 truncate">admin@ccsuite.com</p>
+</div>
+</div>
+</div></aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm shadow-brand-primary/5 z-40 flex justify-between items-center px-6">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+<input class="w-full bg-gray-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Buscar en el sistema..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-2 cursor-pointer group">
+<img class="w-8 h-8 rounded-full border border-gray-200 object-cover" data-alt="A professional studio portrait of a business executive for a corporate profile, featuring soft high-key lighting and a neutral blurred office background. The style is clean and modern, consistent with a high-end enterprise software interface, with a focus on approachable professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFA6hid2Y60SabCmW4NSHHud9orIr0rCeHLMAF539Q_h82bLE_QDajFSNQ0gUiMP84nZQHticv8IH_0UUikc_PXi2QbZy0-yNorpBs5qG1UwaMdf5EmvOFL0tGk1m_apWypCG_J-uBbHIPFDyAjqAg76wMdHfUD854n1REytg2CNpnvRlnRJydyaZ9bNkqzU3gwCpkgcLMAYZRZ5EZGTPEBbbqWYj8XIf6IptcCeB5ESH3c3-kTjtdkFmOLFUaPAEhQPv5gDXl11Mn"/>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-brand-primary transition-colors">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-8 min-h-[calc(100vh-64px)]">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-extrabold font-headline text-gray-900 tracking-tight">Mantenedor de Productos</h2>
+<p class="text-gray-500 text-sm mt-1">Gestione el catálogo maestro de productos y sincronización con SAP.</p>
+</div>
+<button class="bg-brand-primary hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm flex items-center gap-2 shadow-lg shadow-brand-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+                Nuevo Producto
+            </button>
+</div>
+<!-- Filters and Table Glass Card -->
+<div class="glass-card rounded-2xl shadow-xl shadow-brand-primary/5 overflow-hidden">
+<!-- Filter Bar -->
+<div class="p-5 border-b border-white/40 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3 flex-1 min-w-[300px]">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">search</span>
+<input class="w-full bg-white border border-gray-200 rounded-lg py-2 pl-9 pr-4 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" placeholder="Filtrar por Nombre o SKU..." type="text"/>
+</div>
+<button class="bg-white border border-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-lg">tune</span>
+                        Filtrar
+                    </button>
+</div>
+<button class="flex items-center gap-2 text-brand-primary font-semibold text-sm px-4 py-2 rounded-lg hover:bg-brand-primary/5 transition-colors">
+<span class="material-symbols-outlined animate-spin-slow">sync</span>
+                    Re-sincronizar con SAP
+                </button>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-gray-50/50">
+<tr>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label">Código (SKU)</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label">Nombre</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label">Unidad</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label">Categoría</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label">Precio Venta</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label">SAP Status</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-gray-500 font-label text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/20">
+<!-- Row 1 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 text-sm font-mono font-medium text-brand-primary">SKU-20455</td>
+<td class="px-6 py-4 text-sm font-medium text-gray-900">Aceite de Motor Sintético 5W30</td>
+<td class="px-6 py-4 text-sm text-gray-600">Litro</td>
+<td class="px-6 py-4">
+<span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-2 py-1 rounded uppercase tracking-wide">Lubricantes</span>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">$12.450</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-medium">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                    Sincronizado
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-gray-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-md transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 text-sm font-mono font-medium text-brand-primary">SKU-10882</td>
+<td class="px-6 py-4 text-sm font-medium text-gray-900">Filtro de Aire Premium XL</td>
+<td class="px-6 py-4 text-sm text-gray-600">Unidad</td>
+<td class="px-6 py-4">
+<span class="bg-gray-100 text-gray-700 text-[11px] font-bold px-2 py-1 rounded uppercase tracking-wide">Repuestos</span>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">$8.200</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-xs font-medium">
+<span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                                    Pendiente
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-gray-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-md transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 text-sm font-mono font-medium text-brand-primary">SKU-30911</td>
+<td class="px-6 py-4 text-sm font-medium text-gray-900">Batería Litio 12V HighPower</td>
+<td class="px-6 py-4 text-sm text-gray-600">Unidad</td>
+<td class="px-6 py-4">
+<span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-2 py-1 rounded uppercase tracking-wide">Electricidad</span>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">$85.000</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-medium">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                    Sincronizado
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-gray-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-md transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-white/40 flex items-center justify-between">
+<span class="text-xs text-gray-500">Mostrando 1 a 10 de 154 resultados</span>
+<div class="flex items-center gap-1">
+<button class="p-1 text-gray-400 hover:text-brand-primary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-brand-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-600 text-xs font-medium">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-600 text-xs font-medium">3</button>
+<span class="px-1 text-gray-400">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-600 text-xs font-medium">16</button>
+<button class="p-1 text-gray-400 hover:text-brand-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- EDIT PRODUCT MODAL (Open by default for demonstration) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4" id="edit-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
+<!-- Modal Content -->
+<div class="relative bg-white/95 backdrop-blur-xl w-full max-w-2xl rounded-2xl shadow-2xl border border-white/50 overflow-hidden flex flex-col max-h-[921px]">
+<!-- Header -->
+<div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-white/50">
+<div>
+<h3 class="text-xl font-extrabold font-headline text-gray-900">Editar Producto</h3>
+<p class="text-xs text-gray-500">Modifique los atributos base y datos maestros de SAP.</p>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-400">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Body (Scrollable) -->
+<div class="p-6 overflow-y-auto space-y-8">
+<!-- Main Info Section -->
+<section>
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-brand-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">info</span> Información General
+                    </h4>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-1">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5">Código SKU</label>
+<input class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all font-mono" type="text" value="SKU-20455"/>
+</div>
+<div class="col-span-1">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5">Nombre del Producto</label>
+<input class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" type="text" value="Aceite de Motor Sintético 5W30"/>
+</div>
+<div class="col-span-1">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5">Unidad de Medida</label>
+<select class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all">
+<option>Litro</option>
+<option>Unidad</option>
+<option>Caja (24u)</option>
+<option>Pallet</option>
+</select>
+</div>
+<div class="col-span-1">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5">Categoría</label>
+<select class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all">
+<option>Lubricantes</option>
+<option>Repuestos</option>
+<option>Electricidad</option>
+<option>Neumáticos</option>
+</select>
+</div>
+<div class="col-span-2 mt-4">
+<div class="flex items-center justify-between mb-4">
+<h5 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-primary">payments</span>
+      Estructura de Precios
+    </h5>
+<div class="flex gap-1 bg-gray-100 p-1 rounded-lg">
+<button class="px-3 py-1 text-[10px] font-bold uppercase bg-white shadow-sm rounded-md text-brand-primary">Minorista</button>
+<button class="px-3 py-1 text-[10px] font-bold uppercase text-gray-500 hover:text-gray-700">Mayorista</button>
+</div>
+</div>
+<div class="glass-card rounded-xl border border-white/40 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-gray-50/50">
+<tr>
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-gray-500">Local / Sucursal</th>
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-gray-500">Precio Base</th>
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-gray-500">Promocional</th>
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-gray-500">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="text-sm">
+<td class="px-4 py-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-sm">location_on</span>
+            Santiago Centro
+          </td>
+<td class="px-4 py-3 font-medium">$12.450</td>
+<td class="px-4 py-3 text-green-600 font-bold">$10.990</td>
+<td class="px-4 py-3">
+<button class="text-brand-primary hover:underline text-xs font-medium">Editar</button>
+</td>
+</tr>
+<tr class="text-sm">
+<td class="px-4 py-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-sm">location_on</span>
+            Providencia
+          </td>
+<td class="px-4 py-3 font-medium">$12.450</td>
+<td class="px-4 py-3 text-gray-400 italic">Sin promo</td>
+<td class="px-4 py-3">
+<button class="text-brand-primary hover:underline text-xs font-medium">Editar</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- SAP Read-Only Section -->
+<section class="space-y-4">
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-brand-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sell</span> Descuentos y Promociones
+  </h4>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-1">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">event</span> Vigencia (Desde - Hasta)
+      </label>
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border-gray-300 text-xs py-2 focus:ring-brand-primary/20" type="date" value="2023-10-01"/>
+<span class="text-gray-400">-</span>
+<input class="w-full rounded-lg border-gray-300 text-xs py-2 focus:ring-brand-primary/20" type="date" value="2023-10-31"/>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">inventory</span> Stock Límite de Promo
+      </label>
+<input class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:ring-brand-primary/20" placeholder="Ej: 500 unidades" type="number" value="100"/>
+</div>
+<div class="col-span-2">
+<label class="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">public</span> Alcance de la Promoción
+      </label>
+<select class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:ring-brand-primary/20">
+<option>Todos los locales</option>
+<option>Solo Santiago Centro</option>
+<option>Solo Providencia</option>
+<option>Regiones seleccionadas</option>
+</select>
+</div>
+</div>
+</section><section class="rounded-xl border border-blue-100 bg-blue-50/30 p-5">
+<h4 class="text-[11px] font-bold uppercase tracking-widest text-brand-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">database</span> Información SAP
+                    </h4>
+<div class="grid grid-cols-3 gap-4">
+<div>
+<label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-1">Última Sincronización</label>
+<p class="text-sm font-medium text-gray-900">14/10/2023 15:42</p>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-1">ID Objeto SAP</label>
+<p class="text-sm font-mono font-bold text-gray-900">MAT-00921-X</p>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-1">Centro Logístico</label>
+<p class="text-sm font-medium text-gray-900">CL-SANTIAGO-01</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3 bg-gray-50/50">
+<button class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Cancelar</button>
+<button class="bg-brand-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium text-sm shadow-md transition-all active:scale-95">Guardar Cambios</button>
+</div>
+</div>
+</div>
+<!-- Scripts -->
+<script>
+        // Micro-interaction for sync icon
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon && icon.innerText === 'sync') {
+                    icon.classList.add('animate-spin');
+                    setTimeout(() => icon.classList.remove('animate-spin'), 2000);
+                }
+            });
+        });
+
+        // Simple modal close toggle simulation
+        document.querySelector('#edit-modal button[class*="close"]').addEventListener('click', () => {
+            document.querySelector('#edit-modal').style.display = 'none';
+        });
+        document.querySelector('#edit-modal button:contains("Cancelar")')?.addEventListener('click', () => {
+            document.querySelector('#edit-modal').style.display = 'none';
+        });
+    </script>
+</body></html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mantenedor de Usuarios - CC Suite</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#3b82f6",
+                            accent: "#0ea5e9"
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    </style>
+</head>
+<body class="font-body text-gray-900 overflow-x-hidden">
+<!-- Sidebar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary text-white shadow-lg shadow-brand-primary/5 z-20 flex flex-col p-4">
+<div class="flex items-center gap-3 px-2 mb-10 mt-2">
+<div class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<h1 class="text-2xl font-headline font-black text-white leading-tight">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-widest text-white/60 font-bold">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Operaciones -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Operaciones</span>
+</a>
+<!-- Órdenes de Compra -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span>Órdenes de Compra</span>
+</a>
+<!-- Traslado Mercancía -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span>Traslado Mercancía</span>
+</a>
+<!-- Inventario -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventario</span>
+</a>
+<!-- Mermas -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span>Mermas</span>
+</a>
+<!-- Configuración (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold font-label scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-full border-2 border-white/20 object-cover" data-alt="A professional circular profile picture of a corporate tenant logo with clean minimalist typography and a subtle blue accent background reflecting a high-end enterprise software brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGp74AnwuqDFFO4F0EyIHxBASBvBSzzxDRltwrtziAx2KGNQwhwHgOUOlV9PskQJ9b8OIOfnQG-PRKmksk-BAJUSCn9ccpUt-5NR9_-PeWd8_dUSeO_QUnaplm5zFVSaJIeGyQ0WrIMi301LD_0ZXUMgCjcSjr8cu7dA7cO8j_ZjTJd572mBDN2lyY93ghJyRdApFKqiZrLceEt9_dB3nCtrCXLJCWg68y--yEaKKFaDPLmmwmoqjz9tFLLRBwRJ-zCBMo_1LBcnQT"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Logística Global S.A.</p>
+<p class="text-[10px] text-white/60">ID: 882910-K</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top NavBar -->
+<header class="h-16 fixed top-0 right-0 left-64 z-10 flex justify-between items-center px-8 w-full bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-gray-100/50 border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all font-body" placeholder="Buscar usuario..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-gray-600 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-gray-200">
+<div class="text-right">
+<p class="text-sm font-bold text-gray-900 leading-tight">Admin User</p>
+<p class="text-xs text-gray-500">Super Administrador</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 p-8 min-h-screen">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<nav class="flex text-xs font-label text-gray-400 mb-2 gap-2">
+<span>Configuración</span>
+<span>/</span>
+<span class="text-brand-primary font-medium">Mantenedor de Usuarios</span>
+</nav>
+<h2 class="text-3xl font-headline font-extrabold text-gray-900 tracking-tight">Mantenedor de Usuarios</h2>
+</div>
+<button class="flex items-center gap-2 bg-brand-primary hover:bg-brand-primary/90 text-white px-6 py-3 rounded-lg font-medium shadow-lg shadow-brand-primary/20 transition-all active:scale-95" onclick="document.getElementById('userModal').classList.remove('hidden')">
+<span class="material-symbols-outlined">person_add</span>
+<span>Nuevo Usuario</span>
+</button>
+</div>
+<!-- Table Actions & Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<p class="text-xs font-label text-gray-500 uppercase tracking-wider">Total Usuarios</p>
+<p class="text-xl font-bold">42</p>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<p class="text-xs font-label text-gray-500 uppercase tracking-wider">Activos</p>
+<p class="text-xl font-bold">38</p>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-4 flex items-center gap-4 col-span-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors ml-auto">
+<span class="material-symbols-outlined text-gray-400">filter_alt</span>
+                        Filtrar
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-gray-400">download</span>
+                        Exportar
+                    </button>
+</div>
+</div>
+<!-- Main Table Container -->
+<div class="glass-panel rounded-2xl overflow-hidden shadow-lg shadow-brand-primary/5">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50 border-b border-gray-200/60">
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">Nombre</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">RUT</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">Celular</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">E-mail</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">Cargo</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">Sucursal</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider">Estado</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-wider text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<!-- Row 1 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-[10px] font-bold">CA</div>
+<div>
+<p class="text-sm font-bold text-gray-900">Carlos Arriagada</p>
+<p class="text-[10px] text-gray-400">ID: 00124</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">12.345.678-9</td>
+<td class="px-6 py-4 text-sm text-gray-600">+56 9 8765 4321</td>
+<td class="px-6 py-4 text-sm text-gray-600">c.arriagada@logistica.cl</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-[10px] font-bold bg-blue-50 text-brand-primary rounded uppercase">Jefe de Planta</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">Santiago Centro</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1 h-1 rounded-full bg-green-600"></span>
+                                        Activo
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-gray-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-[10px] font-bold">MR</div>
+<div>
+<p class="text-sm font-bold text-gray-900">María Rojas</p>
+<p class="text-[10px] text-gray-400">ID: 00125</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">15.223.445-K</td>
+<td class="px-6 py-4 text-sm text-gray-600">+56 9 1234 5678</td>
+<td class="px-6 py-4 text-sm text-gray-600">m.rojas@logistica.cl</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-[10px] font-bold bg-purple-50 text-purple-600 rounded uppercase">Administrativo</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">San Bernardo</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1 h-1 rounded-full bg-green-600"></span>
+                                        Activo
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-gray-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center text-[10px] font-bold">PT</div>
+<div>
+<p class="text-sm font-bold text-gray-900">Pablo Torres</p>
+<p class="text-[10px] text-gray-400">ID: 00126</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">18.990.112-4</td>
+<td class="px-6 py-4 text-sm text-gray-600">+56 9 9988 7766</td>
+<td class="px-6 py-4 text-sm text-gray-600">p.torres@logistica.cl</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-[10px] font-bold bg-gray-100 text-gray-600 rounded uppercase">Bodeguero</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">Pudahuel</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-500">
+<span class="w-1 h-1 rounded-full bg-gray-400"></span>
+                                        Inactivo
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-gray-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between">
+<p class="text-sm font-label text-gray-500">Mostrando <span class="font-bold text-gray-900">1-10</span> de <span class="font-bold text-gray-900">42</span> usuarios</p>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-50 transition-colors" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-1">
+<button class="w-10 h-10 rounded-lg bg-brand-primary text-white font-bold">1</button>
+<button class="w-10 h-10 rounded-lg hover:bg-white transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg hover:bg-white transition-colors">3</button>
+<button class="w-10 h-10 rounded-lg hover:bg-white transition-colors">...</button>
+<button class="w-10 h-10 rounded-lg hover:bg-white transition-colors">5</button>
+</div>
+<button class="p-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay (Nuevo Usuario) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm hidden" id="userModal">
+<div class="glass-panel w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="p-6 border-b border-white/40 flex justify-between items-center bg-white/30">
+<h3 class="text-xl font-headline font-extrabold text-gray-900">Crear Nuevo Usuario</h3>
+<button class="w-10 h-10 rounded-full hover:bg-black/5 flex items-center justify-center transition-colors" onclick="document.getElementById('userModal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Form -->
+<div class="p-8">
+<form class="space-y-6">
+<!-- Section Title -->
+<div class="flex items-center gap-2 mb-4">
+<span class="w-1 h-5 bg-brand-primary rounded-full"></span>
+<h4 class="text-sm font-bold uppercase tracking-widest text-gray-400">Información Personal</h4>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Nombre -->
+<div class="flex flex-col">
+<label class="text-xs font-label font-bold text-gray-700 mb-1">Nombre Completo</label>
+<input class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" placeholder="Ej: Juan Pérez" type="text"/>
+</div>
+<!-- RUT -->
+<div class="flex flex-col">
+<label class="text-xs font-label font-bold text-gray-700 mb-1">RUT</label>
+<input class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" placeholder="12.345.678-9" type="text"/>
+</div>
+<!-- E-mail -->
+<div class="flex flex-col">
+<label class="text-xs font-label font-bold text-gray-700 mb-1">Correo Electrónico</label>
+<input class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" placeholder="usuario@empresa.cl" type="email"/>
+</div>
+<!-- Celular -->
+<div class="flex flex-col">
+<label class="text-xs font-label font-bold text-gray-700 mb-1">Teléfono Celular</label>
+<input class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" placeholder="+56 9 0000 0000" type="tel"/>
+</div>
+</div>
+<!-- Divider -->
+<div class="flex items-center gap-2 mt-8 mb-4">
+<span class="w-1 h-5 bg-brand-primary rounded-full"></span>
+<h4 class="text-sm font-bold uppercase tracking-widest text-gray-400">Asignación Operativa</h4>
+</div>
+<div class="grid grid-cols-2 gap-6 p-6 bg-gray-50/50 rounded-xl border border-gray-200">
+<!-- Cargo -->
+<div class="flex flex-col">
+<label class="text-xs font-label font-bold text-gray-700 mb-1">Cargo / Rol</label>
+<select class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all bg-white">
+<option>Seleccione un cargo</option>
+<option>Jefe de Planta</option>
+<option>Administrativo</option>
+<option>Bodeguero</option>
+<option>Logística</option>
+</select>
+</div>
+<!-- Sucursal -->
+<div class="flex flex-col">
+<label class="text-xs font-label font-bold text-gray-700 mb-1">Sucursal</label>
+<select class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all bg-white">
+<option>Seleccione sucursal</option>
+<option>Santiago Centro</option>
+<option>San Bernardo</option>
+<option>Pudahuel</option>
+<option>Vitacura</option>
+</select>
+</div>
+</div>
+</form>
+</div>
+<!-- Modal Footer -->
+<div class="p-6 border-t border-white/40 flex justify-end gap-3 bg-white/30">
+<button class="px-6 py-2.5 rounded-lg border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors" onclick="document.getElementById('userModal').classList.add('hidden')">
+                    Cancelar
+                </button>
+<button class="px-8 py-2.5 rounded-lg bg-brand-primary text-white text-sm font-bold shadow-lg shadow-brand-primary/20 hover:bg-brand-primary/90 transition-all active:scale-95">
+                    Guardar Usuario
+                </button>
+</div>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Modal logic
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('userModal').classList.add('hidden');
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('userModal').addEventListener('click', (e) => {
+            if (e.target.id === 'userModal') {
+                document.getElementById('userModal').classList.add('hidden');
+            }
+        });
+    </script>
+</body></html>

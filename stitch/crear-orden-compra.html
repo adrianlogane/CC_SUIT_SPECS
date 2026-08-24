@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Nueva Orden de Compra</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: "#1b4ddb",
+                secondary: "#0ea5e9",
+                accent: "#3b82f6"
+              }
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              headline: ["Manrope", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Hanken Grotesk", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      body {
+        background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+        min-height: 100vh;
+      }
+      /* Hide scrollbar but keep functionality */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-body text-gray-900 antialiased overflow-hidden">
+<!-- Sidebar Wrapper -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary shadow-xl flex flex-col p-4 gap-2 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white font-black text-2xl font-headline">CC</div>
+<div>
+<h1 class="text-white font-headline text-lg font-bold leading-none">CC Suite</h1>
+<p class="text-white/70 text-xs font-label uppercase tracking-wider">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Operaciones -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label font-medium">Operaciones</span>
+</a>
+<!-- Órdenes de Compra (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md text-white font-bold rounded-lg transition-all duration-200 active:scale-95 shadow-lg shadow-brand-primary/5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-label">Órdenes de Compra</span>
+</a>
+<!-- Traslado Mercancía -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label font-medium">Traslado Mercancía</span>
+</a>
+<!-- Inventario -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label font-medium">Inventario</span>
+</a>
+<!-- Mermas -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span class="font-label font-medium">Mermas</span>
+</a>
+<!-- Configuración -->
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label font-medium">Configuración</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Header / Navbar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="font-headline font-bold text-gray-800 text-lg">Nueva Orden de Compra</h2>
+<div class="max-w-md w-full relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+<input class="w-full bg-gray-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Buscar pedidos, productos o proveedores..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-600">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-600">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-gray-200 mx-1"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-gray-900 leading-tight">Admin User</p>
+<p class="text-[10px] text-gray-500 font-label uppercase">Logística Central</p>
+</div>
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-primary/10 group-hover:ring-brand-primary transition-all" data-alt="Close up portrait of a professional logistics manager in a modern office environment. Soft natural lighting from a window highlights a friendly and confident expression. Professional attire in muted tones. High-end editorial photography style with shallow depth of field, blue and white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGb2d7KNBxRx0SmAEuLrE5hXknsckVxdss_6WYgC2y2I_lFaShLOijntyeAf16Z4ovHN-FdkeDPSkEn6AP_-qQ_Tc7JxiZP0wBxpu-GvsG0onqlXSpykE-JNOnb0v61uqgL7NtT9Xy0EqL317QobIHsEFS4_2l8H8FIVXNEi3BCaBOEGO6zmfmTDF9pSWWkwVdD4ki3bvR4NH5ELCMXJSWhydriTmVTNh_uDhRlCTriOI9QLUJnXJstMKYoSYkKadFDNxOvZ7ZBOjs"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 h-[calc(100vh-64px)] flex overflow-hidden">
+<!-- Workflow Column (Left/Center) -->
+<div class="flex-1 flex flex-col overflow-y-auto no-scrollbar p-6 space-y-6">
+<!-- Provider & Branch Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Provider Selection -->
+<div class="glass-card rounded-2xl p-5 shadow-lg shadow-brand-primary/5">
+<div class="flex items-center justify-between mb-4">
+<label class="text-sm font-semibold text-gray-700 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-primary text-xl">store</span>
+                            Proveedor
+                        </label>
+<button class="text-xs font-bold text-brand-primary flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                            Agregar contacto
+                        </button>
+</div>
+<div class="relative">
+<select class="w-full appearance-none bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-all cursor-pointer">
+<option value="">Seleccione un proveedor...</option>
+<option value="1">Distribuidora Global S.A.</option>
+<option value="2">Importaciones AlimentoExpress</option>
+<option value="3">Suministros Industriales Chile</option>
+<option value="4">Limpieza &amp; Orden Ltda.</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Branch Selection -->
+<div class="glass-card rounded-2xl p-5 shadow-lg shadow-brand-primary/5">
+<label class="block text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-primary text-xl">location_on</span>
+                        Sucursal de Destino
+                    </label>
+<div class="relative">
+<select class="w-full appearance-none bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-all cursor-pointer">
+<option value="s1">Sucursal Providencia - Bodega Principal</option>
+<option value="s2">Sucursal Las Condes - Retail</option>
+<option value="s3">Sucursal Maipú - Centro Distribución</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Products Selection Section -->
+<div class="flex-1 flex flex-col space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-bold text-gray-800 text-lg">Catálogo de Productos</h3>
+<div class="flex items-center gap-2 bg-white/50 p-1 rounded-xl border border-white/40">
+<button class="px-4 py-1.5 text-xs font-bold rounded-lg bg-white text-brand-primary shadow-sm">Todos</button>
+<button class="px-4 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 transition-colors rounded-lg">Alimentos</button>
+<button class="px-4 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 transition-colors rounded-lg">Limpieza</button>
+<button class="px-4 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 transition-colors rounded-lg">Oficina</button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Product Card 1 -->
+<div class="glass-card rounded-2xl p-4 flex flex-col group hover:shadow-xl hover:shadow-brand-primary/10 transition-all">
+<div class="relative w-full aspect-square mb-4 rounded-xl overflow-hidden bg-gray-100">
+<img class="w-full h-full object-cover" data-alt="High quality product photography of a premium branded office chair in a minimalist setup. Soft studio lighting with a clean white background. Modern aesthetic reflecting professional back-office efficiency. Cool tones, crisp focus, commercial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTMfaj3BLuM3wzO3ukYpNLN2vdxPxo9pIonD1rA55o0q8EZL2bjYnQUgiDr176eL3L2Kut4zJ7mZhuW8OcAdZIGxSPdLaX_LHnhrExTMeiL-2IbEd4PzSzSzF2zpQBm-YLyZkVDDMurOdU50NncFOw7Prhiy43QETKXGZuoX6KxJzoQzDQ6gD7D3FU_6nP4r6EttVM35ophY3144p2878A6TFJMtmBKq0S22PBTz8F2CsYsclVL1Btutu4oOx3D4jkscZCfnhbuKrH"/>
+<span class="absolute top-2 right-2 bg-white/90 backdrop-blur-md px-2 py-1 rounded-lg text-[10px] font-bold text-brand-primary">SKU: OFF-102</span>
+</div>
+<h4 class="font-bold text-sm text-gray-800 mb-1">Silla Ejecutiva ErgoPro</h4>
+<p class="text-xs text-gray-500 mb-4">Categoría: Oficina</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-brand-primary font-bold">$125.990</span>
+<button class="w-9 h-9 bg-brand-primary text-white rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-md shadow-brand-primary/20">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-card rounded-2xl p-4 flex flex-col group hover:shadow-xl hover:shadow-brand-primary/10 transition-all">
+<div class="relative w-full aspect-square mb-4 rounded-xl overflow-hidden bg-gray-100">
+<img class="w-full h-full object-cover" data-alt="Studio shot of high-end organic cleaning supplies in sleek minimalist packaging. Natural morning light coming from the side creating soft shadows on a white marble surface. Light blue and white color scheme consistent with a clean professional environment. Detailed product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOtUsEkitHtLGD2oWW59lHFfGmgwvoRKI9M5khGGueom2oATBz4FWGn1qzfE9UdgOnKXbmnbw1-mFLJUprZx_400e6mW1RyTHrNInJnARBg76Trqiz4a0OrsXCOSFRRlU-_CPP9FpAEroSSRiUdr7Ewx4EanixdtuL9_u4p2qKVGDSBCMVytbT1kTK2cR9b9ajYG6IBz4UMUssh4g9wK2oKp9slKvD7MMVeGx_Ml11O5U9VTATPniJQtY-U6GPdKSeMYPv_vFnsaST"/>
+<span class="absolute top-2 right-2 bg-white/90 backdrop-blur-md px-2 py-1 rounded-lg text-[10px] font-bold text-brand-primary">SKU: LIM-245</span>
+</div>
+<h4 class="font-bold text-sm text-gray-800 mb-1">Pack Limpieza Industrial 5L</h4>
+<p class="text-xs text-gray-500 mb-4">Categoría: Limpieza</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-brand-primary font-bold">$14.500</span>
+<button class="w-9 h-9 bg-brand-primary text-white rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-md shadow-brand-primary/20">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-card rounded-2xl p-4 flex flex-col group hover:shadow-xl hover:shadow-brand-primary/10 transition-all">
+<div class="relative w-full aspect-square mb-4 rounded-xl overflow-hidden bg-gray-100">
+<img class="w-full h-full object-cover" data-alt="Artistic high-key photography of various organic pantry items like coffee beans and artisanal snacks in sustainable packaging. Bright airy mood with clean lines. Professional warehouse back-office context. Subtle blue and white aesthetic with natural textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpKcIZG0xtWNGUBdVoiDdk-hSUoVKLCSeRN_V8dAD5H1PuFBFarwFgoMgNt9QEe6ECeGGqIdBfogiF84-C7PRZLp6gNTfZXnE5_n0I5Ouy0WwYnTY-7HDD_1jdLlcQkdZY0iV6IarRGzHbZugiM8sVHoTEINufrnZIPTPfUoKxf_qQreA4hn43oLF_SH79bdfASQVYwrisxzsu4E48Edb8maJ4FIM1C9Kk4E0beHKbIlVXO5LcIjwpqLh3FPCA0c035_-f18HdjS4s"/>
+<span class="absolute top-2 right-2 bg-white/90 backdrop-blur-md px-2 py-1 rounded-lg text-[10px] font-bold text-brand-primary">SKU: ALI-009</span>
+</div>
+<h4 class="font-bold text-sm text-gray-800 mb-1">Café Arábico Premium 1kg</h4>
+<p class="text-xs text-gray-500 mb-4">Categoría: Alimentos</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-brand-primary font-bold">$18.900</span>
+<button class="w-9 h-9 bg-brand-primary text-white rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-md shadow-brand-primary/20">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Sidebar (Right) -->
+<aside class="w-96 glass-card border-l border-white/40 shadow-2xl flex flex-col h-full">
+<div class="p-6 border-b border-gray-100">
+<h3 class="font-headline font-bold text-gray-800 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-primary">shopping_basket</span>
+                    Resumen del Carro
+                </h3>
+<p class="text-[10px] text-gray-400 font-label uppercase mt-1">3 ítems seleccionados</p>
+</div>
+<!-- Cart Table -->
+<div class="flex-1 overflow-y-auto no-scrollbar p-4">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+<th class="pb-4 font-label">Producto</th>
+<th class="pb-4 font-label text-center">Cant.</th>
+<th class="pb-4 font-label text-right">Precio</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-50">
+<!-- Item 1 -->
+<tr class="group">
+<td class="py-4 pr-2">
+<p class="text-xs font-bold text-gray-800 leading-tight">Silla Ejecutiva ErgoPro</p>
+<p class="text-[10px] text-gray-500">OFF-102</p>
+</td>
+<td class="py-4">
+<div class="flex items-center justify-center gap-2 bg-gray-100/50 rounded-lg p-1">
+<button class="w-5 h-5 flex items-center justify-center text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="text-xs font-bold w-4 text-center">2</span>
+<button class="w-5 h-5 flex items-center justify-center text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="py-4 text-right">
+<span class="text-xs font-bold text-gray-800">$251.980</span>
+<button class="block ml-auto text-[10px] text-red-400 opacity-0 group-hover:opacity-100 transition-opacity mt-1">Eliminar</button>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="group">
+<td class="py-4 pr-2">
+<p class="text-xs font-bold text-gray-800 leading-tight">Pack Limpieza Industrial</p>
+<p class="text-[10px] text-gray-500">LIM-245</p>
+</td>
+<td class="py-4">
+<div class="flex items-center justify-center gap-2 bg-gray-100/50 rounded-lg p-1">
+<button class="w-5 h-5 flex items-center justify-center text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="text-xs font-bold w-4 text-center">5</span>
+<button class="w-5 h-5 flex items-center justify-center text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="py-4 text-right">
+<span class="text-xs font-bold text-gray-800">$72.500</span>
+<button class="block ml-auto text-[10px] text-red-400 opacity-0 group-hover:opacity-100 transition-opacity mt-1">Eliminar</button>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="group">
+<td class="py-4 pr-2">
+<p class="text-xs font-bold text-gray-800 leading-tight">Café Arábico Premium</p>
+<p class="text-[10px] text-gray-500">ALI-009</p>
+</td>
+<td class="py-4">
+<div class="flex items-center justify-center gap-2 bg-gray-100/50 rounded-lg p-1">
+<button class="w-5 h-5 flex items-center justify-center text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="text-xs font-bold w-4 text-center">3</span>
+<button class="w-5 h-5 flex items-center justify-center text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="py-4 text-right">
+<span class="text-xs font-bold text-gray-800">$56.700</span>
+<button class="block ml-auto text-[10px] text-red-400 opacity-0 group-hover:opacity-100 transition-opacity mt-1">Eliminar</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer of Cart -->
+<div class="p-6 bg-gray-50/50 border-t border-white/40 space-y-4">
+<div>
+<label class="block text-xs font-semibold text-gray-600 mb-2">Comentarios</label>
+<textarea class="w-full rounded-xl border-gray-200 text-xs focus:ring-brand-primary focus:border-brand-primary p-3 bg-white/70" placeholder="Notas adicionales sobre la entrega..." rows="2"></textarea>
+</div>
+<div class="space-y-2 pt-2 border-t border-gray-200/50">
+<div class="flex justify-between text-xs text-gray-500">
+<span>Neto</span>
+<span>$381.180</span>
+</div>
+<div class="flex justify-between text-xs text-gray-500">
+<span>IVA (19%)</span>
+<span>$72.424</span>
+</div>
+<div class="flex justify-between text-base font-bold text-gray-900 pt-1">
+<span>Total</span>
+<span class="text-brand-primary">$453.604</span>
+</div>
+</div>
+<button class="w-full bg-brand-primary hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-brand-primary/20 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-xl">assignment_turned_in</span>
+                    Guardar orden de compra
+                </button>
+</div>
+</aside>
+</main>
+<!-- Background Decoration -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-primary/5 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-cyan-400/5 blur-[120px] rounded-full"></div>
+</div>
+<script>
+        // Simple Interaction logic for demo
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

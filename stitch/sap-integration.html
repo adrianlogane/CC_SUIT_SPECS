@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Integración SAP | CC Suite</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-primary': '#1b4ddb',
+                        'brand-secondary': '#0ea5e9',
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="font-body text-gray-800">
+<!-- Background Shader Overlay -->
+
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-[#1b4ddb] to-[#0ea5e9] shadow-xl shadow-brand-primary/5 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="text-2xl font-headline font-bold text-white tracking-tight">CC Suite</h1>
+<p class="text-xs text-white/70 font-label uppercase tracking-widest mt-1">Back-office Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-headline font-semibold">Operaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-headline font-semibold">Órdenes de Compra</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-headline font-semibold">Traslado Mercancía</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-headline font-semibold">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span class="font-headline font-semibold">Mermas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold group scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-headline">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/10 pt-4">
+<button class="flex items-center gap-3 px-4 py-3 w-full text-white/80 hover:bg-white/10 transition-colors rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-headline font-semibold">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen relative z-10">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm flex items-center justify-between px-8 z-40">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary transition-colors">search</span>
+<input class="w-full bg-gray-100/50 border-transparent focus:bg-white focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary rounded-full pl-10 pr-4 py-1.5 text-sm transition-all" placeholder="Buscar módulos o reportes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-gray-500 hover:text-brand-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-px bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-gray-900">Admin User</p>
+<p class="text-[10px] text-gray-500 font-label uppercase">Central Office</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="A professional headshot of a corporate administrator in a bright, modern office environment. The lighting is soft and high-key, reflecting a light-mode UI aesthetic with clean whites and soft blue accents. The individual looks confident and professional, wearing business casual attire that fits a B2B tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfaoczufZCOaDuyDVCxMKseSwvC5NLq8-0sub52Iz05xO8Mp8OrLw9ffP5b0pSy3LpfLfJjhxDChgpFeyoGHjiF8Oo4NEiVhm1LC9H-x5foM9irFHFe11tojytuUnfi8aGkuQvo4DcKNR3e2u3-NmaBhasz8v9xA6Q8KHx1YlIM5JOviP2ZdR5MQcXY5gOOP3yagTvthKxjo-mdMUehEWfjdB9yRTWtTaKXy4KVw4AmBTI3r2-4ixBBqguAXtlca1waF1-c-8rkGGr"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-10 pb-12">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 text-xs font-label text-gray-500 mb-2 uppercase tracking-wider">
+<span>Configuración</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-brand-primary font-semibold">Integraciones</span>
+</nav>
+<h2 class="text-3xl font-headline font-extrabold text-gray-900 tracking-tight">Configuración SAP Service Layer</h2>
+<p class="text-gray-600 mt-1 max-w-2xl">Administre los parámetros de conexión para la sincronización bidireccional entre CC Suite y su instancia de SAP Business One via Service Layer.</p>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-full border border-green-100 shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+</span>
+<span class="text-sm font-semibold font-label">Estado: Conectado</span>
+</div>
+</div>
+<!-- Bento Layout Container -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Form Card -->
+<div class="lg:col-span-2 glass-card rounded-2xl p-8 shadow-lg shadow-brand-primary/5">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-brand-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-primary">api</span>
+</div>
+<div>
+<h3 class="text-lg font-headline font-bold text-gray-900">Credenciales de Acceso</h3>
+<p class="text-xs text-gray-500 font-label">Configure los puntos de acceso a la base de datos de producción.</p>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- URL del Servidor -->
+<div class="flex flex-col">
+<label class="text-xs font-semibold text-gray-700 mb-1.5 font-label">URL del Servidor</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary transition-colors text-sm">link</span>
+<input class="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all font-body" placeholder="https://..." type="text" value="https://sap-server-production.cloud:50000/b1s/v1"/>
+</div>
+</div>
+<!-- Company Database -->
+<div class="flex flex-col">
+<label class="text-xs font-semibold text-gray-700 mb-1.5 font-label">Company Database</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary transition-colors text-sm">database</span>
+<input class="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all font-body" placeholder="Database name" type="text" value="SBO_PROD_2024"/>
+</div>
+</div>
+<!-- Usuario -->
+<div class="flex flex-col">
+<label class="text-xs font-semibold text-gray-700 mb-1.5 font-label">Usuario</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary transition-colors text-sm">person</span>
+<input class="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all font-body" placeholder="SAP Username" type="text" value="manager"/>
+</div>
+</div>
+<!-- Contraseña -->
+<div class="flex flex-col">
+<label class="text-xs font-semibold text-gray-700 mb-1.5 font-label">Contraseña</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary transition-colors text-sm">lock</span>
+<input class="w-full rounded-lg border border-gray-300 pl-9 pr-10 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all font-body" type="password" value="********"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600" type="button">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Info Alert -->
+<div class="bg-blue-50/50 border border-blue-100 rounded-xl p-4 flex gap-3">
+<span class="material-symbols-outlined text-brand-primary">info</span>
+<p class="text-xs text-blue-800 leading-relaxed">
+                                Asegúrese de que el puerto 50000 (o el configurado en Service Layer) esté abierto en el firewall de su servidor y que el certificado SSL sea válido para conexiones seguras.
+                            </p>
+</div>
+<!-- Action Buttons -->
+<div class="pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+<button class="px-5 py-2.5 text-sm font-medium text-red-600 border border-red-200 hover:bg-red-50 rounded-lg transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">link_off</span>
+                                Deshabilitar
+                            </button>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 text-sm font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">sync</span>
+                                    Probar conexión
+                                </button>
+<button class="px-8 py-2.5 text-sm font-bold text-white bg-brand-primary hover:bg-blue-700 rounded-lg transition-all shadow-md shadow-brand-primary/20 flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0" type="submit">
+<span class="material-symbols-outlined text-sm">save</span>
+                                    Guardar
+                                </button>
+</div>
+</div>
+</form>
+</div>
+<!-- Sidebar Content / Visual Context -->
+<div class="space-y-6">
+<!-- Status Card -->
+<div class="glass-card rounded-2xl p-6 shadow-lg shadow-brand-primary/5">
+<h4 class="text-sm font-bold text-gray-900 mb-4 font-headline uppercase tracking-wide">Métricas de Sincronización</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] text-gray-500 font-label uppercase">Última Sincro</span>
+<span class="text-sm font-semibold">Hace 4 minutos</span>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-brand-primary/20 border-t-brand-primary animate-spin-slow"></div>
+</div>
+<div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-gray-600">CARGA DE DATOS</span>
+<span class="text-[10px] font-bold text-brand-primary">82%</span>
+</div>
+<div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-brand-primary h-full w-[82%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Integration Preview -->
+<div class="relative rounded-2xl overflow-hidden group shadow-lg">
+<div class="bg-cover bg-center w-full h-48 group-hover:scale-105 transition-transform duration-700" data-alt="A clean, minimalist 3D rendering of server racks in a futuristic data center. The lighting is dominated by glowing cyan and royal blue LEDs, reflecting a high-tech SAP integration theme. The composition is airy and modern, following the light-mode CC Suite brand aesthetic with soft shadows and sharp focus on technological precision." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-PaSL64RZDVUaXVGpRKZ6MlrONZfmAU47937HeTpmOU4FD3vTrs-6hafj-Mu68Jv7H1fk3FPdK0EuH13BRqq8Z7wFwSO1sqbw8AOeSzIAQBMOb3P4uPVyHBYTtpamGnz2Np36vmu6oOXgNf5KIJ2SjrQ45DYV7rSC3nUs2Uz1Mt8tTLrF8WTB4-vEzinxIHwDPg8TLhfzlxRg0PW6R5VCJqPNDvd1F9HhwUiosOC16kJ5TIX8zyJTo3Ntl0j_5iZVIaUWmP8iUM2V')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5">
+<span class="text-[10px] font-bold text-blue-400 uppercase mb-1 tracking-widest">Documentación Técnica</span>
+<h5 class="text-white font-headline font-bold text-sm">Guía de mejores prácticas SAP</h5>
+<a class="mt-2 text-xs text-white/70 hover:text-white flex items-center gap-1 group/link" href="#">
+                                Ver documentación
+                                <span class="material-symbols-outlined text-xs group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Help Card -->
+<div class="bg-white/50 border border-dashed border-gray-300 rounded-2xl p-6 text-center">
+<span class="material-symbols-outlined text-gray-400 text-3xl mb-2">support_agent</span>
+<p class="text-xs text-gray-500 mb-4 leading-relaxed">¿Necesitas ayuda con la configuración del Service Layer de SAP?</p>
+<button class="text-xs font-bold text-brand-primary hover:underline">Contactar soporte técnico</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = '';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // Simulating some status changes or notifications
+        window.addEventListener('load', () => {
+            console.log('CC Suite: Integración SAP panel loaded.');
+        });
+    </script>
+</body></html>

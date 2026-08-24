@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle Solicitud de Traslado #ST-5521 - CC Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#0ea5e9",
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #1b4ddb 0%, #0ea5e9 100%);
+        }
+    </style>
+</head>
+<body class="font-body text-slate-900">
+<!-- Sidebar Wrapper -->
+<aside class="h-screen w-64 fixed left-0 top-0 sidebar-gradient shadow-lg z-20 flex flex-col p-4">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white font-bold">hub</span>
+</div>
+<div>
+<h1 class="text-2xl font-headline font-black text-white leading-none">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-widest text-white/60 font-bold mt-1">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label font-medium">Operaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="font-label font-medium">Órdenes de Compra</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+<span class="font-label">Traslado Mercancía</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label font-medium">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+<span class="font-label font-medium">Mermas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label font-medium">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-full border-2 border-white/20 object-cover" data-alt="Professional studio portrait of a corporate logistics manager, Alejandro Soto, smiling confidently against a clean, light blue office background. The lighting is bright and airy, reflecting a modern corporate B2B software aesthetic with high-fidelity detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwbbcw4geOJuzno-rTKo6N_wYu0zAAsEAjMn4uj457MRzJdTSCal1cbmehnF6peTbanzkwOy3QgL-rTR1cXrdVUHfHgqmrReHdxvjHCLbFbjIo8plQPFbHkav2mSSQbJaLrGnUCN_-agc058o5cKLArjXk7c0LXhT25KLZMDtUdx0oKg65FtR-bNEDA8EQwyoNVZsyJylyjerS5CeKGWUhh_XBIlLd3A13MDGG8WbY1F6E75u00ddlQHDGc40H2Kfg7MAI7-gqZL29"/>
+<div class="overflow-hidden">
+<p class="text-white text-sm font-bold truncate">Alejandro Soto</p>
+<p class="text-white/60 text-[11px] truncate">Admin Sucursal</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top Navbar -->
+<header class="h-16 fixed top-0 right-0 left-64 z-10 glass-panel border-b border-white/40 shadow-sm flex justify-between items-center px-8 w-full">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100/50 border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Buscar solicitud, SKU o producto..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-slate-600 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="flex items-center gap-2 text-slate-600 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label font-medium text-sm">Mi Perfil</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 pb-24 px-8 min-h-screen">
+<!-- Breadcrumb & Header -->
+<div class="py-6 flex flex-col gap-2">
+<nav class="flex items-center gap-2 text-[12px] font-label font-medium text-slate-500">
+<a class="hover:text-brand-primary transition-colors" href="#">Traslado Mercancía</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-brand-primary transition-colors" href="#">Solicitudes</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-slate-900">Detalle #ST-5521</span>
+</nav>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-headline font-extrabold text-slate-900 tracking-tight">Detalle de Solicitud de Traslado #ST-5521</h2>
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-[11px] font-bold rounded-full border border-amber-200 uppercase tracking-wider">
+                        Pendiente de Envío
+                    </span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                        Imprimir
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                        Compartir
+                    </button>
+</div>
+</div>
+</div>
+<!-- Dashboard-style Bento Grid for Key Facts -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex flex-col gap-1 border border-white/60">
+<span class="text-[11px] font-label font-semibold text-slate-500 uppercase tracking-wider">Sucursal Origen</span>
+<p class="font-headline font-bold text-slate-900 text-lg">Casa Central (Santiago)</p>
+<div class="flex items-center gap-1 text-slate-500 text-[12px] mt-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                    Av. El Salto 1234
+                </div>
+</div>
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex flex-col gap-1 border border-white/60">
+<span class="text-[11px] font-label font-semibold text-slate-500 uppercase tracking-wider">Sucursal Destino</span>
+<p class="font-headline font-bold text-slate-900 text-lg">Mall Plaza Vespucio</p>
+<div class="flex items-center gap-1 text-slate-500 text-[12px] mt-1">
+<span class="material-symbols-outlined text-[14px]">store</span>
+                    Local 145-A
+                </div>
+</div>
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex flex-col gap-1 border border-white/60">
+<span class="text-[11px] font-label font-semibold text-slate-500 uppercase tracking-wider">Fecha Solicitud</span>
+<p class="font-headline font-bold text-slate-900 text-lg">25 Oct, 2023</p>
+<div class="flex items-center gap-1 text-slate-500 text-[12px] mt-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                    14:32 hrs
+                </div>
+</div>
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex flex-col gap-1 border border-white/60">
+<span class="text-[11px] font-label font-semibold text-slate-500 uppercase tracking-wider">Responsable</span>
+<p class="font-headline font-bold text-slate-900 text-lg">Alejandro Soto</p>
+<div class="flex items-center gap-1 text-slate-500 text-[12px] mt-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+                    Logística Nivel 2
+                </div>
+</div>
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex flex-col gap-1 border border-white/60 border-l-4 border-l-red-500">
+<span class="text-[11px] font-label font-semibold text-slate-500 uppercase tracking-wider">Prioridad</span>
+<p class="font-headline font-bold text-red-600 text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">priority_high</span>
+                    Alta
+                </p>
+<div class="flex items-center gap-1 text-slate-500 text-[12px] mt-1">
+                    SLA: 24 Horas
+                </div>
+</div>
+</div>
+<!-- Product Table -->
+<div class="glass-panel rounded-2xl shadow-lg shadow-brand-primary/5 overflow-hidden border border-white/60 mb-8">
+<div class="px-6 py-4 border-b border-white/40 flex justify-between items-center bg-white/30">
+<h3 class="font-headline font-bold text-slate-800">Productos en Solicitud</h3>
+<span class="text-xs font-medium text-slate-500">3 Ítems registrados</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 text-[11px] font-label uppercase tracking-widest text-slate-500">
+<th class="px-6 py-4">SKU</th>
+<th class="px-6 py-4">Producto</th>
+<th class="px-6 py-4 text-center">Cantidad</th>
+<th class="px-6 py-4">Unidad</th>
+<th class="px-6 py-4">Stock Origen</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/40">
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 font-mono text-sm text-slate-500">OFF-102</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200" data-alt="Clean, studio-lit photograph of a professional ergonomic black mesh executive chair against a pristine white background. The image has soft shadows and a high-end commercial aesthetic consistent with modern office furniture catalogs, using a cool-toned light-mode color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE1-LRDKBzQVjpk14ttHGgl7bW-ZLrghP9uQ-IE47L1trIq2_VyEBPHzN7AHisT_5F06Z-zc--0UogCIgKIzPRsLsfcccjxEvmOyk_Aanib_rsr7x0476qhT4o2SiJKrV7UkloY4_Rrzx2ESvqHaw-wIyHcKGs8wKfHaZ9PIdzjtE-FS388ZL9Wycv93E82Qe4zVV3c70MRjgECCyhjYH5ITCHNkjMiKsq7pp2Q4aXMCCzq2ZHS1pQNveMA1iJD_x-VGqOYbRwCs73"/>
+<span class="font-medium text-slate-900">Silla Ejecutiva ErgoPro</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-brand-primary">5</span>
+</td>
+<td class="px-6 py-4 text-slate-600">UN</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-sm font-medium text-slate-700">24 disp.</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 font-mono text-sm text-slate-500">LIM-245</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200" data-alt="High-quality commercial photography of industrial cleaning supply containers organized on a minimalist shelf. Bright, natural lighting, clean white environment with teal and blue liquid accents. Modern, professional B2B product showcase style with high fidelity and crisp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYTEYfVVyQtr7kp4j7stpHF0RVeQynEeVN1BNHBLAmFvztLN1ZKYdL68cNAprqbBNL_AYt8nVPpGw5cIPdhpOmmQ69DOkVJhlbxFVphu8NhGedfbKBUWl0SWcsC1LsYurcT9ttdocVPwxyOyVtXicTzkpMaM2ZvARgxmM4RSNln2Yhw-mmbj5_vvkdj6J87fRAlO8o3QoF8dUWZVKSWp5S1UwBCaA4K8VoSs-tENRfXb0uujmL1BaF3UJxI5XxMUgdKdjVQtZ9SCU-"/>
+<span class="font-medium text-slate-900">Pack Limpieza Industrial</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-brand-primary">10</span>
+</td>
+<td class="px-6 py-4 text-slate-600">GL</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-sm font-medium text-slate-700">85 disp.</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 font-mono text-sm text-slate-500">ALI-009</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200" data-alt="A premium 1kg bag of artisanal Arabica coffee beans, styled elegantly in a minimalist corporate pantry setting. Soft morning light creates gentle shadows on a clean white countertop. The aesthetic is sophisticated and professional, highlighting the high-quality nature of the product within a modern office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUv1ndGLr7TY0GR-eE5Q5xKMCn1szduuG-U9Bhvtwly0GXlx1-na40Ik9Ir_z_upTgvW5XH1_IOiOduYCMJGfUqnBqSnb-FNA2Cd2IYhCOWjkmqU9wl0we9xkatQjfKDCjZUFyHunjQAtTmch3n4w0xBS3SSEvvrH2JnM_pejKHLQ_f8yjRQaI564jiIJ1mnVboy5KBWmNN1nUJq_xeewElGNaQq1AedOnUHyspNP79GaxxbF8fvRKNe7LfwRyBVRGuqBTXqs8wMUT"/>
+<span class="font-medium text-slate-900">Café Arábico Premium 1kg</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-brand-primary">20</span>
+</td>
+<td class="px-6 py-4 text-slate-600">UN</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-sm font-medium text-slate-700">112 disp.</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Totals Summary & Comments -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+<!-- Comments / Observation -->
+<div class="glass-panel p-6 rounded-2xl border border-white/60">
+<h3 class="font-headline font-bold text-slate-800 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400">notes</span>
+                    Observaciones de la Solicitud
+                </h3>
+<p class="text-sm text-slate-600 leading-relaxed bg-white/40 p-4 rounded-xl border border-slate-100 italic">
+                    "Se requiere despacho urgente para reabastecimiento de insumos básicos y mobiliario para la apertura del nuevo sector de oficinas en Mall Plaza Vespucio. Favor priorizar embarque."
+                </p>
+</div>
+<!-- Totals -->
+<div class="glass-panel p-6 rounded-2xl border border-white/60 flex flex-col gap-4">
+<div class="flex justify-between items-center text-slate-600">
+<span class="text-sm font-label font-medium uppercase tracking-wide">Neto Solicitado</span>
+<span class="font-headline font-bold text-lg">$1.152.950</span>
+</div>
+<div class="flex justify-between items-center text-slate-500">
+<span class="text-sm font-label font-medium uppercase tracking-wide">IVA (19%)</span>
+<span class="font-headline font-medium">$219.060</span>
+</div>
+<div class="pt-4 border-t border-slate-200 flex justify-between items-center">
+<span class="text-base font-headline font-extrabold text-slate-900 uppercase">Total Estimado</span>
+<div class="text-right">
+<span class="text-3xl font-headline font-black text-brand-primary tracking-tight">$1.372.010</span>
+<p class="text-[10px] text-slate-400 font-bold uppercase mt-1">Sujeto a validación de stock final</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Action Bar (Sticky/Fixed) -->
+<footer class="fixed bottom-0 right-0 left-64 h-20 glass-panel border-t border-white/40 z-30 px-8 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined text-[20px]">info</span>
+<p class="text-xs font-medium max-w-xs leading-tight">Al aprobar, se generará automáticamente la Guía de Traslado y se reservará el stock en origen.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-lg border-2 border-red-200 text-red-600 text-sm font-bold hover:bg-red-50 transition-all flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+                Rechazar Solicitud
+            </button>
+<button class="px-8 py-2.5 rounded-lg bg-brand-primary text-white text-sm font-bold shadow-lg shadow-brand-primary/25 hover:bg-brand-primary/90 transition-all flex items-center gap-2 active:scale-95 group">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                Aprobar y Generar Traslado
+                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Small UI Interactions -->
+<script>
+        // Subtle hover effects for table rows
+        document.querySelectorAll('tr.group').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Simulating approval action
+        document.querySelector('button.bg-brand-primary').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Procesando...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">verified</span> ¡Aprobado con Éxito!';
+                btn.classList.replace('bg-brand-primary', 'bg-green-600');
+            }, 1500);
+        });
+    </script>
+</body></html>

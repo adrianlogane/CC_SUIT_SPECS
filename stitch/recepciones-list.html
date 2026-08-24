@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recepciones de Mercadería | CC Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#1b4ddb',
+                            secondary: '#0d2a84',
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="font-body text-slate-900">
+<!-- Shell Container -->
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed h-screen w-64 left-0 top-0 bg-gradient-to-b from-[#1b4ddb] to-[#0d2a84] text-white shadow-xl flex flex-col p-4 space-y-6 z-50">
+<div class="px-2 py-4">
+<h1 class="text-xl font-headline font-black text-white">CC Suite</h1>
+<p class="font-label font-medium text-xs text-white/70 uppercase tracking-wider">Back-office</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Nav Items from JSON -->
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body text-sm font-medium">Operaciones</span>
+</a>
+<!-- Active Nav: Órdenes de Compra -->
+<a class="flex items-center space-x-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-xl text-white font-bold scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-body text-sm">Órdenes de Compra</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-body text-sm font-medium">Traslado Mercancía</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body text-sm font-medium">Inventario</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span class="font-body text-sm font-medium">Mermas</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body text-sm font-medium">Configuración</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-white/10 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body text-sm font-medium">Ayuda</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined text-rose-300">logout</span>
+<span class="font-body text-sm font-medium">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm px-8 py-3 flex justify-between items-center w-full">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 group-focus-within:text-brand-primary">
+<span class="material-symbols-outlined text-xl">search</span>
+</span>
+<input class="block w-full pl-10 pr-3 py-2 border border-gray-200 rounded-xl text-sm leading-5 bg-white/50 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all duration-200" placeholder="Buscar recepciones, folios o proveedores..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-5 ml-4">
+<button class="relative p-2 text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1.5 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+</button>
+<button class="p-2 text-gray-500 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<div class="flex items-center space-x-3 cursor-pointer group">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold text-gray-900 group-hover:text-brand-primary transition-colors">Admin User</p>
+<p class="text-xs text-gray-500">Logística</p>
+</div>
+<img alt="User profile photo" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" data-alt="A professional headshot of a logistics manager in their 40s, wearing a clean corporate polo shirt. The background is a brightly lit, modern office with soft blue accents, maintaining a professional and reliable B2B corporate aesthetic. The lighting is soft and even, highlighting a friendly but serious expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6_ik2Ci7G9Dvu-PFJqTm3oonLutU-8BwdDjZ5C9kQ5nPUuyMmDd9vKC7qbYVqw8UN28CVo6cDmTJe1DDwQGX7DFMHYUgmd7qpep5eTpDo91xtWlhyDBr20hLlNjADvteAcBQa2QZp744vhZ-O0xBoRMzCI-8WQA6IPOD6iB4MmyfEPEklcKMXqnaJ3Cd7ab9x9N1N7I0jQKScURn24dHCO86W7CDVdym6VSqT_SK5VTAEHHXZLytfXRVNxTXNL6ITOlSmM4DaHncA"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 space-y-6">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex text-sm font-label font-medium">
+<ol class="inline-flex items-center space-x-1 md:space-x-2">
+<li><a class="text-gray-500 hover:text-brand-primary" href="#">Órdenes de Compra</a></li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-lg text-gray-400 mx-1">chevron_right</span>
+<span class="text-brand-primary font-semibold">Recepciones</span>
+</div>
+</li>
+</ol>
+</nav>
+<!-- Header Action Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Recepciones de Mercadería</h2>
+<p class="text-slate-500 mt-1">Gestión y control de ingresos de inventario al sistema.</p>
+</div>
+<button class="inline-flex items-center justify-center space-x-2 bg-brand-primary text-white px-5 py-2.5 rounded-xl font-medium shadow-lg shadow-brand-primary/20 hover:bg-brand-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span>Nueva Recepción</span>
+</button>
+</div>
+<!-- Filters Panel -->
+<div class="glass-panel rounded-2xl p-6 shadow-lg shadow-brand-primary/5">
+<div class="flex items-center space-x-2 mb-6">
+<span class="material-symbols-outlined text-brand-primary">filter_alt</span>
+<h3 class="font-headline font-bold text-slate-800">Filtrar resultados</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="space-y-1.5">
+<label class="block text-xs font-label font-semibold text-gray-700 uppercase tracking-wider">Rango de Fecha</label>
+<div class="relative">
+<input class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all" type="date"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-label font-semibold text-gray-700 uppercase tracking-wider">Proveedor</label>
+<select class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all appearance-none cursor-pointer">
+<option>Todos los proveedores</option>
+<option>Global Tech Solutions</option>
+<option>Logística Nacional S.A.</option>
+<option>Suministros Industriales</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-label font-semibold text-gray-700 uppercase tracking-wider">Sucursal</label>
+<select class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all appearance-none cursor-pointer">
+<option>Todas las sucursales</option>
+<option>CDMX - Norte</option>
+<option>Monterrey - Sur</option>
+<option>Guadalajara - Centro</option>
+</select>
+</div>
+<div class="flex items-end space-x-2">
+<button class="flex-1 bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">
+                                Limpiar
+                            </button>
+<button class="flex-1 bg-brand-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-secondary transition-colors">
+                                Aplicar
+                            </button>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="glass-panel rounded-2xl shadow-lg shadow-brand-primary/5 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-brand-primary/5 border-b border-brand-primary/10">
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider">Folio OC</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider">Fecha recepción</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider">Proveedor</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider">Sucursal</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider">Encargado</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider">Estado OC</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-brand-primary uppercase tracking-wider text-center">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<!-- Row 1 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-brand-primary">#OC-9823</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 font-medium">
+                                        24 Oct, 2023
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">Global Tech Solutions</span>
+<span class="text-[10px] text-slate-400">ID: GTS-452</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                        CDMX - Norte
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center text-[10px] font-bold text-brand-primary">CM</div>
+<span class="text-sm text-slate-700">Carlos Méndez</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+<span class="w-1 h-1 rounded-full bg-green-500 mr-1.5"></span>
+                                            Recibido
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-brand-primary">#OC-9824</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 font-medium">
+                                        25 Oct, 2023
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">Logística Nacional S.A.</span>
+<span class="text-[10px] text-slate-400">ID: LNS-991</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                        Monterrey - Sur
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center text-[10px] font-bold text-brand-primary">AS</div>
+<span class="text-sm text-slate-700">Ana Sánchez</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-200">
+<span class="w-1 h-1 rounded-full bg-amber-500 mr-1.5"></span>
+                                            Parcial
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-brand-primary">#OC-9825</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 font-medium">
+                                        26 Oct, 2023
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">Suministros Industriales</span>
+<span class="text-[10px] text-slate-400">ID: SI-003</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                        Guadalajara - Centro
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center text-[10px] font-bold text-brand-primary">JG</div>
+<span class="text-sm text-slate-700">Jorge Garza</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
+<span class="w-1 h-1 rounded-full bg-gray-400 mr-1.5"></span>
+                                            Pendiente
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Dummy Repeat Rows for visual fullness -->
+<tr class="hover:bg-brand-primary/5 transition-colors group opacity-80">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-primary">#OC-9820</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">22 Oct, 2023</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900 font-medium">Alpha Solutions</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">CDMX - Norte</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">Carlos Méndez</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+<span class="w-1 h-1 rounded-full bg-green-500 mr-1.5"></span>
+                                            Recibido
+                                        </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="p-2 text-slate-400 hover:text-brand-primary rounded-lg">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-brand-primary/5 transition-colors group opacity-60">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-primary">#OC-9819</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">21 Oct, 2023</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900 font-medium">Beto Constructora</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">Querétaro - Q1</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-700">Mariana P.</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+<span class="w-1 h-1 rounded-full bg-green-500 mr-1.5"></span>
+                                            Recibido
+                                        </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="p-2 text-slate-400 hover:text-brand-primary rounded-lg">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between bg-white/30 backdrop-blur-sm border-t border-white/40">
+<p class="text-sm font-label text-slate-500">
+                            Mostrando <span class="font-bold text-slate-900">1-10</span> de <span class="font-bold text-slate-900">42</span> resultados
+                        </p>
+<div class="flex items-center space-x-1">
+<button class="p-2 rounded-lg border border-gray-200 text-gray-400 hover:bg-white hover:text-brand-primary transition-all disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-brand-primary text-white text-xs font-bold shadow-md shadow-brand-primary/20">1</button>
+<button class="w-8 h-8 rounded-lg text-xs font-medium text-slate-600 hover:bg-white hover:text-brand-primary transition-all">2</button>
+<button class="w-8 h-8 rounded-lg text-xs font-medium text-slate-600 hover:bg-white hover:text-brand-primary transition-all">3</button>
+<span class="px-2 text-gray-400 text-xs">...</span>
+<button class="w-8 h-8 rounded-lg text-xs font-medium text-slate-600 hover:bg-white hover:text-brand-primary transition-all">5</button>
+<button class="p-2 rounded-lg border border-gray-200 text-gray-500 hover:bg-white hover:text-brand-primary transition-all">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Stats / Bento Element -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-brand-primary">
+<div class="bg-brand-primary/10 p-3 rounded-xl">
+<span class="material-symbols-outlined text-brand-primary">inventory</span>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-tight">Total Recibido Hoy</p>
+<p class="text-2xl font-headline font-extrabold text-slate-900">1,240 Unid.</p>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-amber-400">
+<div class="bg-amber-400/10 p-3 rounded-xl">
+<span class="material-symbols-outlined text-amber-600">pending_actions</span>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-tight">Pendientes por Revisar</p>
+<p class="text-2xl font-headline font-extrabold text-slate-900">12 Órdenes</p>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-emerald-400">
+<div class="bg-emerald-400/10 p-3 rounded-xl">
+<span class="material-symbols-outlined text-emerald-600">done_all</span>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-slate-500 uppercase tracking-tight">Tasa de Efectividad</p>
+<p class="text-2xl font-headline font-extrabold text-slate-900">98.4%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer for visual balance -->
+<footer class="mt-auto px-8 py-4 text-center">
+<p class="text-xs font-label text-slate-400">© 2023 CC Suite Enterprise. Todos los derechos reservados.</p>
+</footer>
+</main>
+</div>
+<!-- Floating Micro-interactions Script -->
+<script>
+        // Simple hover effect for glass panels to feel more interactive
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                panel.style.transform = 'translateY(-2px)';
+                panel.style.transition = 'transform 0.3s ease';
+            });
+            panel.addEventListener('mouseleave', () => {
+                panel.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search bar focus shadow effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+    </script>
+</body></html>

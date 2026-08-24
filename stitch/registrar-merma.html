@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Registrar Merma</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#0ea5e9", // cyan accent for gradient
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .page-bg {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="font-body text-slate-900 overflow-x-hidden page-bg">
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-gradient-to-b from-brand-primary to-brand-secondary p-4 z-50 flex flex-col shadow-xl shadow-brand-primary/5">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-brand-primary text-xl" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-white font-headline leading-none">CC Suite</h1>
+<p class="text-[10px] text-white/70 uppercase tracking-widest font-bold mt-1">Back-office</p>
+</div>
+</div>
+<nav class="space-y-1 flex-1">
+<a class="text-white/70 hover:text-white px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-medium text-sm font-label">Operaciones</span>
+</a>
+<a class="text-white/70 hover:text-white px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">shopping_cart</span>
+<span class="font-medium text-sm font-label">Órdenes de Compra</span>
+</a>
+<a class="text-white/70 hover:text-white px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">local_shipping</span>
+<span class="font-medium text-sm font-label">Traslado Mercancía</span>
+</a>
+<a class="text-white/70 hover:text-white px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">inventory_2</span>
+<span class="font-medium text-sm font-label">Inventario</span>
+</a>
+<a class="bg-white/20 backdrop-blur-md text-white px-4 py-3 flex items-center gap-3 rounded-lg active:scale-95 transition-all shadow-inner" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delete_sweep</span>
+<span class="font-bold text-sm font-label">Mermas</span>
+</a>
+<a class="text-white/70 hover:text-white px-4 py-3 flex items-center gap-3 transition-all duration-200 hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+<span class="font-medium text-sm font-label">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-white/20 shadow-sm" data-alt="A professional headshot of a corporate warehouse manager in a clean white studio with soft side lighting, reflecting a modern B2B SaaS aesthetic with blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAipYZtGWpxVMfuCmzWsVs3PzKx7sa4ygzoPBtjmYwBLd-oEemMbydDOC_AD1jJHOMJ2tXMpqfKe3zw_OhWjtWTAYwsMtm7lbonioGT2F-KADChB14_RHaiYpRcMI3ivJBOpOnUtixTNozbdyYKT2ElA34i0Mz1ActWOpVnrre36Fod46AR9pms9Re3flLBEaxUFuEms924LoS87dar_JjuNkIPsBKJ56SQPrt7cmykBQ-bD_7U44Q2o2RYbYC3K8a_sbMhmppsbeZS"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-white truncate font-headline">Ricardo Alcaíno</p>
+<p class="text-[10px] text-white/60 truncate uppercase">Admin General</p>
+</div>
+<button class="ml-auto text-white/80 hover:text-white">
+<span class="material-symbols-outlined text-lg">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 flex items-center justify-between px-8 z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg group-focus-within:text-brand-primary transition-colors">search</span>
+<input class="w-full bg-gray-50/50 border border-gray-200 rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all" placeholder="Buscar por producto, ID o sucursal..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+<button class="p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-800 font-headline">CC Suite</p>
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Tenant V1.2</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 pb-32 px-8 min-h-screen relative">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-6 text-xs font-label font-medium text-slate-500">
+<a class="hover:text-brand-primary transition-colors" href="#">Mermas</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-slate-800">Registrar Merma</span>
+</nav>
+<!-- Header -->
+<div class="mb-8">
+<h2 class="text-3xl font-extrabold text-slate-900 font-headline tracking-tight">Registrar Merma</h2>
+<p class="text-slate-500 mt-1 max-w-2xl">Ingresa los detalles de los productos para dar de baja por merma. Asegúrate de especificar el motivo correcto para el control de inventario.</p>
+</div>
+<!-- Content Grid -->
+<div class="space-y-6">
+<!-- Top Form Section -->
+<section class="glass-panel rounded-2xl p-6 shadow-lg shadow-brand-primary/5 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1 uppercase tracking-wider font-label">Sucursal</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary">store</span>
+<select class="w-full bg-white border border-gray-300 rounded-lg pl-10 pr-4 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all appearance-none">
+<option>Santiago Centro</option>
+<option>Providencia</option>
+<option>Las Condes</option>
+<option>Bodega Principal</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1 uppercase tracking-wider font-label">Fecha de Registro</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary">calendar_today</span>
+<input class="w-full bg-white border border-gray-300 rounded-lg pl-10 pr-4 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" type="date" value="2023-10-24"/>
+</div>
+</div>
+</section>
+<!-- Action Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-primary">list_alt</span>
+<h3 class="font-bold text-slate-800 font-headline">Detalle de Productos</h3>
+</div>
+<button class="flex items-center gap-2 bg-brand-primary hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-brand-primary/20 transition-all active:scale-95 group" onclick="openModal()">
+<span class="material-symbols-outlined text-lg group-hover:rotate-90 transition-transform">add</span>
+                    Agregar Producto
+                </button>
+</div>
+<!-- Table Section -->
+<section class="glass-panel rounded-2xl overflow-hidden shadow-lg shadow-brand-primary/5">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50 border-b border-gray-200">
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-label">SKU</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-label">Producto</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-label">Motivo</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-label">Cantidad</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-label">Unidad</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest font-label text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<!-- Example Row 1 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold font-label tracking-tight">IND-LP-5L</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-semibold text-slate-800">Pack Limpieza Industrial 5L</p>
+<p class="text-[10px] text-slate-500">Categoría: Suministros</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                    Vencimiento
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800">5</td>
+<td class="px-6 py-4 text-sm text-slate-600 uppercase">GL</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Example Row 2 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold font-label tracking-tight">GLO-NIT-100</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-semibold text-slate-800">Guantes Nitrilo Caja 100u</p>
+<p class="text-[10px] text-slate-500">Categoría: EPP</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                    Daño
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800">2</td>
+<td class="px-6 py-4 text-sm text-slate-600 uppercase">CJ</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Example Row 3 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold font-label tracking-tight">SPR-ALC-70</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-semibold text-slate-800">Spray Alcohol 70% 500ml</p>
+<p class="text-[10px] text-slate-500">Categoría: Saneamiento</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                                    Robo
+                                </span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800">12</td>
+<td class="px-6 py-4 text-sm text-slate-600 uppercase">UN</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-slate-400 hover:text-brand-primary hover:bg-brand-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+</main>
+<!-- Footer Actions Bar -->
+<div class="fixed bottom-0 right-0 w-[calc(100%-16rem)] bg-white/80 backdrop-blur-xl border-t border-white/40 px-8 py-4 flex items-center justify-between z-40">
+<div class="flex items-center gap-4 text-slate-500 text-sm">
+<span class="flex items-center gap-1.5">
+<span class="font-bold text-slate-900">3</span> productos registrados
+            </span>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-gray-100 transition-all">
+                Salir sin guardar
+            </button>
+<button class="px-8 py-2.5 bg-brand-primary hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-lg shadow-brand-primary/30 transition-all active:scale-95">
+                Terminar Registro
+            </button>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300" id="modalOverlay">
+<!-- Glassmorphism Modal -->
+<div class="glass-panel w-full max-w-lg rounded-2xl p-8 shadow-2xl scale-95 transition-transform duration-300" id="modalContent">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-brand-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-primary">add_shopping_cart</span>
+</div>
+<div>
+<h4 class="text-xl font-bold text-slate-900 font-headline">Añadir Producto</h4>
+<p class="text-xs text-slate-500">Busca el ítem e indica el motivo de baja</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-slate-600 p-2" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-5">
+<!-- Search Product -->
+<div>
+<label class="block text-[11px] font-bold text-slate-600 mb-1.5 uppercase tracking-widest font-label">Producto / SKU</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary">search</span>
+<input class="w-full bg-white/50 border border-gray-300 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Escribe nombre o SKU..." type="text"/>
+</div>
+<p class="mt-1 text-[10px] text-slate-400 italic">Ejemplo: Pack Limpieza Industrial</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Motivo -->
+<div>
+<label class="block text-[11px] font-bold text-slate-600 mb-1.5 uppercase tracking-widest font-label">Motivo</label>
+<div class="relative group">
+<select class="w-full bg-white/50 border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all appearance-none">
+<option disabled="" selected="">Seleccionar...</option>
+<option>Daño</option>
+<option>Vencimiento</option>
+<option>Robo</option>
+<option>Otro</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Cantidad -->
+<div>
+<label class="block text-[11px] font-bold text-slate-600 mb-1.5 uppercase tracking-widest font-label">Cantidad</label>
+<input class="w-full bg-white/50 border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" min="1" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="p-4 bg-blue-50/50 rounded-xl border border-blue-100 flex gap-3 mt-2">
+<span class="material-symbols-outlined text-blue-600 text-lg">info</span>
+<p class="text-[11px] text-blue-700 leading-relaxed font-medium">
+                        Al agregar este producto, el stock se descontará automáticamente una vez finalizado el registro general de la merma.
+                    </p>
+</div>
+<div class="flex items-center gap-3 pt-4">
+<button class="flex-1 py-2.5 rounded-lg border border-gray-300 text-sm font-bold text-slate-600 hover:bg-gray-100 transition-all" onclick="closeModal()">
+                        Cancelar
+                    </button>
+<button class="flex-[1.5] py-2.5 bg-brand-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-brand-primary/20 hover:bg-blue-700 transition-all active:scale-95" onclick="closeModal()">
+                        Agregar a la lista
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal() {
+            modalOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            modalContent.classList.remove('scale-100');
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close on clicking overlay background
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+    </script>
+</body></html>

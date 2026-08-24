@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Detalle de Merma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#3b82f6", // Derived for gradient
+                            surface: "#f8fafc",
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="font-body text-slate-900">
+<!-- Sidebar Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary shadow-lg z-20 flex flex-col p-4">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-primary" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div>
+<h1 class="text-2xl font-headline font-black text-white leading-tight">CC Suite</h1>
+<p class="font-label text-xs text-white/70 uppercase tracking-wider">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Operaciones -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Operaciones</span>
+</a>
+<!-- Órdenes de Compra -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Órdenes de Compra</span>
+</a>
+<!-- Traslado Mercancía -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span>Traslado Mercancía</span>
+</a>
+<!-- Inventario -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventario</span>
+</a>
+<!-- Mermas (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold transition-transform active:scale-95 font-label" href="#">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+<span>Mermas</span>
+</a>
+<!-- Configuración -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center border border-white/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a female operations manager with a warm smile, wearing a modern business casual outfit. The lighting is bright and clean, reflecting a high-end corporate environment with a soft-focus background of a contemporary glass-walled office space in shades of white and soft blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxYTh59szQRInF9lY0P4TWFCoR3L2COKfpxphUN0YWJwMn9BK-r_IDPiCZjULz_xI79C27MAF0zhy247-I6MHFLACsJXyJfOiCaPnCLpA1Vi62EQtRsJicPGlA-hJSBpU_NFKVgVvURDdo9iJdy81q20n8phZYwkX1HK-GG89UtX3JszTglB-cvcidR5R1ZWXDqUVZyOpux0N55UCOXifQf_D8-UZ0wTgpKqqTjchwHHU11lS5dm54SKGLS0RRGr-RIrJ7j4rKlOSe"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-white text-sm font-bold truncate">Ana Lucía Torres</p>
+<p class="text-white/60 text-xs truncate">Admin Sucursal</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="h-16 fixed top-0 right-0 left-64 z-10 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm flex justify-between items-center px-8">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+<input class="w-full bg-gray-50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 placeholder:text-gray-400" placeholder="Buscar folio, producto o responsable..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative">
+<span class="material-symbols-outlined text-gray-600">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200"></div>
+<button class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-brand-primary">account_circle</span>
+<span class="text-sm font-medium text-gray-700">Mi Cuenta</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-24 pb-12 px-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div class="flex items-center gap-4">
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Folio #MRM-1024</h2>
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-bold font-label flex items-center gap-1 uppercase tracking-wide">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Aprobada
+                    </span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg">print</span>
+                        Imprimir
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-primary text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-all shadow-lg shadow-brand-primary/20">
+<span class="material-symbols-outlined text-lg">ios_share</span>
+                        Exportar
+                    </button>
+</div>
+</div>
+<!-- Bento Metadata Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex items-start gap-4">
+<div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined text-2xl">calendar_today</span>
+</div>
+<div>
+<p class="font-label text-xs text-gray-500 font-semibold mb-0.5">Fecha de Registro</p>
+<p class="text-lg font-headline font-bold text-slate-800">25 Oct, 2023</p>
+</div>
+</div>
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex items-start gap-4">
+<div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<div>
+<p class="font-label text-xs text-gray-500 font-semibold mb-0.5">Responsable</p>
+<p class="text-lg font-headline font-bold text-slate-800">Ana Lucía Torres</p>
+</div>
+</div>
+<div class="glass-panel p-5 rounded-2xl shadow-lg shadow-brand-primary/5 flex items-start gap-4">
+<div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-2xl">storefront</span>
+</div>
+<div>
+<p class="font-label text-xs text-gray-500 font-semibold mb-0.5">Sucursal</p>
+<p class="text-lg font-headline font-bold text-slate-800">Santiago Centro</p>
+</div>
+</div>
+</div>
+<!-- Products Table Section -->
+<div class="glass-panel rounded-2xl overflow-hidden shadow-xl shadow-brand-primary/5 mb-8">
+<div class="px-6 py-4 border-b border-white/40 flex justify-between items-center bg-white/30">
+<h3 class="font-headline font-bold text-slate-800">Líneas de Producto</h3>
+<span class="text-xs font-label text-slate-500 font-medium">Solo lectura • 2 ítems</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50">
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-widest">SKU</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-widest">Producto</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-widest">Motivo</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-widest text-right">Cantidad</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-widest">Unidad</th>
+<th class="px-6 py-4 text-xs font-label font-bold text-gray-500 uppercase tracking-widest text-center">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 text-sm font-mono text-brand-primary font-semibold">IND-LP-5L</td>
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-slate-800">Pack Limpieza Industrial 5L</p>
+<p class="text-xs text-slate-400 font-label">Químicos / Insumos</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100">
+                                        Vencimiento
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800 text-right">45.0</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-label">kg</td>
+<td class="px-6 py-4 text-center">
+<button class="text-gray-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4 text-sm font-mono text-brand-primary font-semibold">GLO-NIT-100</td>
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-slate-800">Guantes Nitrilo Caja 100u</p>
+<p class="text-xs text-slate-400 font-label">EPP / Seguridad</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-rose-50 text-rose-700 border border-rose-100">
+                                        Daño
+                                    </span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800 text-right">12.5</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-label">units</td>
+<td class="px-6 py-4 text-center">
+<button class="text-gray-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Observations Section -->
+<div class="glass-panel p-6 rounded-2xl shadow-lg shadow-brand-primary/5 mb-8">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-gray-400">notes</span>
+<h3 class="font-headline font-bold text-slate-800">Observaciones Generales</h3>
+</div>
+<div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50">
+<p class="text-sm text-gray-700 leading-relaxed italic">
+                        "Se detectó una falla crítica en el sistema de refrigeración de la zona de almacenamiento B durante el fin de semana. Esto provocó una pérdida de integridad en los sellos de seguridad y alteración de las temperaturas recomendadas por el fabricante para los insumos industriales."
+                    </p>
+</div>
+</div>
+<!-- Footer Navigation -->
+<div class="flex justify-between items-center mt-12 pt-8 border-t border-gray-200">
+<button class="flex items-center gap-2 px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-white transition-all hover:shadow-md" onclick="window.history.back()">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+                    Volver
+                </button>
+<div class="flex gap-4">
+<p class="text-xs font-label text-gray-400 self-center">Identificador único de registro: UUID-9928-XF-1024</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Overlay Micro-interaction script -->
+<script>
+        // Simple hover effect logic for glass panels if needed
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', () => {
+                panel.style.transform = 'translateY(-2px)';
+                panel.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            panel.addEventListener('mouseleave', () => {
+                panel.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuración POS - CC Suite</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: "#1b4ddb",
+                secondary: "#0d2a8a",
+              }
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              headline: ["Manrope", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Hanken Grotesk", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .thermal-paper {
+        background: #fff;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+      .thermal-paper::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background-image: linear-gradient(-45deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%), linear-gradient(45deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%);
+        background-size: 10px 20px;
+        transform: translateY(100%);
+      }
+      body {
+        background: radial-gradient(circle at top left, #eff6ff, #ffffff, #ecfeff);
+        min-height: 100vh;
+      }
+      .status-pulse {
+        animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      }
+      @keyframes pulse-ring {
+        0% { transform: scale(.33); }
+        80%, 100% { opacity: 0; }
+      }
+    </style>
+</head>
+<body class="font-body text-slate-900">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar (from JSON) -->
+<aside class="bg-gradient-to-b from-[#1b4ddb] to-[#0d2a8a] flex flex-col h-screen w-64 docked left-0 p-4 space-y-2 shadow-xl border-r border-white/10 shrink-0">
+<div class="mb-8 px-2 flex items-center space-x-3">
+<span class="text-white font-headline font-bold text-xl">CC Suite</span>
+</div>
+<div class="flex-1 space-y-1">
+<nav class="space-y-1">
+<a class="text-white/70 hover:bg-white/10 rounded-lg p-3 flex items-center space-x-3 transition-all font-body text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span>Operaciones</span>
+</a>
+<a class="text-white/70 hover:bg-white/10 rounded-lg p-3 flex items-center space-x-3 transition-all font-body text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Órdenes de Compra</span>
+</a>
+<a class="text-white/70 hover:bg-white/10 rounded-lg p-3 flex items-center space-x-3 transition-all font-body text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span>Traslado Mercancía</span>
+</a>
+<a class="text-white/70 hover:bg-white/10 rounded-lg p-3 flex items-center space-x-3 transition-all font-body text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventario</span>
+</a>
+<a class="text-white/70 hover:bg-white/10 rounded-lg p-3 flex items-center space-x-3 transition-all font-body text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+<span>Mermas</span>
+</a>
+<!-- ACTIVE STATE: Configuración -->
+<a class="bg-white/20 text-white rounded-lg p-3 flex items-center space-x-3 transition-all font-body text-sm font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 mt-auto border-t border-white/10 space-y-1">
+<div class="flex items-center space-x-3 p-3 mb-2">
+<img alt="Terminal User" class="w-8 h-8 rounded-full border border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8vFhifnN6_fjUGv35Ko3NARk2tIPgqrgUO1p6YTPUA_ewkCcBpFb6sCxr5gWLb4ZaHlUuSirvZY9bjtZn2piNKosAU2sr5bMbSyo0Pj_YcL_j6qrdqLadmljpfeKOC7ojjMMyGF07dVXXrM-jLo5UAqErL70l0iuZzehJvSSUPMDD0mFB9lNM7XDaDslY_v4Iwd8iXBZ6ZBrNTv3mddt4t_KvE6LmppJYIiNN8FBJGejez2daaihmeA"/>
+<div class="overflow-hidden">
+<p class="text-white text-xs font-bold truncate">Terminal 01</p>
+<p class="text-white/60 text-[10px] truncate">Active Session</p>
+</div>
+</div>
+<button class="w-full py-2 bg-white text-[#1b4ddb] rounded-lg text-xs font-bold transition-transform active:scale-95">
+                    Cerrar Turno
+                </button>
+<div class="flex flex-col space-y-1 mt-4">
+<a class="text-white/70 hover:bg-white/10 rounded-lg px-3 py-2 flex items-center space-x-3 text-xs" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span>Ayuda</span>
+</a>
+<a class="text-white/70 hover:bg-white/10 rounded-lg px-3 py-2 flex items-center space-x-3 text-xs" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span>Salir</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- TopNavBar (from JSON) -->
+<header class="bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-lg shadow-[#1b4ddb]/5 flex justify-between items-center w-full px-6 py-3 shrink-0 z-10">
+<div class="flex items-center space-x-6">
+<h1 class="font-headline text-lg font-bold text-[#1b4ddb]">Configuración del Sistema</h1>
+<div class="hidden md:flex items-center space-x-4">
+<nav class="flex items-center space-x-4 text-sm font-medium">
+<a class="text-[#1b4ddb] border-b-2 border-[#1b4ddb] pb-1" href="#">POS</a>
+<a class="text-gray-500 hover:text-[#1b4ddb] transition-colors" href="#">Impuestos</a>
+<a class="text-gray-500 hover:text-[#1b4ddb] transition-colors" href="#">Sucursales</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-gray-400 text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-gray-100/50 border-none rounded-full text-xs focus:ring-2 focus:ring-brand-primary/20 w-48" placeholder="Buscar ajuste..." type="text"/>
+</div>
+<button class="p-2 text-gray-500 hover:bg-gray-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-gray-500 hover:bg-gray-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="space-y-1">
+<h2 class="text-2xl font-headline font-extrabold tracking-tight text-slate-800">Terminal &amp; Periféricos</h2>
+<p class="text-slate-500 font-label">Administra la integración de facturación y hardware de impresión local.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Config Panels -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Section 1: WebSocket Integration -->
+<section class="glass-card rounded-2xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-primary" data-icon="alt_route">alt_route</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-slate-800">WebSocket Integration</h3>
+<p class="text-xs text-slate-500">Facturación Electrónica en Tiempo Real</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 px-3 py-1 bg-emerald-50 rounded-full border border-emerald-100" id="connection-status">
+<div class="relative flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="absolute w-2 h-2 rounded-full bg-emerald-500 status-pulse"></span>
+</div>
+<span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Connected</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-slate-700 font-label">Server URL</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-sm" data-icon="link">link</span>
+<input class="w-full pl-9 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all font-mono" type="text" value="wss://api.ccsuite.billing/v1/pos-ws"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-slate-700 font-label">Auth Token</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-sm" data-icon="vpn_key">vpn_key</span>
+<input class="w-full pl-9 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all" type="password" value="••••••••••••••••••••••••"/>
+</div>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-end space-x-4 pt-6 border-t border-white/40">
+<button class="flex items-center space-x-2 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="refresh">refresh</span>
+<span>Reset</span>
+</button>
+<button class="flex items-center space-x-2 px-6 py-2 bg-brand-primary text-white rounded-lg text-sm font-bold shadow-md shadow-brand-primary/20 hover:bg-brand-secondary transition-all active:scale-95" onclick="testConnection()">
+<span class="material-symbols-outlined text-lg" data-icon="terminal">terminal</span>
+<span>Test Connection</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Printer Settings -->
+<section class="glass-card rounded-2xl p-6 shadow-sm">
+<div class="flex items-center space-x-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-cyan-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-cyan-600" data-icon="print">print</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-slate-800">Impresora Térmica</h3>
+<p class="text-xs text-slate-500">Configuración de Ticket de Venta</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-slate-700 font-label">Modelo de Impresora</label>
+<select class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all">
+<option>Epson TM-T88VI (80mm)</option>
+<option>Star Micronics mC-Print3</option>
+<option>Bixolon SRP-350III</option>
+<option>Genereric Text-Only (58mm)</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-slate-700 font-label">Interface</label>
+<select class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all">
+<option>USB / Plug &amp; Play</option>
+<option>Ethernet (IP Static)</option>
+<option>Bluetooth LE</option>
+</select>
+</div>
+</div>
+<div class="bg-slate-50/50 border border-slate-200 rounded-xl p-4 space-y-4">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ajustes de Formato</h4>
+<div class="grid grid-cols-2 gap-4">
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 text-brand-primary border-gray-300 rounded focus:ring-brand-primary" type="checkbox"/>
+<span class="text-sm text-slate-700 group-hover:text-brand-primary transition-colors">Incluir QR Code Sunat</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 text-brand-primary border-gray-300 rounded focus:ring-brand-primary" type="checkbox"/>
+<span class="text-sm text-slate-700 group-hover:text-brand-primary transition-colors">Logo en Encabezado</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input class="w-4 h-4 text-brand-primary border-gray-300 rounded focus:ring-brand-primary" type="checkbox"/>
+<span class="text-sm text-slate-700 group-hover:text-brand-primary transition-colors">Corte Automático</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 text-brand-primary border-gray-300 rounded focus:ring-brand-primary" type="checkbox"/>
+<span class="text-sm text-slate-700 group-hover:text-brand-primary transition-colors">Duplicado Administrativo</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Interactive Preview -->
+<div class="lg:col-span-5">
+<div class="sticky top-8 space-y-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Vista Previa en Tiempo Real</h3>
+<button class="text-xs font-bold text-brand-primary hover:underline">Imprimir Prueba</button>
+</div>
+<div class="flex justify-center p-8 bg-slate-200/50 rounded-3xl border-2 border-dashed border-slate-300/50 relative overflow-hidden group">
+<!-- Animated Shader Overlay for atmosphere -->
+<div class="absolute inset-0 opacity-10 pointer-events-none group-hover:opacity-20 transition-opacity">
+<div class="w-full h-full bg-gradient-to-tr from-brand-primary/20 via-transparent to-cyan-500/20 animate-pulse"></div>
+</div>
+<!-- Thermal Ticket Wrapper -->
+<div class="thermal-paper w-[280px] p-6 text-center font-mono text-[11px] text-slate-800 animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- Logo area -->
+<div class="mb-4 flex flex-col items-center">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-2 overflow-hidden border border-slate-200">
+<span class="material-symbols-outlined text-brand-primary text-3xl" data-icon="cloud_done" data-weight="fill">cloud_done</span>
+</div>
+<p class="font-bold text-sm">CC SUITE RETAIL S.A.C.</p>
+<p>RUC: 20123456789</p>
+<p>Calle Las Orquídeas 455, Lima</p>
+</div>
+<div class="border-b border-dashed border-slate-300 my-3"></div>
+<div class="text-left space-y-1">
+<p>FECHA: 24/05/2024 14:32</p>
+<p>BOLETA ELECTRÓNICA: B001-0004521</p>
+<p>CAJERO: LUIS PERALES (T01)</p>
+</div>
+<div class="border-b border-dashed border-slate-300 my-3"></div>
+<!-- Product List -->
+<div class="space-y-2">
+<div class="flex justify-between font-bold text-[10px]">
+<span class="w-1/2 text-left">DESCRIPCIÓN</span>
+<span class="w-1/4 text-center">CANT.</span>
+<span class="w-1/4 text-right">TOTAL</span>
+</div>
+<div class="flex justify-between items-start">
+<span class="w-1/2 text-left">TECLADO MECÁNICO RGB PRO</span>
+<span class="w-1/4 text-center">1.00</span>
+<span class="w-1/4 text-right">245.00</span>
+</div>
+<div class="flex justify-between items-start">
+<span class="w-1/2 text-left">MOUSE PAD XL WATERPROOF</span>
+<span class="w-1/4 text-center">2.00</span>
+<span class="w-1/4 text-right">50.00</span>
+</div>
+<div class="flex justify-between items-start">
+<span class="w-1/2 text-left">CABLE HDMI 2.1 4K 2M</span>
+<span class="w-1/4 text-center">1.00</span>
+<span class="w-1/4 text-right">35.00</span>
+</div>
+</div>
+<div class="border-b border-dashed border-slate-300 my-3"></div>
+<!-- Totals -->
+<div class="space-y-1 text-right">
+<div class="flex justify-between">
+<span>SUBTOTAL:</span>
+<span>S/ 279.66</span>
+</div>
+<div class="flex justify-between">
+<span>IGV (18%):</span>
+<span>S/ 50.34</span>
+</div>
+<div class="flex justify-between font-bold text-sm pt-2">
+<span>TOTAL:</span>
+<span>S/ 330.00</span>
+</div>
+</div>
+<div class="border-b border-dashed border-slate-300 my-3"></div>
+<!-- QR and Footer -->
+<div class="flex flex-col items-center space-y-3 py-2">
+<div class="w-24 h-24 bg-slate-50 border border-slate-200 flex items-center justify-center p-1">
+<!-- Mock QR -->
+<div class="grid grid-cols-4 gap-0.5 w-full h-full">
+<script>
+                                                        for(let i=0; i<64; i++) {
+                                                            const color = Math.random() > 0.5 ? 'bg-slate-800' : 'bg-transparent';
+                                                            document.write(`<div class="w-full h-full ${color}"></div>`);
+                                                        }
+                                                    </script>
+</div>
+</div>
+<p class="text-[9px] uppercase">Representación impresa de la boleta electrónica.</p>
+<p class="text-[10px] font-bold">¡GRACIAS POR SU COMPRA!</p>
+<p>www.ccsuite.com</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        function testConnection() {
+            const statusDiv = document.getElementById('connection-status');
+            const statusDot = statusDiv.querySelector('.bg-emerald-500');
+            const statusText = statusDiv.querySelector('span:last-child');
+            
+            // Simulation of testing
+            statusText.innerText = "Connecting...";
+            statusDiv.classList.remove('bg-emerald-50', 'border-emerald-100', 'bg-rose-50', 'border-rose-100');
+            statusDiv.classList.add('bg-slate-100', 'border-slate-200');
+            statusDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+
+            setTimeout(() => {
+                const success = Math.random() > 0.2;
+                if (success) {
+                    statusDiv.classList.replace('bg-slate-100', 'bg-emerald-50');
+                    statusDiv.classList.replace('border-slate-200', 'border-emerald-100');
+                    statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                    statusText.innerText = "Connected";
+                    statusText.className = 'text-[10px] font-bold text-emerald-600 uppercase tracking-wider';
+                } else {
+                    statusDiv.classList.replace('bg-slate-100', 'bg-rose-50');
+                    statusDiv.classList.replace('border-slate-200', 'border-rose-100');
+                    statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                    statusText.innerText = "Disconnected";
+                    statusText.className = 'text-[10px] font-bold text-rose-600 uppercase tracking-wider';
+                    statusDiv.querySelector('.status-pulse').classList.add('hidden');
+                }
+            }, 1500);
+        }
+
+        // Active tab highlighting simulation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Not fully implemented for demo, but keeping interactive feel
+                if(!link.classList.contains('bg-white/20')) {
+                    // console.log("Navigating to " + link.innerText);
+                }
+            });
+        });
+    </script>
+</body></html>

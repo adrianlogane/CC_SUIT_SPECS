@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Detalle Proveedor</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#3b82f6",
+                            accent: "#0ea5e9"
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .bg-mesh {
+            background: radial-gradient(at 0% 0%, #eff6ff 0%, transparent 50%),
+                        radial-gradient(at 100% 100%, #ecfeff 0%, transparent 50%),
+                        #ffffff;
+        }
+    </style>
+</head>
+<body class="h-full bg-mesh font-body text-slate-900">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary shadow-xl z-50 flex flex-col p-4">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-black text-white">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-widest text-white/60 font-bold">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:bg-white/10 hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-headline text-lg font-bold">Operaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:bg-white/10 hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-headline text-lg font-bold">Órdenes de Compra</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:bg-white/10 hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-headline text-lg font-bold">Traslado Mercancía</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:bg-white/10 hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-headline text-lg font-bold">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:bg-white/10 hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="font-headline text-lg font-bold">Mermas</span>
+</a>
+<a class="bg-white/20 backdrop-blur-md rounded-lg text-white font-bold flex items-center gap-3 px-4 py-3 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-headline text-lg">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-white/10 rounded-xl border border-white/10">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border-2 border-white/20 object-cover" data-alt="A high-quality studio portrait of a professional male manager in his late 40s, wearing a clean charcoal blazer over a crisp white shirt. He has a friendly but authoritative expression, representing a high-end B2B service environment. The lighting is soft and corporate, with a clean, slightly blurred office background in light blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI8VcoUCTXmxYy-rp7FK8c6E_AACEqKUTHhh5gQ7phFc9yYp9pAauAGU74-i1Nhbgu76hKipxfohEmw7Mi7fCXirIBH3-uL6XZMCngiazFZlzkHkKBj98sRwFjIVMd0-WxkFC8zUvzJnQg1rLSDAvbIDzJvg21veNIj9AUOUWCwUAyCNvk4d9dHnyNjR6KO74a1fsq6-Sjt9XY18VdUKSEDxzXCqcG-pYHzc5sV3AyLLMf6dUqqhQ_8a2y1xEjJ8k5TVuaKyGQcg5c"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-white truncate">Carlos Méndez</p>
+<p class="text-[10px] text-white/60 truncate">Administrador</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- Top Navbar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 z-40 flex justify-between items-center px-8 shadow-sm">
+<div class="flex items-center bg-gray-100/50 px-4 py-2 rounded-full w-96 border border-gray-200 focus-within:ring-2 focus-within:ring-brand-primary/20 transition-all">
+<span class="material-symbols-outlined text-gray-400 mr-2 text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full" placeholder="Buscar en back-office..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-gray-600 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="text-gray-600 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200"></div>
+<div class="flex items-center gap-3">
+<span class="font-body text-sm font-medium text-brand-primary">CC Suite Corp</span>
+<img class="w-8 h-8 rounded-lg object-contain" data-alt="A professional minimalist company logo icon for a SaaS platform called CC Suite. The logo features abstract geometric shapes forming the letter C in a modern blue gradient style. High-resolution, clean lines, set against a transparent background or soft studio lighting, representing corporate efficiency and digital transformation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAafms4geyPDs-HL2M9qpHkIQ4KwEggeJpRhDF3XVPX4mO4_4usk_3knpBro-_L_LhOBGl6zj3UQoZSp_surb4dmC5HE7i7ndaL-TyS4AOK1g6JcgkyegJtwrrqZXpKSJ_zYnoy8AySI3t2HVrJYAH5H_-b4EyzCGGd39npAfcYPVFvd-yoUf5fQcGrMhi3ZqFiOvk2HMzW821qgc9MtgzVa_zG6liC-PN0MjkHSPS2HIaZn8UQtL25ZoAAKAvzRynI0sn25z9FL7X"/>
+</div>
+</div>
+</header>
+<!-- Content Body -->
+<div class="pt-24 pb-12 px-8 max-w-7xl mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-xs font-label font-medium text-slate-500 mb-6">
+<span>Configuración</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-brand-primary" href="#">Proveedores</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-brand-primary font-bold">Detalle Proveedor</span>
+</nav>
+<!-- Header Card -->
+<section class="glass-panel rounded-2xl p-8 shadow-lg shadow-brand-primary/5 mb-8">
+<div class="flex flex-col md:flex-row justify-between items-start gap-6">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">business</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">ServiPro Ltda.</h2>
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-wider border border-green-200">Activo</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg text-brand-primary/60">mail</span>
+<span>contacto@servipro.com</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg text-brand-primary/60">fingerprint</span>
+<span>RUT: 76.432.110-K</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg text-brand-primary/60">location_on</span>
+<span>Santiago, Chile</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-4">
+<div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3 px-4">
+<span class="text-xs font-bold text-slate-600">Predeterminado</span>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-brand-primary">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-white transition"></span>
+</button>
+</div>
+<button class="flex items-center gap-2 rounded-lg bg-brand-primary px-6 py-2.5 text-sm font-bold text-white hover:bg-blue-700 transition-all shadow-md hover:shadow-brand-primary/20 active:scale-95">
+<span class="material-symbols-outlined text-lg">edit</span>
+                            Editar Proveedor
+                        </button>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section class="glass-panel rounded-2xl shadow-lg shadow-brand-primary/5 overflow-hidden">
+<div class="px-8 py-6 flex justify-between items-center border-b border-white/40">
+<div>
+<h3 class="text-xl font-headline font-bold text-slate-900">Expertos y Contactos</h3>
+<p class="text-sm text-slate-500">Personal clave asignado a esta cuenta</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-lg">person_add</span>
+                        Agregar Contacto
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50/50 text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+<th class="px-8 py-4">Nombre y Cargo</th>
+<th class="px-8 py-4">Información de Contacto</th>
+<th class="px-8 py-4">Estado</th>
+<th class="px-8 py-4 text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close-up headshot of a female technician in a professional navy polo shirt with a company logo. She is smiling confidently, appearing in her 30s with a sharp, professional look. The background is a clean, bright, modern facility environment with cool lighting tones, fitting a B2B tech provider aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSEcwX8hmGtIjVu64364DWP0HoDpSmmXm7PbohtbEkLZVXUVCvQ00YnWt022nBIqY-mrZpDFRieaR_lE1FKRD5dp2cgoZnxog8hz0S_-aMExAMzLWBFnRh8yNnHDzbGR9GjKN1v2xBc-xoiZXQNClKb3Inn-8ORw3JEzjj0xOuxRwFY61rB7ZzxRmaydjYHIhEqAFsqEXIkVKG1enYniAfW2xtn1aE-j2i0-JhuNfVMtDsHbiaEcUc_EojWWHCXNj-ouAjRuoavaXa"/>
+<div>
+<p class="font-bold text-slate-900">Valentina Espinoza</p>
+<p class="text-xs text-brand-primary font-medium">Técnico Senior</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<div class="space-y-0.5">
+<p class="text-sm text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-slate-400">call</span>
+                                            +56 9 8765 4321
+                                        </p>
+<p class="text-xs text-slate-500 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-slate-400">mail</span>
+                                            v.espinoza@servipro.cl
+                                        </p>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-100">
+                                        Activo
+                                    </span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-brand-primary hover:text-blue-800 font-bold text-sm transition-colors px-3 py-1.5 rounded-md hover:bg-brand-primary/5" onclick="toggleModal(true)">
+                                        Editar
+                                    </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold">
+                                            RM
+                                        </div>
+<div>
+<p class="font-bold text-slate-900">Ricardo Morales</p>
+<p class="text-xs text-brand-primary font-medium">Gerente Comercial</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<div class="space-y-0.5">
+<p class="text-sm text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-slate-400">call</span>
+                                            +56 9 1234 5678
+                                        </p>
+<p class="text-xs text-slate-500 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-slate-400">mail</span>
+                                            r.morales@servipro.cl
+                                        </p>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-100">
+                                        Activo
+                                    </span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-brand-primary hover:text-blue-800 font-bold text-sm transition-colors px-3 py-1.5 rounded-md hover:bg-brand-primary/5" onclick="toggleModal(true)">
+                                        Editar
+                                    </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a male logistics expert in his early 30s wearing a clean white work shirt. He has a focused and professional expression. The background shows a modern, blurred warehouse office with large windows, bright daylight, and organizational racks, conveying a feeling of structured efficiency and logistics expertise in a corporate setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgwL_u-gpCFaLx-DF8Gj4QhZOwDgJyBv75yNjQ2uKfnQIKA22xs0WYV_KeQ3V58UpdqQvrudsI2LTI1M5uAXbQlAO_uYh8QNYDVrUG-793qutKc5ypSwhwdSyvld98SRBMytBwkVdoWJ8PfzgY082yHP4SMwMYgFyV_9E2cY8YqmlbQ3PKQWfATlI1L-wqUQM8kJK1bd3-lBK2OjYWeyD-MfYWU0qdxZY3GRUm80Dvl1mVtdiWwiFgI6V_sfL1Xg-SthcOOLFETJt0"/>
+<div>
+<p class="font-bold text-slate-900">Sonia Rojas</p>
+<p class="text-xs text-brand-primary font-medium">Logística y Despachos</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<div class="space-y-0.5">
+<p class="text-sm text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-slate-400">call</span>
+                                            +56 9 9988 7766
+                                        </p>
+<p class="text-xs text-slate-500 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-slate-400">mail</span>
+                                            s.rojas@servipro.cl
+                                        </p>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                        Inactivo
+                                    </span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-brand-primary hover:text-blue-800 font-bold text-sm transition-colors px-3 py-1.5 rounded-md hover:bg-brand-primary/5" onclick="toggleModal(true)">
+                                        Editar
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-slate-50/30 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+<p>Mostrando 3 de 12 contactos registrados</p>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded hover:bg-slate-200 disabled:opacity-30" disabled=""><span class="material-symbols-outlined text-lg">chevron_left</span></button>
+<span class="px-2 py-1 bg-white border border-slate-200 rounded font-bold text-slate-700">1</span>
+<button class="p-1 rounded hover:bg-slate-200"><span class="material-symbols-outlined text-lg">chevron_right</span></button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Modal: Editar Contacto -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-4" id="editModal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal(false)"></div>
+<!-- Dialog -->
+<div class="relative w-full max-w-lg glass-panel rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="px-8 py-6 border-b border-white/40 flex justify-between items-center">
+<h4 class="text-xl font-headline font-bold text-slate-900">Editar Contacto</h4>
+<button class="text-slate-400 hover:text-slate-600" onclick="toggleModal(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-8 space-y-5">
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2">
+<label class="block text-sm font-medium font-label text-slate-700 mb-1">Nombre Completo</label>
+<input class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" type="text" value="Valentina Espinoza"/>
+</div>
+<div>
+<label class="block text-sm font-medium font-label text-slate-700 mb-1">Cargo</label>
+<input class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" type="text" value="Técnico Senior"/>
+</div>
+<div>
+<label class="block text-sm font-medium font-label text-slate-700 mb-1">Teléfono</label>
+<input class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" type="tel" value="+56 9 8765 4321"/>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-medium font-label text-slate-700 mb-1">Correo Electrónico</label>
+<input class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 transition-all" type="email" value="v.espinoza@servipro.cl"/>
+</div>
+</div>
+<div class="pt-6 flex justify-end items-center gap-3">
+<button class="rounded-lg border border-slate-300 px-6 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-all" onclick="toggleModal(false)" type="button">
+                        Cancelar
+                    </button>
+<button class="rounded-lg bg-brand-primary px-8 py-2.5 text-sm font-bold text-white hover:bg-blue-700 transition-all shadow-md" type="submit">
+                        Guardar Cambios
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        function toggleModal(show) {
+            const modal = document.getElementById('editModal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Close on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleModal(false);
+        });
+    </script>
+</body></html>

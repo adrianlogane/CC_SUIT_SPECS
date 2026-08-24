@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Revisión OC - CC Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#0ea5e9", // A cyan-blue for gradients
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body text-gray-900">
+<!-- Shell Layout -->
+<div class="flex min-h-screen">
+<!-- SideNavBar (Persistent) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary shadow-lg shadow-brand-primary/5 flex flex-col h-full p-4 overflow-y-auto sidebar-scroll z-50">
+<!-- Brand Logo -->
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">layers</span>
+</div>
+<div>
+<h1 class="text-2xl font-headline font-extrabold text-white leading-none">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-widest text-white/60 font-bold mt-1">Back-office</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1 flex-grow">
+<!-- Operaciones -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label text-sm group" href="#">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">analytics</span>
+<span>Operaciones</span>
+</a>
+<!-- Órdenes de Compra (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/20 backdrop-blur-md rounded-lg text-white font-bold font-label text-sm scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span>Órdenes de Compra</span>
+</a>
+<!-- Traslado Mercancía -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label text-sm group" href="#">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">local_shipping</span>
+<span>Traslado Mercancía</span>
+</a>
+<!-- Inventario -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label text-sm group" href="#">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">inventory_2</span>
+<span>Inventario</span>
+</a>
+<!-- Mermas -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label text-sm group" href="#">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">delete_sweep</span>
+<span>Mermas</span>
+</a>
+<!-- Configuración -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors rounded-lg font-label text-sm group" href="#">
+<span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+<!-- User Brief -->
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-full border-2 border-white/20 object-cover" data-alt="A professional headshot of a middle-aged male executive wearing a modern dark suit, set against a clean studio background with soft cinematic lighting. The image maintains a high-end corporate aesthetic with a shallow depth of field and a confident, approachable expression, suitable for a premium B2B software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACR6AvndVqUzODZo6NopQGxaeE2QrI4KJXVg9qvMjZ8Ibav_cTZAQQIAxZyJ7vCSLn2B_EsW8PWeZaar5gGIqeYLVNrSz2xq_XXPfh_UDbkg0RnzK4gTUgQZCf7tbvDT2bcfgIu8ueIhmjGuOkW3K5eLg8uxQjdmxczeOjdzPFVc2MBi1KWPxBbGUrXRxo8tff66AtbF_BF6eOXtPaIPbTDG8OzcYw95OzdgRIy0849g7pPURp_abPQ3L-xT0a0wMVlqgI1ZRpCesA"/>
+<div class="overflow-hidden">
+<p class="text-white font-bold text-sm truncate">Admin Tenant</p>
+<p class="text-white/60 text-xs truncate">Logística Central</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm shadow-brand-primary/5 z-40 flex items-center justify-between px-6">
+<!-- Search on Left -->
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+<input class="w-full bg-gray-50/50 border border-gray-200 rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all" placeholder="Buscar folio, proveedor o sucursal..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-brand-primary hover:bg-brand-primary/5 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-1"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer active:opacity-70 group">
+<span class="material-symbols-outlined text-gray-500 group-hover:text-brand-primary">account_circle</span>
+<span class="font-body text-sm text-gray-700 font-medium">Mi Perfil</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="mt-16 p-8 flex-grow">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-xs font-label text-gray-500 mb-6">
+<a class="hover:text-brand-primary transition-colors" href="#">Órdenes de Compra</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-brand-primary font-semibold">Revisión OC</span>
+</nav>
+<!-- Content Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-headline font-extrabold text-gray-900 tracking-tight">Revisión de Órdenes de Compra</h2>
+<p class="text-gray-500 mt-1 max-w-2xl font-body">Aprobación de órdenes de compra de alto valor pendientes de validación administrativa.</p>
+</div>
+<button class="flex items-center gap-2 bg-brand-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-primary/90 shadow-lg shadow-brand-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Exportar Reporte
+                    </button>
+</div>
+<!-- Filters Bar -->
+<div class="glass-panel rounded-2xl p-4 mb-8 shadow-sm flex flex-wrap items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">filter_list</span>
+<span class="text-sm font-semibold text-gray-700">Filtrar por:</span>
+</div>
+<!-- Filter Date -->
+<div class="relative min-w-[160px]">
+<label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Fecha</label>
+<select class="w-full bg-transparent border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 focus:ring-brand-primary/20 focus:border-brand-primary">
+<option>Últimos 7 días</option>
+<option>Este mes</option>
+<option>Personalizado</option>
+</select>
+</div>
+<!-- Filter Branch -->
+<div class="relative min-w-[180px]">
+<label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Sucursal</label>
+<select class="w-full bg-transparent border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 focus:ring-brand-primary/20 focus:border-brand-primary">
+<option>Todas las sucursales</option>
+<option>CDMX - Norte</option>
+<option>Guadalajara - Centro</option>
+<option>Monterrey - Sur</option>
+</select>
+</div>
+<!-- Filter Amount -->
+<div class="relative min-w-[180px]">
+<label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Monto</label>
+<select class="w-full bg-transparent border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 focus:ring-brand-primary/20 focus:border-brand-primary">
+<option>Cualquier monto</option>
+<option>$0 - $50,000</option>
+<option>$50,000 - $200,000</option>
+<option>+$200,000</option>
+</select>
+</div>
+<button class="ml-auto text-sm font-medium text-brand-primary hover:underline px-2 transition-all">Limpiar filtros</button>
+</div>
+<!-- Main Table Section -->
+<div class="glass-panel rounded-2xl shadow-lg shadow-brand-primary/5 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50/50 border-b border-gray-100">
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label">Fecha</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label">Proveedor</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label">Responsable</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label">Sucursal</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label text-center">Tiempo</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label">Estado</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label text-right">Monto</th>
+<th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-label text-center">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-50">
+<!-- Row 1 -->
+<tr class="hover:bg-brand-primary/[0.02] transition-colors group">
+<td class="px-6 py-5">
+<div class="text-sm font-semibold text-gray-900">24 Oct, 2023</div>
+<div class="text-[10px] text-gray-400">10:45 AM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined text-lg">factory</span>
+</div>
+<div class="text-sm font-medium text-gray-700">Global Tech Solutions</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-gray-600">Carlos Méndez</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">CDMX - Norte</span>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="text-sm text-amber-600 font-medium">2 días</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                            Pendiente Gerencia
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm font-bold text-gray-900">$142,500.00</div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="text-brand-primary font-bold text-xs hover:bg-brand-primary/10 px-4 py-2 rounded-lg transition-all active:scale-95">VER</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-brand-primary/[0.02] transition-colors group">
+<td class="px-6 py-5">
+<div class="text-sm font-semibold text-gray-900">23 Oct, 2023</div>
+<div class="text-[10px] text-gray-400">03:12 PM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+</div>
+<div class="text-sm font-medium text-gray-700">Distribuidora Logística S.A.</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-gray-600">Ana Sofía Ruiz</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">Monterrey - Sur</span>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="text-sm text-gray-400">3 horas</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                            Validación Admin
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm font-bold text-gray-900">$89,200.50</div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="text-brand-primary font-bold text-xs hover:bg-brand-primary/10 px-4 py-2 rounded-lg transition-all active:scale-95">VER</button>
+</td>
+</tr>
+<!-- Repeating similar rows to fill space -->
+<tr class="hover:bg-brand-primary/[0.02] transition-colors group">
+<td class="px-6 py-5">
+<div class="text-sm font-semibold text-gray-900">22 Oct, 2023</div>
+<div class="text-[10px] text-gray-400">09:00 AM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-brand-primary">
+<span class="material-symbols-outlined text-lg">box</span>
+</div>
+<div class="text-sm font-medium text-gray-700">Insumos Industriales Mx</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-gray-600">Roberto Lara</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">Guadalajara - Centro</span>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="text-sm text-red-600 font-medium">4 días</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            Pendiente Gerencia
+                                        </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="text-sm font-bold text-gray-900">$310,000.00</div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="text-brand-primary font-bold text-xs hover:bg-brand-primary/10 px-4 py-2 rounded-lg transition-all active:scale-95">VER</button>
+</td>
+</tr>
+<!-- Dummy row 4 -->
+<tr class="hover:bg-brand-primary/[0.02] transition-colors group">
+<td class="px-6 py-5"><div class="text-sm font-semibold text-gray-900">22 Oct, 2023</div></td>
+<td class="px-6 py-5"><div class="text-sm font-medium text-gray-700">Office Pro Supplies</div></td>
+<td class="px-6 py-5"><div class="text-sm text-gray-600">Elena Gomez</div></td>
+<td class="px-6 py-5"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">CDMX - Norte</span></td>
+<td class="px-6 py-5 text-center text-sm text-gray-400">1 día</td>
+<td class="px-6 py-5"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">Validación Admin</span></td>
+<td class="px-6 py-5 text-right font-bold">$12,450.00</td>
+<td class="px-6 py-5 text-center"><button class="text-brand-primary font-bold text-xs px-4 py-2 hover:bg-brand-primary/10 rounded-lg">VER</button></td>
+</tr>
+<!-- Dummy row 5 -->
+<tr class="hover:bg-brand-primary/[0.02] transition-colors group">
+<td class="px-6 py-5"><div class="text-sm font-semibold text-gray-900">21 Oct, 2023</div></td>
+<td class="px-6 py-5"><div class="text-sm font-medium text-gray-700">Materiales El Fuerte</div></td>
+<td class="px-6 py-5"><div class="text-sm text-gray-600">Marcos Polo</div></td>
+<td class="px-6 py-5"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">Cancún - Este</span></td>
+<td class="px-6 py-5 text-center text-sm text-amber-600 font-medium">5 días</td>
+<td class="px-6 py-5"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Pendiente Gerencia</span></td>
+<td class="px-6 py-5 text-right font-bold">$560,000.00</td>
+<td class="px-6 py-5 text-center"><button class="text-brand-primary font-bold text-xs px-4 py-2 hover:bg-brand-primary/10 rounded-lg">VER</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between">
+<p class="text-xs text-gray-500 font-medium">Mostrando <span class="text-gray-900">1-10</span> de <span class="text-gray-900">42</span> resultados</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg border border-gray-200 bg-white text-gray-400 hover:text-brand-primary transition-all disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-brand-primary text-white text-xs font-bold shadow-md shadow-brand-primary/20">1</button>
+<button class="w-8 h-8 rounded-lg bg-white border border-gray-200 text-gray-600 text-xs font-medium hover:bg-gray-50 transition-all">2</button>
+<button class="w-8 h-8 rounded-lg bg-white border border-gray-200 text-gray-600 text-xs font-medium hover:bg-gray-50 transition-all">3</button>
+<span class="text-gray-400 px-1">...</span>
+<button class="w-8 h-8 rounded-lg bg-white border border-gray-200 text-gray-600 text-xs font-medium hover:bg-gray-50 transition-all">5</button>
+</div>
+<button class="p-2 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-brand-primary transition-all">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Summary Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+<div class="glass-panel p-6 rounded-2xl shadow-sm border-l-4 border-l-brand-primary">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest font-label">Total Pendiente</span>
+<span class="material-symbols-outlined text-brand-primary/40">account_balance_wallet</span>
+</div>
+<div class="text-2xl font-headline font-extrabold text-gray-900">$1,450,230.00</div>
+<p class="text-xs text-gray-500 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-green-500 text-xs">trending_up</span>
+<span class="text-green-600 font-bold">+12%</span> vs mes pasado
+                        </p>
+</div>
+<div class="glass-panel p-6 rounded-2xl shadow-sm border-l-4 border-l-amber-400">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest font-label">Críticas (&gt;3 días)</span>
+<span class="material-symbols-outlined text-amber-500/40">alarm</span>
+</div>
+<div class="text-2xl font-headline font-extrabold text-gray-900">08 Órdenes</div>
+<p class="text-xs text-gray-500 mt-2">Requieren atención inmediata</p>
+</div>
+<div class="glass-panel p-6 rounded-2xl shadow-sm border-l-4 border-l-blue-400">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest font-label">Tiempo Promedio</span>
+<span class="material-symbols-outlined text-blue-500/40">avg_time</span>
+</div>
+<div class="text-2xl font-headline font-extrabold text-gray-900">1.4 Días</div>
+<p class="text-xs text-gray-500 mt-2">Eficiencia de validación admin</p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto px-8 py-6 text-center text-xs text-gray-400">
+                © 2023 CC Suite Platform. Todos los derechos reservados. | <a class="hover:text-brand-primary" href="#">Soporte Técnico</a>
+</footer>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Simple hover effect for table rows that slightly lifts the card background
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'transform 0.2s ease-out';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0px)';
+            });
+        });
+
+        // Search bar focus effects
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-brand-primary/10');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-brand-primary/10');
+        });
+    </script>
+</body></html>

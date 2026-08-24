@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mis Solicitudes de Traslado - CC Suite</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#0ea5e9",
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background: radial-gradient(circle at 0% 0%, #eff6ff 0%, #ffffff 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #1b4ddb 0%, #0ea5e9 100%);
+        }
+    </style>
+</head>
+<body class="font-body text-slate-900 overflow-x-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 sidebar-gradient shadow-xl border-r border-white/20 flex flex-col p-4 z-40">
+<div class="mb-8 px-4">
+<h1 class="text-xl font-headline font-black text-white">CC Suite</h1>
+<p class="text-[10px] text-white/70 font-label tracking-widest uppercase">Back-office Management</p>
+</div>
+<nav class="flex-1 space-y-2 overflow-y-auto pr-2">
+<!-- Operaciones -->
+<a class="text-white/70 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">drive_file_rename_outline</span>
+<span class="font-headline font-semibold text-sm tracking-tight">Operaciones</span>
+</a>
+<!-- Órdenes de Compra -->
+<a class="text-white/70 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="font-headline font-semibold text-sm tracking-tight">Órdenes de Compra</span>
+</a>
+<!-- Traslado Mercancía (ACTIVE) -->
+<a class="bg-white/20 backdrop-blur-md text-white rounded-lg px-4 py-2 flex items-center gap-3 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-headline font-semibold text-sm tracking-tight">Traslado Mercancía</span>
+</a>
+<!-- Inventario -->
+<a class="text-white/70 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="font-headline font-semibold text-sm tracking-tight">Inventario</span>
+</a>
+<!-- Mermas -->
+<a class="text-white/70 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">delete_sweep</span>
+<span class="font-headline font-semibold text-sm tracking-tight">Mermas</span>
+</a>
+<!-- Configuración -->
+<a class="text-white/70 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-white/10 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-headline font-semibold text-sm tracking-tight">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-white/10 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-white/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a corporate logistics manager in a bright, modern office setting. High-key lighting, soft blue background tones consistent with a corporate B2B application. The person has a friendly but professional expression, wearing a crisp white shirt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALt4EBM13pBMtA_Zxw-DZWzpd6UM_FKeblnGa0wpQIy1VxL6FfjUbyj69crAS0asO0DK1-6d0BQlK-YygPsEacGzNP-fd2gaTDU2gSdxGtSYCd7qfEiw-01UmeCnrzxW6_QmX8DOgZk846BReFFw8K86GGfbBhdhV-4w-1aJo2I1l3WXo0Yai4nX50n_avKRtyVWgGJZW-k_gXiwBu2p-06H-w9tEX-YTPKcbPW4Jj41Jd65oeMSVzzQ20APnG3-2MbWwOAiW9fRCp"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-white font-headline text-sm font-bold truncate">Logistics Dept.</p>
+<p class="text-white/60 text-xs truncate">Tenant Logo</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen relative">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-30 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm flex justify-between items-center px-8 h-16">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-primary transition-colors">search</span>
+<input class="w-full bg-gray-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:bg-white transition-all font-body" placeholder="Buscar folio o sucursal..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-gray-500 hover:text-brand-primary transition-colors p-2 rounded-full hover:bg-brand-primary/5">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="text-gray-500 hover:text-brand-primary transition-colors p-2 rounded-full hover:bg-brand-primary/5">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-xs font-bold text-gray-900 font-headline group-hover:text-brand-primary transition-colors">Alejandro Ortiz</p>
+<p class="text-[10px] text-gray-500 font-label">Administrador Regional</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary p-[2px]">
+<div class="w-full h-full rounded-[10px] overflow-hidden bg-white">
+<img class="w-full h-full object-cover" data-alt="A clean profile photo of a male professional in his 40s with glasses, looking directly at the camera. The style is modern, studio lighting with a neutral gray background. Image fits a high-end enterprise B2B software profile UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKIOu7YJpm1tyDarXauv52D18iJgVllpN5EBsByzDPbctsUVGarFY9jkLsHMwcDdt2_PEPbpjPWh1omf-w49u6v1wUaXAnqWnGP9K0j6uwV7eZgjv8qIqMpvEvMxsZ_r_BAs-13pjMc4bIBr49fjspLh15dyeQyaup4mbuK-wXCj1cnfu7vCwKz-wCkL971x6vfp44bH9ErL74lveX1Psafg_rXcylXSIkrTOaxVll_a49vQUhLiQZPLaUldijYfS8ETxYfNZdZ8M"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 pb-12 px-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-xs font-label text-gray-500 mb-2">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Traslado Mercancía</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-brand-primary font-medium">Mis Solicitudes</span>
+</nav>
+<h2 class="text-3xl font-headline font-extrabold text-slate-900 tracking-tight">Mis Solicitudes de Traslado</h2>
+</div>
+<button class="bg-brand-primary hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl flex items-center gap-2 shadow-lg shadow-brand-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Nueva Solicitud</span>
+</button>
+</div>
+<!-- Filters Area -->
+<div class="space-y-4 mb-8">
+<!-- Primary Dropdown -->
+<div class="glass-card rounded-2xl p-6 shadow-lg shadow-brand-primary/5">
+<div class="flex flex-col md:flex-row md:items-center gap-6">
+<div class="flex-1">
+<label class="block text-xs font-bold text-slate-500 font-label uppercase tracking-widest mb-2">Sucursal Solicitante</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-brand-primary">store</span>
+<select class="w-full pl-10 pr-4 py-3 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all appearance-none text-slate-700 font-medium">
+<option>Todas las sucursales</option>
+<option>Sucursal Providencia - Santiago</option>
+<option>Sucursal Las Condes - Santiago</option>
+<option>Sucursal Viña del Mar - Valparaíso</option>
+<option>Sucursal Concepción - Biobío</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="h-12 w-[1px] bg-slate-200 hidden md:block"></div>
+<div class="flex items-center gap-4">
+<button class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold py-3 px-6 rounded-xl flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+<span>Filtrar</span>
+</button>
+<button class="text-brand-primary font-bold text-sm hover:underline px-2 transition-all">Limpiar</button>
+</div>
+</div>
+</div>
+<!-- Secondary Filter Bar -->
+<div class="flex flex-wrap gap-4 items-center">
+<div class="flex-1 min-w-[200px]">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">tag</span>
+<input class="w-full pl-10 pr-4 py-2 bg-white/70 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Buscar por Folio (Ej: #TR-1024)" type="text"/>
+</div>
+</div>
+<div class="w-full md:w-64">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">monitoring</span>
+<select class="w-full pl-10 pr-4 py-2 bg-white/70 border border-slate-200 rounded-lg text-sm appearance-none focus:ring-2 focus:ring-brand-primary/20 transition-all">
+<option value="">Todos los Estados</option>
+<option value="pendiente">Pendiente</option>
+<option value="en_camino">En Camino</option>
+<option value="recibido">Recibido</option>
+<option value="rechazado">Rechazado</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="glass-card rounded-2xl shadow-xl shadow-brand-primary/5 overflow-hidden">
+<div class="px-6 py-4 border-b border-white/40 flex justify-between items-center bg-white/30">
+<h3 class="font-headline font-bold text-slate-800">Solicitudes de Traslado</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-xl">download</span>
+</button>
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-xl">print</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50/50">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Folio</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Fecha</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Sucursal de Abastecimiento</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Estado</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest font-label text-right">Opciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-bold text-brand-primary">#TR-1024</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">24 May, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500 text-lg">warehouse</span>
+</div>
+<span class="text-sm font-medium text-slate-700">Bodega Central</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600 border border-amber-200/50 backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                        Pendiente
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-brand-primary hover:bg-brand-primary hover:text-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-bold text-brand-primary">#TR-1023</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">23 May, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500 text-lg">storefront</span>
+</div>
+<span class="text-sm font-medium text-slate-700">Sucursal Providencia</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200/50 backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                        En Camino
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-brand-primary hover:bg-brand-primary hover:text-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-bold text-brand-primary">#TR-1022</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">22 May, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500 text-lg">warehouse</span>
+</div>
+<span class="text-sm font-medium text-slate-700">Bodega Central</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-50 text-green-600 border border-green-200/50 backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                        Recibido
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-brand-primary hover:bg-brand-primary hover:text-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-bold text-brand-primary">#TR-1021</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">20 May, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500 text-lg">warehouse</span>
+</div>
+<span class="text-sm font-medium text-slate-700">Bodega Central</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200/50 backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                        Rechazado
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-brand-primary hover:bg-brand-primary hover:text-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-brand-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-bold text-brand-primary">#TR-1020</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">18 May, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500 text-lg">storefront</span>
+</div>
+<span class="text-sm font-medium text-slate-700">Sucursal Viña</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                        Cerrada
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-brand-primary hover:bg-brand-primary hover:text-white rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination (Standard) -->
+<div class="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+<p class="text-sm text-slate-500">Mostrando <span class="font-bold text-slate-700">1</span> a <span class="font-bold text-slate-700">10</span> de <span class="font-bold text-slate-700">124</span> resultados</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-brand-primary disabled:opacity-50 transition-all" disabled="">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-brand-primary text-white font-bold text-sm shadow-md shadow-brand-primary/20">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-brand-primary hover:text-brand-primary font-bold text-sm transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-brand-primary hover:text-brand-primary font-bold text-sm transition-all">3</button>
+<span class="text-slate-400">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-brand-primary hover:text-brand-primary font-bold text-sm transition-all">13</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-brand-primary transition-all">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Atmospheric Element (Subtle) -->
+<div class="fixed top-1/4 right-0 -z-10 w-96 h-96 bg-brand-primary/5 rounded-full blur-[120px] opacity-50"></div>
+<div class="fixed bottom-0 left-64 -z-10 w-[600px] h-[600px] bg-brand-secondary/5 rounded-full blur-[150px] opacity-30"></div>
+</main>
+<script>
+        // Simple interactivity for selects and hover effects
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', (e) => {
+                console.log(`Filter changed: ${e.target.value}`);
+                // In a real app, this would trigger a table refresh
+            });
+        });
+
+        // Add a subtle entrance animation to table rows
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach((row, index) => {
+            row.style.opacity = '0';
+            row.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                row.style.transition = 'all 0.4s ease-out';
+                row.style.opacity = '1';
+                row.style.transform = 'translateY(0)';
+            }, 100 * index);
+        });
+    </script>
+</body></html>

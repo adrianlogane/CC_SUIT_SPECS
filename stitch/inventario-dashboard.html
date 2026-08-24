@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CC Suite - Dashboard Inventario</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: "#1b4ddb",
+                            secondary: "#0ea5e9", // A complementary cyan for the gradient
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        display: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Hanken Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .bg-mesh {
+            background-color: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, rgba(27, 77, 219, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 50%);
+        }
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body text-slate-900 bg-mesh min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-gradient-to-b from-brand-primary to-brand-secondary text-white shadow-xl flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">
+<span class="material-symbols-outlined text-white text-2xl" style="font-variation-settings: 'FILL' 1;">package_2</span>
+</div>
+<div>
+<h1 class="text-xl font-bold font-headline text-white leading-tight">CC Suite</h1>
+<p class="text-[10px] uppercase tracking-widest text-white/60 font-semibold">Back-office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 sidebar-scroll overflow-y-auto">
+<!-- Navigation Items Mapping from JSON -->
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="font-label font-medium">Operaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="font-label font-medium">Órdenes de Compra</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+<span class="font-label font-medium">Traslado Mercancía</span>
+</a>
+<!-- Active State Logic: Dashboard Inventario -> Inventario -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white/10 text-white font-semibold rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl">delete_sweep</span>
+<span class="font-label font-medium">Mermas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-label font-medium">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-full border-2 border-white/20" data-alt="A professional headshot of a business manager in a modern office, wearing a smart casual blazer, soft natural lighting from a nearby window, high-end photography style with shallow depth of field, cool color temperature reflecting the CC Suite brand palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWx8WsoxzNbRKRgdqwVdNSpiwZtiXwE7qtopm_dTe0X47ug9k0HATv8xnVNCodFcEHshD7aiG4jHH9FeYHvQwCIFhrh1EiFRw5GcUQzLcuqG0DHzF4oPY2vp3S8jAZhlB81NsYNPxcx44rhO9gy3ZckQHnBMJgMIIrK1ps7b0aaFa3YLTKVkeQWQhhl7MTC3pyeDzWCzVXpMD7l-xIbwxfKTHt-gWnS86Dpyn2eWm8RUBDvt31r2Eb9_H1QeSKt9ljA_g_8qqaL45t"/>
+<div class="overflow-hidden">
+<p class="text-sm font-semibold truncate">Roberto Silva</p>
+<p class="text-xs text-white/60 truncate">Admin Regional</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/70 backdrop-blur-xl border-b border-white/40 flex justify-between items-center px-8 z-40 shadow-lg shadow-brand-primary/5">
+<div class="flex items-center gap-4 w-1/2">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-brand-primary transition-colors">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-brand-primary/20 transition-all" placeholder="Buscar productos, SKUs o locales..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-slate-500 hover:text-brand-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="h-6 w-px bg-slate-200"></div>
+<button class="flex items-center gap-2 text-slate-500 hover:text-brand-primary transition-all">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+<span class="font-headline text-sm font-semibold">Mi Cuenta</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 p-8 min-h-screen">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h2 class="text-3xl font-extrabold font-headline tracking-tight text-slate-900">Dashboard Inventario</h2>
+<p class="text-slate-500 mt-1">Monitoreo de existencias y flujos de mercancía en tiempo real.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="glass px-4 py-2 rounded-lg flex items-center gap-3 shadow-sm">
+<span class="material-symbols-outlined text-slate-400 text-lg">calendar_today</span>
+<span class="text-sm font-medium text-slate-700">01 Oct 2023 - 31 Oct 2023</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">expand_more</span>
+</div>
+<button class="bg-brand-primary text-white px-5 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-blue-700 transition-all shadow-md shadow-brand-primary/20 active:scale-95">
+<span class="material-symbols-outlined text-lg">download</span>
+                    Exportar
+                </button>
+</div>
+</div>
+<!-- Top Row: KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Stock Total -->
+<div class="glass p-6 rounded-xl shadow-lg shadow-brand-primary/5 hover:shadow-xl hover:shadow-brand-primary/10 transition-all border-l-4 border-l-brand-primary group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-brand-primary/10 rounded-lg group-hover:bg-brand-primary/20 transition-colors">
+<span class="material-symbols-outlined text-brand-primary" style="font-variation-settings: 'FILL' 1;">inventory</span>
+</div>
+<span class="flex items-center text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span>
+                        +12.5%
+                    </span>
+</div>
+<p class="text-sm font-label font-medium text-slate-500 mb-1">Stock Total</p>
+<h3 class="text-3xl font-extrabold font-headline text-slate-900">24,582 <span class="text-sm font-normal text-slate-400">items</span></h3>
+<p class="text-xs text-slate-400 mt-2">vs el mes pasado</p>
+</div>
+<!-- Valor Inventario -->
+<div class="glass p-6 rounded-xl shadow-lg shadow-brand-primary/5 hover:shadow-xl hover:shadow-brand-primary/10 transition-all border-l-4 border-l-brand-secondary group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-brand-secondary/10 rounded-lg group-hover:bg-brand-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-brand-secondary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<span class="flex items-center text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs mr-1">trending_down</span>
+                        -2.1%
+                    </span>
+</div>
+<p class="text-sm font-label font-medium text-slate-500 mb-1">Valor Inventario</p>
+<h3 class="text-3xl font-extrabold font-headline text-slate-900">$128.4M <span class="text-sm font-normal text-slate-400">USD</span></h3>
+<p class="text-xs text-slate-400 mt-2">vs el mes pasado</p>
+</div>
+<!-- Bajo Stock -->
+<div class="glass p-6 rounded-xl shadow-lg shadow-brand-primary/5 hover:shadow-xl hover:shadow-brand-primary/10 transition-all border-l-4 border-l-amber-500 group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-50 rounded-lg group-hover:bg-amber-100 transition-colors">
+<span class="material-symbols-outlined text-amber-600" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="flex items-center text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs mr-1">arrow_upward</span>
+                        +5 SKU
+                    </span>
+</div>
+<p class="text-sm font-label font-medium text-slate-500 mb-1">Bajo Stock</p>
+<h3 class="text-3xl font-extrabold font-headline text-slate-900">48 <span class="text-sm font-normal text-slate-400">SKU</span></h3>
+<p class="text-xs text-slate-400 mt-2">vs la semana pasada</p>
+</div>
+</div>
+<!-- Middle Row: Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+<!-- Conteos por Local (Bar Chart) -->
+<div class="lg:col-span-2 glass p-6 rounded-xl shadow-lg shadow-brand-primary/5">
+<div class="flex items-center justify-between mb-8">
+<h4 class="font-headline font-bold text-slate-800">Conteos por Local</h4>
+<button class="text-slate-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="space-y-6">
+<!-- Fake Bar Chart Visualization -->
+<div class="space-y-4">
+<div class="relative">
+<div class="flex justify-between mb-1">
+<span class="text-xs font-semibold font-label text-slate-600">Santiago Centro</span>
+<span class="text-xs font-bold text-brand-primary">8,240 items</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-brand-primary h-full w-[85%] rounded-full shadow-sm"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between mb-1">
+<span class="text-xs font-semibold font-label text-slate-600">Valparaíso Terminal</span>
+<span class="text-xs font-bold text-brand-primary">6,120 items</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-brand-primary/80 h-full w-[65%] rounded-full shadow-sm"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between mb-1">
+<span class="text-xs font-semibold font-label text-slate-600">Concepción Mall</span>
+<span class="text-xs font-bold text-brand-primary">5,400 items</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-brand-primary/60 h-full w-[55%] rounded-full shadow-sm"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between mb-1">
+<span class="text-xs font-semibold font-label text-slate-600">Antofagasta Puerto</span>
+<span class="text-xs font-bold text-brand-primary">4,822 items</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-brand-primary/40 h-full w-[48%] rounded-full shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Exhibidos (Donut Chart) -->
+<div class="glass p-6 rounded-xl shadow-lg shadow-brand-primary/5 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline font-bold text-slate-800">Exhibidos</h4>
+<button class="text-slate-400 hover:text-brand-primary transition-colors">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+<div class="flex-1 flex items-center justify-center relative py-4">
+<!-- SVG Donut Visualization -->
+<svg class="w-48 h-48 -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-100 stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-brand-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="60, 100" stroke-linecap="round" stroke-width="3"></path>
+<path class="text-brand-secondary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="25, 100" stroke-dashoffset="-60" stroke-linecap="round" stroke-width="3"></path>
+<path class="text-slate-300 stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold font-headline text-slate-900">100%</span>
+<span class="text-[10px] text-slate-400 font-medium">TOTAL ASSETS</span>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex items-center justify-between text-xs font-medium">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-brand-primary"></span>
+<span class="text-slate-600">Bodega Central</span>
+</div>
+<span class="text-slate-900 font-bold">60%</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-brand-secondary"></span>
+<span class="text-slate-600">Sala de Ventas</span>
+</div>
+<span class="text-slate-900 font-bold">25%</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-slate-300"></span>
+<span class="text-slate-600">En Tránsito</span>
+</div>
+<span class="text-slate-900 font-bold">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Growth Chart -->
+<div class="glass p-8 rounded-xl shadow-lg shadow-brand-primary/5">
+<div class="flex items-center justify-between mb-10">
+<div>
+<h4 class="font-headline font-bold text-slate-800">Crecimiento de Inventario</h4>
+<p class="text-sm text-slate-500 mt-1">Tendencia de volumen acumulado (Últimos 6 meses)</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-200 text-slate-600 shadow-sm">Mensual</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-600">Semanal</button>
+</div>
+</div>
+<div class="relative h-64 w-full">
+<!-- Simple SVG Area/Line Chart -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1b4ddb" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#1b4ddb" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#e2e8f0" stroke-width="0.2" x1="0" x2="100" y1="25" y2="25"></line>
+<line stroke="#e2e8f0" stroke-width="0.2" x1="0" x2="100" y1="50" y2="50"></line>
+<line stroke="#e2e8f0" stroke-width="0.2" x1="0" x2="100" y1="75" y2="75"></line>
+<!-- Area -->
+<path d="M 0 80 Q 20 70, 40 75 T 60 40 T 80 45 T 100 20 L 100 100 L 0 100 Z" fill="url(#chartGradient)"></path>
+<!-- Line -->
+<path d="M 0 80 Q 20 70, 40 75 T 60 40 T 80 45 T 100 20" fill="none" stroke="#1b4ddb" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Points -->
+<circle cx="20" cy="71" fill="white" r="1.5" stroke="#1b4ddb" stroke-width="1"></circle>
+<circle cx="40" cy="75" fill="white" r="1.5" stroke="#1b4ddb" stroke-width="1"></circle>
+<circle cx="60" cy="40" fill="white" r="1.5" stroke="#1b4ddb" stroke-width="1"></circle>
+<circle cx="80" cy="45" fill="white" r="1.5" stroke="#1b4ddb" stroke-width="1"></circle>
+<circle cx="100" cy="20" fill="white" r="1.5" stroke="#1b4ddb" stroke-width="1"></circle>
+</svg>
+<!-- Chart Labels -->
+<div class="absolute bottom-[-24px] left-0 right-0 flex justify-between px-2 text-[10px] font-bold font-label text-slate-400 uppercase tracking-tighter">
+<span>Mayo</span>
+<span>Junio</span>
+<span>Julio</span>
+<span>Agosto</span>
+<span>Septiembre</span>
+<span>Octubre</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Optional logic check: Suppress on details, keep on Dashboard if action relevant) -->
+<!-- The mandate says: "ONLY render the FAB if the screen's primary purpose aligns perfectly with the FAB's action" -->
+<!-- For Inventory Dashboard, "Nuevo Ajuste" or "Añadir Item" could be relevant -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-brand-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-full mr-4 px-3 py-1.5 bg-slate-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Ajuste de Inventario</span>
+</button>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.glass').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>
